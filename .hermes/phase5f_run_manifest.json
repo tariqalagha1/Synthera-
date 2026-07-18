@@ -1,0 +1,20 @@
+{
+  "qualification_id": "PHASE5F-QUAL-001",
+  "baseline_run_id": "PHASE5E-BASELINE-001",
+  "repeated_run_ids": [
+    "PHASE5F-RUN-001",
+    "PHASE5F-RUN-002",
+    "PHASE5F-RUN-003",
+    "PHASE5F-RUN-004",
+    "PHASE5F-RUN-005"
+  ],
+  "run_statuses": {
+    "PHASE5E-BASELINE-001": "COMPLETED",
+    "PHASE5F-RUN-001": "COMPLETED",
+    "PHASE5F-RUN-002": "COMPLETED",
+    "PHASE5F-RUN-003": "COMPLETED",
+    "PHASE5F-RUN-004": "COMPLETED",
+    "PHASE5F-RUN-005": "COMPLETED"
+  },
+  "threshold_set_id": "PHASE5F-THRESHOLDS-001"
+}

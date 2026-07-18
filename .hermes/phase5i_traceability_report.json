@@ -1,0 +1,11 @@
+{
+  "report_pair_id": "PHASE5I-REPORT-001",
+  "source_data": "phase5e_mash_revalidation_report.json",
+  "claim_to_statement_map": {
+    "lead_efficacy": "MASH-LEAD-EFFICACY",
+    "lead_safety": "MASH-LEAD-SAFETY",
+    "lead_ip": "MASH-LEAD-IP"
+  },
+  "cross_report_consistency": true,
+  "mock_disclosure": "All evidence is mock \u2014 disclosed in both reports"
+}

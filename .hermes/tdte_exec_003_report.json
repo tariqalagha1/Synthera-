@@ -1,0 +1,270 @@
+{
+  "study_id": "TDTE-EXEC-003",
+  "target": "Residual Disease Burden \u2014 Psoriasis",
+  "mission_type": "Residual Disease Burden Mapping (TDTE-PROD-001 Phase 2)",
+  "baseline": "IL-17i + IL-23i + TNFi + topical optimization + trigger reduction",
+  "response": "PASI90/PASI100",
+  "executive_summary": {
+    "decision": "RESIDUAL BIOLOGY MAP VALIDATED WITH CONDITIONS \u2014 specific gaps require closure before Phase 3",
+    "confidence": "HIGH",
+    "agreement": "71%",
+    "summary": "Psoriasis silenced but not cured by optimal cytokine blockade. CD8+ TRM cells survive in healed epidermis (IL-15/IL-7 maintained). Keratinocyte epigenetic memory and permanent vascular changes create relapse infrastructure. Six residual hubs. Proceed to Phase 3."
+  },
+  "temporal_sequence": [
+    {
+      "order": 1,
+      "event": "TRM reactivation",
+      "timeline": "Days to 1-2 weeks",
+      "mechanism": "CD8+ CD103+ CD49a+ TRM cells detect loss of cytokine pressure. IL-15 from keratinocytes triggers proliferation and IL-17A/IFN-gamma production.",
+      "significance": "EARLIEST surviving event \u2014 cells never left tissue during treatment",
+      "evidence_tier": 2,
+      "confidence": "HIGH"
+    },
+    {
+      "order": 2,
+      "event": "Keratinocyte activation",
+      "timeline": "1-3 weeks",
+      "mechanism": "Hyperproliferation (Ki-67+), aberrant differentiation (K16+, K6+), AMP production (LL-37, S100A7/A8/A9). Precedes immune infiltrate.",
+      "significance": "Autonomous keratinocyte drive \u2014 epigenetic memory",
+      "evidence_tier": 3,
+      "confidence": "MODERATE"
+    },
+    {
+      "order": 3,
+      "event": "Stromal fibroblast activation",
+      "timeline": "2-4 weeks",
+      "mechanism": "Wnt5a upregulation, CCL19/CCL21 recruiting CCR7+ DCs. Fibroblast memory independent of T cells.",
+      "significance": "Stromal training lowers threshold for re-inflammation",
+      "evidence_tier": 3,
+      "confidence": "MODERATE"
+    },
+    {
+      "order": 4,
+      "event": "Vascular remodeling",
+      "timeline": "2-4 weeks",
+      "mechanism": "ICAM-1, VCAM-1, E-selectin re-expression. Tortuous dilated capillaries persist structurally.",
+      "significance": "Pre-built vascular highways \u2014 no new infrastructure needed",
+      "evidence_tier": 2,
+      "confidence": "HIGH"
+    },
+    {
+      "order": 5,
+      "event": "Cytokine rebound",
+      "timeline": "3-6 weeks",
+      "mechanism": "IL-17A, IL-23, TNF-alpha, IL-22 rise. IL-17A from TRM cells drives feed-forward loop.",
+      "significance": "Full inflammatory cascade re-established",
+      "evidence_tier": 1,
+      "confidence": "HIGH"
+    },
+    {
+      "order": 6,
+      "event": "Visible plaque formation",
+      "timeline": "4-8 weeks",
+      "mechanism": "Clinically detectable erythema, scale, induration. Full histological hallmarks.",
+      "significance": "Clinical endpoint \u2014 visible manifestation of above cascade",
+      "evidence_tier": 1,
+      "confidence": "HIGH"
+    }
+  ],
+  "spatial_pattern": {
+    "finding": "Psoriasis recurs in IDENTICAL anatomical locations at high frequency",
+    "primary_evidence": [
+      {
+        "pattern": "Previously lesional skin first",
+        "rate": "70-85%",
+        "mechanism": "CD8+ TRM cells at dermal-epidermal junction in previously lesional but not never-lesional skin"
+      },
+      {
+        "pattern": "Koebner sites adjacent to previous plaques",
+        "rate": "Preferential",
+        "mechanism": "Field effect beyond visible plaque boundary"
+      },
+      {
+        "pattern": "Fixed plaque topology over decades",
+        "rate": "Stable borders",
+        "mechanism": "Incompatible with purely systemic drivers \u2014 requires local tissue memory"
+      },
+      {
+        "pattern": "Never-lesional skin resistance",
+        "rate": "Delayed/attenuated",
+        "mechanism": "TRM cells absent or below detection threshold"
+      }
+    ],
+    "conclusion": "Persistent localization = persistent biological memory. TRM cells are the cellular basis.",
+    "confidence": "HIGH"
+  },
+  "residual_structures": [
+    {
+      "structure": "CD8+ TRM cells (CD103+ CD49a+)",
+      "location": "Epidermis, DEJ",
+      "survival_mechanism": "Cytokine blockade silences effector function but does not deplete. IL-15 maintains survival.",
+      "role_in_relapse": "Primary relapse initiator \u2014 first cells to produce IL-17A and IFN-gamma",
+      "confidence": "HIGH"
+    },
+    {
+      "structure": "Keratinocyte epigenetic programs",
+      "location": "Epidermis",
+      "survival_mechanism": "Persistent chromatin accessibility at K16, LL-37, S100, CXCL1/2/8, CCL20 loci. DNA methylation at PSORS1.",
+      "role_in_relapse": "Autonomous hyperproliferation \u2014 functions without immune stimulation ex vivo",
+      "confidence": "MODERATE"
+    },
+    {
+      "structure": "Fibroblast memory",
+      "location": "Dermis",
+      "survival_mechanism": "Sustained Wnt5a overexpression and pro-inflammatory secretome after multiple ex vivo passages.",
+      "role_in_relapse": "Chemokine gradients recruiting DCs and T cells",
+      "confidence": "MODERATE"
+    },
+    {
+      "structure": "Endothelial niches",
+      "location": "Dermal capillaries",
+      "survival_mechanism": "Tortuous dilated capillaries with persistent E-selectin/ICAM-1 structurally present during PASI100.",
+      "role_in_relapse": "Pre-built vascular highways for immune cell extravasation",
+      "confidence": "HIGH"
+    },
+    {
+      "structure": "Dermal dendritic cells (resident)",
+      "location": "Dermis",
+      "survival_mechanism": "CD11c+ DCs persist. IL-23 production suppressed but can re-trigger within hours via TLR.",
+      "role_in_relapse": "Rapid IL-23 re-establishment without monocyte recruitment",
+      "confidence": "MODERATE"
+    }
+  ],
+  "compensation_networks": [
+    {
+      "blocked": "IL-17A",
+      "compensation": "IL-17F upregulation (shares IL-17RA/RC, ~50% functional overlap)",
+      "consequence": "IL-17Ai leaves IL-17F unopposed. Only bimekizumab blocks both.",
+      "confidence": "HIGH"
+    },
+    {
+      "blocked": "IL-23p19",
+      "compensation": "IL-12/Th1 axis preserved. Th1 cells (IFN-gamma) compensate.",
+      "consequence": "Shift from Th17-dominant to Th1-mixed inflammation. Same phenotype, different cytokines.",
+      "confidence": "HIGH"
+    },
+    {
+      "blocked": "TNF",
+      "compensation": "IL-17A and IL-23 increase. TNF normally suppresses Th17 differentiation.",
+      "consequence": "Paradoxical Th17 expansion \u2014 TNFi can induce/worsen psoriasis",
+      "confidence": "HIGH"
+    },
+    {
+      "blocked": "Pan-cytokine",
+      "compensation": "IL-7 and IL-15 maintain TRM survival independently of IL-17/IL-23/TNF.",
+      "consequence": "TRM cells remain viable indefinitely. Frozen, not removed.",
+      "confidence": "MODERATE"
+    },
+    {
+      "blocked": "Cytokine effectors",
+      "compensation": "NLRP3 inflammasome persists. DAMPs (S100, ATP) released at low levels.",
+      "consequence": "Sub-threshold danger signal priming DCs for rapid response",
+      "confidence": "MODERATE"
+    }
+  ],
+  "failure_library": [
+    {
+      "pattern": "IL-17Ai secondary failure (~15-25% by year 2)",
+      "survived": "TRM cells producing IL-17F. Epigenetic keratinocyte programs.",
+      "adapted": "IL-17F isoform switch. Th1 compensation via IFN-gamma.",
+      "never_targeted": "IL-17F, TRM survival signals, keratinocyte autonomous programs",
+      "confidence": "HIGH"
+    },
+    {
+      "pattern": "TNFi primary non-response (~30%)",
+      "survived": "Th17/IL-23 axis fully intact. TNF is downstream of IL-23.",
+      "adapted": "Th17 cells expand when TNF is blocked (paradoxical).",
+      "never_targeted": "IL-23/Th17 axis, TRM reactivation",
+      "confidence": "HIGH"
+    },
+    {
+      "pattern": "IL-23i loss of response (~10-20%)",
+      "survived": "TRM IL-17A production (not IL-23-dependent). Dermal DCs via TLR-independent IL-23.",
+      "adapted": "IL-12/Th1 compensation.",
+      "never_targeted": "TRM IL-17A production, IL-12/Th1 axis",
+      "confidence": "MODERATE"
+    },
+    {
+      "pattern": "Post-topical relapse (universal)",
+      "survived": "Everything. Topicals suppress treated skin only.",
+      "adapted": "Full disease architecture preserved.",
+      "never_targeted": "All residual structures",
+      "confidence": "HIGH"
+    },
+    {
+      "pattern": "Post-phototherapy relapse (3-6 months)",
+      "survived": "TRM cells (NB-UVB depletes some but not all). Keratinocyte memory.",
+      "adapted": "Remaining TRM cells re-expand.",
+      "never_targeted": "Complete TRM depletion, keratinocyte epigenetic reset",
+      "confidence": "MODERATE"
+    }
+  ],
+  "residual_hubs": [
+    {
+      "hub": "TRM Survival Niche",
+      "components": "IL-7, IL-15, TGF-beta from keratinocytes",
+      "why_unreachable": "Cytokine blockade silences effector function but doesn't deplete cells",
+      "leverage": "VERY HIGH"
+    },
+    {
+      "hub": "Keratinocyte Epigenetic Lock",
+      "components": "Chromatin at K16, LL-37, S100, CXCL, CCL20. DNA methylation at PSORS1.",
+      "why_unreachable": "Biologics suppress activation but don't reverse chromatin state",
+      "leverage": "HIGH"
+    },
+    {
+      "hub": "IL-15/IL-7 Axis",
+      "components": "IL-15 from keratinocytes, IL-7 from fibroblasts \u2014 dominant TRM survival signals",
+      "why_unreachable": "Not targeted by any current psoriasis therapy",
+      "leverage": "VERY HIGH"
+    },
+    {
+      "hub": "Fibroblast Memory",
+      "components": "Wnt5a, IL-6, IL-8, CCL2 \u2014 sustained without T cell input",
+      "why_unreachable": "Fibroblasts below the epidermal-immune disease model. No stromal targets in psoriasis.",
+      "leverage": "MODERATE"
+    },
+    {
+      "hub": "Vascular Persistence",
+      "components": "Tortuous capillaries, persistent adhesion molecules",
+      "why_unreachable": "Anti-angiogenic approaches not part of psoriasis therapy",
+      "leverage": "MODERATE"
+    },
+    {
+      "hub": "IL-17F Escape Route",
+      "components": "IL-17F signals through IL-17RA/RC \u2014 IL-17Ai block only IL-17A",
+      "why_unreachable": "Only bimekizumab blocks both isoforms",
+      "leverage": "HIGH"
+    }
+  ],
+  "committee_recommendation": {
+    "decision": "RESIDUAL BIOLOGY MAP VALIDATED WITH CONDITIONS \u2014 specific gaps require closure before Phase 3",
+    "vote_distribution": {
+      "APPROVE_WITH_RESERVATIONS": 5,
+      "APPROVE": 2
+    },
+    "agreement_pct": 71,
+    "rationale": "TRM survival niche and IL-15/IL-7 axis represent highest-leverage hubs not targeted by any therapy."
+  },
+  "governance_verification": {
+    "contradictions_preserved": true,
+    "uncertainty_stated": true,
+    "provenance_intact": true,
+    "intervention_prohibition_respected": true,
+    "phase2_boundary_enforced": true
+  },
+  "applied_skills": [
+    "synthera-real-study-execution",
+    "tdte-global-core"
+  ],
+  "prior_missions_referenced": [
+    "TDTE-0006",
+    "TDTE-EXEC-001"
+  ],
+  "dtl_transparency": {
+    "gate_result": "PASS",
+    "domains_contributing": 7
+  },
+  "primary_finding": "CD8+ TRM cells are the earliest surviving event after PASI100. IL-15 and IL-7 maintain their survival independently of IL-17/IL-23/TNF.",
+  "final_principle": "Current therapies achieve pharmacological remission but leave disease architecture intact. Relapse begins with TRM reactivation within days \u2014 a process no approved drug prevents."
+}

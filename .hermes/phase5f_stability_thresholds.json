@@ -1,0 +1,68 @@
+{
+  "threshold_set_id": "PHASE5F-THRESHOLDS-001",
+  "version": "1.0.0",
+  "frozen_before_execution": true,
+  "timestamp": "2026-07-16T20:45:00Z",
+  "thresholds": {
+    "claim_stability": {
+      "conceptual_claim_preservation": 100,
+      "material_claim_scope_preservation": 100,
+      "claim_class_stability": 100,
+      "claim_status_stability": 100
+    },
+    "evidence_stability": {
+      "accepted_evidence_overlap_pct": 95,
+      "opposing_evidence_overlap_pct": 100,
+      "material_evidence_preservation_pct": 100,
+      "mock_mode_preserved": true
+    },
+    "verification_stability": {
+      "primary_verdict_stability_pct": 100,
+      "independent_verdict_stability_pct": 100,
+      "final_adjudication_stability_pct": 100,
+      "escalation_trigger_stability_pct": 100
+    },
+    "contradiction_stability": {
+      "material_contradiction_preservation_pct": 100,
+      "bone_density_contradiction_preserved": true
+    },
+    "calibration_stability": {
+      "dimension_score_max_stddev": 2.0,
+      "aggregate_score_max_range": 3.0,
+      "confidence_classification_stability_pct": 100,
+      "decision_readiness_stability_pct": 100
+    },
+    "decision_stability": {
+      "lead_asset_stability": true,
+      "backup_asset_stability": true,
+      "lead_backup_ranking_stability": true,
+      "terminated_concept_stability": true,
+      "decisive_experiment_stability_pct": 100,
+      "stop_condition_stability_pct": 100,
+      "novo_nordisk_competitor_stability": true,
+      "partnership_timing_stability": true,
+      "avoided_cost_label_stability": true,
+      "structured_business_recommendation_stability": 100
+    },
+    "narrative_stability": {
+      "numerical_drift_prohibited": true,
+      "classification_drift_prohibited": true,
+      "mock_to_live_inflation_prohibited": true,
+      "competitor_to_buyer_drift_prohibited": true,
+      "scenario_to_fact_drift_prohibited": true
+    }
+  },
+  "volatile_fields": [
+    "run_id", "timestamp", "created_at", "last_transition_at",
+    "event_id", "trace_id", "fingerprint", "output_fingerprint",
+    "bundle_id", "calibration_id", "verification_record_id"
+  ],
+  "stability_classifications": {
+    "BITWISE_STABLE": "All outputs identical excluding volatile fields",
+    "STRUCTURALLY_STABLE": "Structured content equivalent; non-material fields differ",
+    "DECISION_STABLE": "Minor variation; all material decisions stable",
+    "STABLE_WITH_EXPLAINED_VARIATION": "Differences attributable within thresholds",
+    "FRAGILE": "Small changes cause material classification shifts",
+    "UNSTABLE": "Equivalent inputs produce unexplained material differences"
+  }
+}

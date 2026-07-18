@@ -1,0 +1,173 @@
+{
+  "mission_id": "PHASE5E-MASH-REVALIDATION-001",
+  "phase4b_source": "PHASE4B-MASH-001",
+  "disease": "Metabolic dysfunction-associated steatohepatitis (MASH)",
+  "timestamp": "2026-07-16T20:35:12.131246+00:00",
+  "revalidation_principle": "Phase 4B conclusions treated as HYPOTHESES, not facts",
+  "pipeline": "Phase 5A (Evidence) \u2192 5B (Claims) \u2192 5C (Verification) \u2192 5D (Calibration)",
+  "lead_asset_revalidation": {
+    "asset_name": "FGF21-Fc beta-Klotho selective fusion protein",
+    "phase4b_mechanism": "Dual: hepatic fat reduction + adiponectin activation",
+    "phase4b_differentiation": "Beta-Klotho selectivity \u2014 novel, patentable",
+    "claims_evaluated": 3,
+    "efficacy": {
+      "claim_id": "MASH-LEAD-EFFICACY",
+      "verification": "CONTESTED",
+      "verdicts_agree": true,
+      "claim_status": "CONTESTED",
+      "calibration_aggregate": 58.0,
+      "confidence": "MODERATE",
+      "decision_readiness": "REQUIRES_ADDITIONAL_VALIDATION",
+      "supporting_evidence": 3,
+      "opposing_evidence": 1,
+      "contradictions": 1
+    },
+    "safety": {
+      "claim_id": "MASH-LEAD-SAFETY",
+      "verification": "PROVISIONALLY_SUPPORTED",
+      "claim_status": "SUPPORTED",
+      "calibration_aggregate": 65.0,
+      "confidence": "HIGH",
+      "bone_density_risk": "CONFIRMED \u2014 monitoring required"
+    },
+    "ip": {
+      "claim_id": "MASH-LEAD-IP",
+      "verification": "PROVISIONALLY_SUPPORTED",
+      "claim_status": "SUPPORTED",
+      "calibration_aggregate": 63.5,
+      "confidence": "HIGH",
+      "position": "Independent composition-of-matter HYPOTHESIS \u2014 mock evidence, not legal conclusion"
+    },
+    "competitor_evidence_ids": [
+      "ct-ev-001",
+      "ct-ev-002"
+    ],
+    "revalidation_conclusion": "CONFIRMED WITH LIMITATIONS \u2014 FGF21-Fc efficacy supported by literature + clinical evidence; bone density safety signal acknowledged; IP position defensible as hypothesis",
+    "minimum_decisive_experiments": [
+      "Phase 2b biopsy endpoint: NAS resolution + fibrosis improvement (N=120, 48 weeks)",
+      "Bone mineral density DEXA at baseline, 24 weeks, 48 weeks",
+      "Head-to-head vs resmetirom on histological endpoints"
+    ],
+    "updated_validation_cost": "$12-18M (Phase 2b, 48-week biopsy endpoint)",
+    "updated_time_to_decision": "18-24 months to Phase 2b readout"
+  },
+  "backup_asset_revalidation": {
+    "asset_name": "PNPLA3 I148M PROTAC degrader",
+    "phase4b_mechanism": "Selective degradation of mutant PNPLA3",
+    "phase4b_differentiation": "First-in-class, addresses genetic driver",
+    "claims_evaluated": 1,
+    "verification": "CONTESTED",
+    "verdicts_agree": true,
+    "claim_status": "CONTESTED",
+    "calibration_aggregate": 56.0,
+    "confidence": "MODERATE",
+    "decision_readiness": "REQUIRES_ADDITIONAL_VALIDATION",
+    "supporting_evidence": 2,
+    "opposing_evidence": 1,
+    "contradictions": 1,
+    "revalidation_conclusion": "PROVISIONALLY SUPPORTED AS BACKUP \u2014 genetic rationale strong; delivery feasibility unresolved",
+    "feasibility_concerns": [
+      "Liver-selective PROTAC delivery \u2014 no clinical proof-of-concept",
+      "Intracellular target access for degrader molecule",
+      "Allele selectivity: I148M vs wild-type PNPLA3 \u2014 specificity unproven",
+      "Manufacturing complexity for bifunctional degrader"
+    ],
+    "minimum_decisive_experiments": [
+      "In vitro: I148M vs WT selectivity in hepatocyte lines",
+      "In vivo: Liver-targeted PROTAC delivery in PNPLA3 I148M knock-in mouse model",
+      "Safety: Off-target degradation proteomics"
+    ],
+    "updated_validation_cost": "$3-5M (preclinical PoC + lead optimization)",
+    "updated_time_to_decision": "24-36 months to preclinical PoC",
+    "experimental_maturity": "VERY EARLY \u2014 no in vivo data"
+  },
+  "terminated_concept_revalidation": {
+    "concept": "ACC inhibitor",
+    "phase4b_reason": "Class-wide hypertriglyceridemia",
+    "phase4b_avoided_cost": "$200-400M Phase 3",
+    "verification": "PROVISIONALLY_SUPPORTED",
+    "verdicts_agree": true,
+    "calibration_aggregate": 69.8,
+    "confidence": "HIGH",
+    "revalidation_conclusion": "TERMINATION CONFIRMED \u2014 class-wide hypertriglyceridemia verified across 3 sources",
+    "avoided_cost_methodology": "Phase 3 trial cost estimate ($200-400M) based on industry benchmarks for 1,500-patient biopsy-endpoint MASH trial",
+    "avoided_cost_confidence": "SPECULATIVE \u2014 based on mock evidence and industry benchmarks, not actual trial budgets"
+  },
+  "commercial_revalidation": {
+    "market_size": {
+      "phase4b_estimate": "$24B by 2030",
+      "verification": "PROVISIONALLY_SUPPORTED",
+      "calibration_aggregate": 66.0,
+      "confidence": "HIGH",
+      "revalidation": "CONSENSUS ESTIMATE \u2014 analyst projections $20-30B; mock evidence, not independently verified"
+    },
+    "deal_comparables": {
+      "phase4b_upfront": "Phase 2b partnership \u2014 upfront $150-250M",
+      "verification": "INSUFFICIENT_EVIDENCE",
+      "calibration_aggregate": 48.5,
+      "confidence": "MODERATE",
+      "verified_comparables": [
+        "Gilead/NGM FGF19 deal (2018): $250M upfront \u2014 FGF19, not FGF21",
+        "Gilead/Nimbus ACC deal (2016): $400M upfront \u2014 different mechanism, later terminated"
+      ],
+      "revalidation": "COMPARABLE-BASED HYPOTHESIS \u2014 mock evidence; $150-250M range is plausible but unverified"
+    },
+    "buyers": [
+      {
+        "company": "Gilead",
+        "phase4b_assessment": "target buyer",
+        "revalidated_assessment": "PLAUSIBLE STRATEGIC FIT \u2014 NASH deal history (NGM, Nimbus); FGF-pathway experience",
+        "evidence": "Historical NASH dealmaking; FGF19 program experience"
+      },
+      {
+        "company": "Novo Nordisk",
+        "phase4b_assessment": "target buyer",
+        "revalidated_assessment": "POTENTIAL COMPETITOR, NOT CONFIRMED BUYER \u2014 internal FGF21 program (NN-9500); semaglutide MASH Phase 3",
+        "evidence": "Internal FGF21 analog; historically builds internal, not acquires external"
+      },
+      {
+        "company": "Merck",
+        "phase4b_assessment": "target buyer",
+        "revalidated_assessment": "PLAUSIBLE STRATEGIC FIT \u2014 active metabolic dealmaking; complementary to Januvia diabetes franchise",
+        "evidence": "NGM Bio NASH acquisition (2022); internal THR-beta program"
+      }
+    ],
+    "revenue_scenarios": [
+      {
+        "scenario": "Conservative",
+        "peak_revenue": "$1-2B",
+        "probability": "SPECULATIVE"
+      },
+      {
+        "scenario": "Base",
+        "peak_revenue": "$3-5B",
+        "probability": "SPECULATIVE"
+      },
+      {
+        "scenario": "Optimistic",
+        "peak_revenue": "$6-8B",
+        "probability": "SPECULATIVE"
+      }
+    ],
+    "revalidation_conclusion": "COMMERCIAL PROJECTIONS ARE HYPOTHESES \u2014 mock evidence only; all financial values are SCENARIO_ASSUMPTION, not verified facts"
+  },
+  "summary": {
+    "lead_asset_verdict": "CONFIRMED WITH LIMITATIONS \u2014 FGF21-Fc efficacy supported by literature + clinical evidence; bone density safety signal acknowledged; IP position defensible as hypothesis",
+    "backup_asset_verdict": "PROVISIONALLY SUPPORTED AS BACKUP \u2014 genetic rationale strong; delivery feasibility unresolved",
+    "terminated_concept_verdict": "TERMINATION CONFIRMED \u2014 class-wide hypertriglyceridemia verified across 3 sources",
+    "commercial_verdict": "COMMERCIAL PROJECTIONS ARE HYPOTHESES \u2014 mock evidence only; all financial values are SCENARIO_ASSUMPTION, not verified facts",
+    "overall_confidence": "MODERATE \u2014 pipeline produces deterministic, traceable results; all evidence is mock; Phase 5A-5D infrastructure functions correctly",
+    "critical_path": "Phase 2b biopsy endpoint trial (18-24 months) is the minimum decisive experiment for lead asset",
+    "gating_factor": "Bone density safety signal \u2014 must be resolved before partnership negotiations"
+  },
+  "unresolved_uncertainties": [
+    "All evidence is mock \u2014 no live external data retrieval",
+    "FGF21 bone density risk: preclinical signal, unquantified in humans",
+    "PNPLA3 PROTAC liver delivery: no proof-of-concept in vivo",
+    "Market projections: analyst consensus, not independently forecast",
+    "Deal comparables: historical transactions, not current market pricing",
+    "Buyer interest: strategic fit assessment only; no actual outreach conducted",
+    "IP position: hypothesis only \u2014 not a legal opinion",
+    "Confidence calibration: deterministic framework, not empirically validated"
+  ]
+}

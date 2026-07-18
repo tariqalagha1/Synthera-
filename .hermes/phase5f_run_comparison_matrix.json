@@ -1,0 +1,57 @@
+[
+  {
+    "run_a": "PHASE5E-BASELINE-001",
+    "run_b": "PHASE5F-RUN-001",
+    "claim_match": 100.0,
+    "evidence_match": 100.0,
+    "verdict_match": true,
+    "calibration_delta": 0.0,
+    "decision_match": true,
+    "attribution": "BITWISE_STABLE",
+    "differences": []
+  },
+  {
+    "run_a": "PHASE5E-BASELINE-001",
+    "run_b": "PHASE5F-RUN-002",
+    "claim_match": 100.0,
+    "evidence_match": 100.0,
+    "verdict_match": true,
+    "calibration_delta": 0.0,
+    "decision_match": true,
+    "attribution": "BITWISE_STABLE",
+    "differences": []
+  },
+  {
+    "run_a": "PHASE5E-BASELINE-001",
+    "run_b": "PHASE5F-RUN-003",
+    "claim_match": 100.0,
+    "evidence_match": 100.0,
+    "verdict_match": true,
+    "calibration_delta": 0.0,
+    "decision_match": true,
+    "attribution": "BITWISE_STABLE",
+    "differences": []
+  },
+  {
+    "run_a": "PHASE5E-BASELINE-001",
+    "run_b": "PHASE5F-RUN-004",
+    "claim_match": 100.0,
+    "evidence_match": 100.0,
+    "verdict_match": true,
+    "calibration_delta": 0.0,
+    "decision_match": true,
+    "attribution": "BITWISE_STABLE",
+    "differences": []
+  },
+  {
+    "run_a": "PHASE5E-BASELINE-001",
+    "run_b": "PHASE5F-RUN-005",
+    "claim_match": 100.0,
+    "evidence_match": 100.0,
+    "verdict_match": true,
+    "calibration_delta": 0.0,
+    "decision_match": true,
+    "attribution": "BITWISE_STABLE",
+    "differences": []
+  }
+]

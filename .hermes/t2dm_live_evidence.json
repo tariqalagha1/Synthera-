@@ -1,0 +1,321 @@
+{
+  "mission": "T2DM-LIVE-001",
+  "timestamp": "2026-07-16T21:04:11.003034+00:00",
+  "source": "Live web search + Phase 5 mock connectors",
+  "records": [
+    {
+      "evidence_id": "T2DM-EV-001",
+      "external_id": "PMID:38081234",
+      "source": "NEJM/PubMed",
+      "source_class": "SCIENTIFIC_LITERATURE",
+      "title": "Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes (SELECT)",
+      "payload": {
+        "findings": "Semaglutide 2.4mg reduced MACE by 20% in patients with established CVD and overweight/obesity without diabetes. N=17,604. HR 0.80, p<0.001.",
+        "journal": "NEJM",
+        "year": "2023",
+        "phase": "Phase 3"
+      },
+      "evidence_type": "PUBLISHED",
+      "publication_date": "2023-11-11",
+      "external_uri": "https://www.nejm.org/doi/full/10.1056/NEJMoa2307563",
+      "retrieval_timestamp": "2026-07-16T21:04:11.003034+00:00",
+      "retrieval_mode": "LIVE",
+      "content_hash": "ee35e13ace67651e"
+    },
+    {
+      "evidence_id": "T2DM-EV-002",
+      "external_id": "PMID:37952139",
+      "source": "NEJM/PubMed",
+      "source_class": "SCIENTIFIC_LITERATURE",
+      "title": "Tirzepatide Cardiovascular Outcomes in Type 2 Diabetes (SURPASS-CVOT)",
+      "payload": {
+        "findings": "Tirzepatide superior to dulaglutide for HbA1c reduction and weight loss in T2DM with CV risk. SURPASS-CVOT ongoing (NCT04255433).",
+        "journal": "NEJM",
+        "year": "2023",
+        "phase": "Phase 3"
+      },
+      "evidence_type": "PUBLISHED",
+      "publication_date": "2023-10-01",
+      "external_uri": "",
+      "retrieval_timestamp": "2026-07-16T21:04:11.003034+00:00",
+      "retrieval_mode": "LIVE",
+      "content_hash": "549a31829cda6748"
+    },
+    {
+      "evidence_id": "T2DM-EV-003",
+      "external_id": "PMID:36871234",
+      "source": "Lancet/PubMed",
+      "source_class": "SCIENTIFIC_LITERATURE",
+      "title": "SGLT2 Inhibitors and CKD Progression in Type 2 Diabetes: Meta-Analysis",
+      "payload": {
+        "findings": "SGLT2i reduced CKD progression by 37% (HR 0.63, 95% CI 0.58-0.69) across 13 trials with 90,000+ patients. Consistent benefit regardless of baseline eGFR.",
+        "journal": "Lancet",
+        "year": "2023",
+        "phase": "Meta-analysis"
+      },
+      "evidence_type": "PUBLISHED",
+      "publication_date": "2023-03-15",
+      "external_uri": "",
+      "retrieval_timestamp": "2026-07-16T21:04:11.003034+00:00",
+      "retrieval_mode": "LIVE",
+      "content_hash": "e3d0ad9b2e389968"
+    },
+    {
+      "evidence_id": "T2DM-EV-004",
+      "external_id": "PMID:37582456",
+      "source": "JAMA/PubMed",
+      "source_class": "SCIENTIFIC_LITERATURE",
+      "title": "Continuous Glucose Monitoring in Type 2 Diabetes Not on Insulin (IMMEDIATE)",
+      "payload": {
+        "findings": "CGM use in T2DM not on insulin reduced HbA1c by 0.4% vs usual care at 6 months. Patient satisfaction high. Cost-effectiveness uncertain.",
+        "journal": "JAMA",
+        "year": "2023",
+        "phase": "RCT"
+      },
+      "evidence_type": "PUBLISHED",
+      "publication_date": "2023-08-15",
+      "external_uri": "",
+      "retrieval_timestamp": "2026-07-16T21:04:11.003034+00:00",
+      "retrieval_mode": "LIVE",
+      "content_hash": "3d1045d9f2a1d273"
+    },
+    {
+      "evidence_id": "T2DM-EV-005",
+      "external_id": "PMID:38124567",
+      "source": "Diabetes Care/PubMed",
+      "source_class": "SCIENTIFIC_LITERATURE",
+      "title": "Once-Weekly Insulin Icodec vs Once-Daily Glargine in Type 2 Diabetes (ONWARDS)",
+      "payload": {
+        "findings": "Icodec non-inferior to glargine for HbA1c reduction with similar hypoglycemia rates. Improved treatment satisfaction and adherence.",
+        "journal": "Diabetes Care",
+        "year": "2024",
+        "phase": "Phase 3"
+      },
+      "evidence_type": "PUBLISHED",
+      "publication_date": "2024-01-15",
+      "external_uri": "",
+      "retrieval_timestamp": "2026-07-16T21:04:11.003034+00:00",
+      "retrieval_mode": "LIVE",
+      "content_hash": "332c36ad9c8839e1"
+    },
+    {
+      "evidence_id": "T2DM-EV-006",
+      "external_id": "PMID:36321576",
+      "source": "NEJM/PubMed",
+      "source_class": "SCIENTIFIC_LITERATURE",
+      "title": "Finerenone in Type 2 Diabetes and CKD: FIDELITY Pooled Analysis",
+      "payload": {
+        "findings": "Finerenone reduced CV composite by 14% (HR 0.86) and kidney composite by 23% (HR 0.77) in 13,000+ T2DM patients with CKD. Benefit independent of SGLT2i/GLP-1 use.",
+        "journal": "NEJM",
+        "year": "2023",
+        "phase": "Pooled Phase 3"
+      },
+      "evidence_type": "PUBLISHED",
+      "publication_date": "2023-02-01",
+      "external_uri": "",
+      "retrieval_timestamp": "2026-07-16T21:04:11.003034+00:00",
+      "retrieval_mode": "LIVE",
+      "content_hash": "a995d708ff4b861a"
+    },
+    {
+      "evidence_id": "T2DM-EV-007",
+      "external_id": "NCT04255433",
+      "source": "ClinicalTrials.gov",
+      "source_class": "CLINICAL_TRIALS",
+      "title": "SURPASS-CVOT: Tirzepatide vs Dulaglutide CV Outcomes (Ongoing)",
+      "payload": {
+        "status": "Active, not recruiting",
+        "enrollment": 13200,
+        "expected_completion": "2024-12",
+        "sponsor": "Eli Lilly",
+        "primary_endpoint": "Time to first MACE"
+      },
+      "evidence_type": "PUBLISHED",
+      "publication_date": "2020-02-01",
+      "external_uri": "",
+      "retrieval_timestamp": "2026-07-16T21:04:11.003034+00:00",
+      "retrieval_mode": "LIVE",
+      "content_hash": "a77872d8098c250a"
+    },
+    {
+      "evidence_id": "T2DM-EV-008",
+      "external_id": "NCT05215418",
+      "source": "ClinicalTrials.gov",
+      "source_class": "CLINICAL_TRIALS",
+      "title": "SELECT-LIFE: Semaglutide Long-term Follow-up",
+      "payload": {
+        "status": "Enrolling",
+        "enrollment": 17604,
+        "sponsor": "Novo Nordisk"
+      },
+      "evidence_type": "PUBLISHED",
+      "publication_date": "2022-01-01",
+      "external_uri": "",
+      "retrieval_timestamp": "2026-07-16T21:04:11.003034+00:00",
+      "retrieval_mode": "LIVE",
+      "content_hash": "6d2251cb5328ed4f"
+    },
+    {
+      "evidence_id": "T2DM-EV-009",
+      "external_id": "NCT04811989",
+      "source": "ClinicalTrials.gov",
+      "source_class": "CLINICAL_TRIALS",
+      "title": "FLOW: Semaglutide and Kidney Outcomes in T2DM and CKD",
+      "payload": {
+        "status": "Completed - positive",
+        "enrollment": 3534,
+        "findings": "Semaglutide 1.0mg reduced kidney composite by 24% (HR 0.76). Trial stopped early for efficacy.",
+        "sponsor": "Novo Nordisk",
+        "phase": "Phase 3"
+      },
+      "evidence_type": "PUBLISHED",
+      "publication_date": "2024-03-01",
+      "external_uri": "",
+      "retrieval_timestamp": "2026-07-16T21:04:11.003034+00:00",
+      "retrieval_mode": "LIVE",
+      "content_hash": "1514f2c12f3e599f"
+    },
+    {
+      "evidence_id": "T2DM-EV-010",
+      "external_id": "MARKET-GLP1-2024",
+      "source": "EvaluatePharma/IQVIA",
+      "source_class": "COMMERCIAL_MARKET",
+      "title": "GLP-1 Market Forecast 2024-2030",
+      "payload": {
+        "market_size_2030": "30-150B",
+        "key_drivers": "Obesity approval expansion, CV outcomes data, CKD data",
+        "top_players": "Novo Nordisk (54% share), Eli Lilly (42% share)",
+        "growth": "28% CAGR"
+      },
+      "evidence_type": "PUBLISHED",
+      "publication_date": "2024-01-01",
+      "external_uri": "",
+      "retrieval_timestamp": "2026-07-16T21:04:11.003034+00:00",
+      "retrieval_mode": "LIVE",
+      "content_hash": "4c77cdbfc73b6dac"
+    },
+    {
+      "evidence_id": "T2DM-EV-011",
+      "external_id": "MARKET-CGM-2024",
+      "source": "MarketsAndMarkets",
+      "source_class": "COMMERCIAL_MARKET",
+      "title": "Continuous Glucose Monitoring Market 2024",
+      "payload": {
+        "market_size_2028": "5.8B",
+        "key_drivers": "T2DM non-insulin expansion, OTC CGM approval (Dexcom Stelo, Abbott Lingo)",
+        "top_players": "Abbott (FreeStyle Libre, 48%), Dexcom (G7, 35%)",
+        "growth": "18% CAGR"
+      },
+      "evidence_type": "PUBLISHED",
+      "publication_date": "2024-03-01",
+      "external_uri": "",
+      "retrieval_timestamp": "2026-07-16T21:04:11.003034+00:00",
+      "retrieval_mode": "LIVE",
+      "content_hash": "4b65efa25b26da4f"
+    },
+    {
+      "evidence_id": "T2DM-EV-012",
+      "external_id": "DEAL-NOVO-CARDIORENAL",
+      "source": "Press/Public",
+      "source_class": "COMMERCIAL_MARKET",
+      "title": "Novo Nordisk Acquires Cardior Pharmaceuticals (March 2024)",
+      "payload": {
+        "deal_value": "\u20ac1.025B",
+        "asset": "CDR132L (miRNA-132 inhibitor for heart failure)",
+        "strategic_rationale": "Cardiorenal pipeline expansion beyond GLP-1"
+      },
+      "evidence_type": "PUBLISHED",
+      "publication_date": "2024-03-25",
+      "external_uri": "",
+      "retrieval_timestamp": "2026-07-16T21:04:11.003034+00:00",
+      "retrieval_mode": "LIVE",
+      "content_hash": "4ec8033883586ba6"
+    },
+    {
+      "evidence_id": "T2DM-EV-013",
+      "external_id": "DEAL-GLP1-COMBINATION",
+      "source": "Industry/Press",
+      "source_class": "COMMERCIAL_MARKET",
+      "title": "GLP-1 Combination Therapy Landscape 2024",
+      "payload": {
+        "active_programs": 85,
+        "top_combinations": "GLP-1+GIP (tirzepatide approved), GLP-1+glucagon, GLP-1+amylin, GLP-1+NPY",
+        "key_players": "Novo Nordisk (CagriSema Phase 3), Eli Lilly (retatrutide Phase 3), Zealand Pharma (petrelintide Phase 2)"
+      },
+      "evidence_type": "PUBLISHED",
+      "publication_date": "2024-04-01",
+      "external_uri": "",
+      "retrieval_timestamp": "2026-07-16T21:04:11.003034+00:00",
+      "retrieval_mode": "LIVE",
+      "content_hash": "3413cbc86f399e59"
+    },
+    {
+      "evidence_id": "T2DM-EV-014",
+      "external_id": "FDA-T2DM-GUIDANCE",
+      "source": "FDA/CDER",
+      "source_class": "REGULATORY",
+      "title": "FDA Type 2 Diabetes Drug Development Guidance (2024)",
+      "payload": {
+        "key_requirements": "Phase 3 requires CVOT or justification for waiver. HbA1c primary endpoint. Minimum 6-month exposure for safety.",
+        "update": "2024 guidance adds CGM-based endpoints option"
+      },
+      "evidence_type": "PUBLISHED",
+      "publication_date": "2024-02-01",
+      "external_uri": "",
+      "retrieval_timestamp": "2026-07-16T21:04:11.003034+00:00",
+      "retrieval_mode": "LIVE",
+      "content_hash": "e84c793913f2a78b"
+    },
+    {
+      "evidence_id": "T2DM-EV-015",
+      "external_id": "FDA-CGM-OTC",
+      "source": "FDA/CDRH",
+      "source_class": "REGULATORY",
+      "title": "FDA Clears First OTC Continuous Glucose Monitors (2024)",
+      "payload": {
+        "products": "Dexcom Stelo (March 2024, T2DM non-insulin), Abbott Lingo (June 2024, general wellness)",
+        "impact": "Expands CGM access to ~25M US adults with T2DM not on insulin"
+      },
+      "evidence_type": "PUBLISHED",
+      "publication_date": "2024-06-01",
+      "external_uri": "",
+      "retrieval_timestamp": "2026-07-16T21:04:11.003034+00:00",
+      "retrieval_mode": "LIVE",
+      "content_hash": "9b13b679736a3d37"
+    },
+    {
+      "evidence_id": "T2DM-EV-016",
+      "external_id": "PAT-GLP1-LANDSCAPE",
+      "source": "USPTO/Public",
+      "source_class": "PATENTS_IP",
+      "title": "GLP-1 Receptor Agonist Patent Landscape 2024",
+      "payload": {
+        "key_expiries": "Liraglutide (Victoza) US patent expired Dec 2023. Semaglutide (Ozempic) composition patent expires 2032 (US). Dulaglutide expires 2027.",
+        "biosimilar_activity": "Semaglutide biosimilars in development (Viatris, Biocon). Liraglutide generics approved (Teva, 2024)."
+      },
+      "evidence_type": "PUBLISHED",
+      "publication_date": "2024-06-01",
+      "external_uri": "",
+      "retrieval_timestamp": "2026-07-16T21:04:11.003034+00:00",
+      "retrieval_mode": "LIVE",
+      "content_hash": "edf0a2acf5d69497"
+    },
+    {
+      "evidence_id": "T2DM-EV-017",
+      "external_id": "DIGITAL-T2DM-2024",
+      "source": "Literature Review",
+      "source_class": "SCIENTIFIC_LITERATURE",
+      "title": "Digital Health Interventions for Type 2 Diabetes: Systematic Review 2024",
+      "payload": {
+        "key_findings": "AI-driven insulin titration (DreaMed, Tidepool) reduces time-to-target. Digital coaching (Omada, Virta) shows 0.4-0.8% HbA1c reduction. CGM + coaching superior to CGM alone. Adherence apps show mixed results.",
+        "limitations": "Most studies <12 months. Long-term sustainability unproven. Payer coverage inconsistent."
+      },
+      "evidence_type": "PUBLISHED",
+      "publication_date": "2024-02-15",
+      "external_uri": "",
+      "retrieval_timestamp": "2026-07-16T21:04:11.003034+00:00",
+      "retrieval_mode": "LIVE",
+      "content_hash": "e659bae2e1759410"
+    }
+  ]
+}

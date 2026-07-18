@@ -1,0 +1,43 @@
+{
+  "mission_id": "HERMES-FINDING-CHAIN-001",
+  "certification_date": "2026-07-15",
+  "invariants": {
+    "HERMES-CHAIN-INV-001": "INSTALLED",
+    "unapproved_chain_blocked": "ENFORCED",
+    "hypothesis_fact_separation": "ENFORCED",
+    "scientific_opportunity_asset_separation": "ENFORCED",
+    "asset_income_separation": "ENFORCED"
+  },
+  "findings_graph": {
+    "node_types": 25,
+    "edge_types": 20,
+    "hypothesis_statuses": 23,
+    "chain_events": 31
+  },
+  "modules": {
+    "finding_types": "IMPLEMENTED",
+    "findings_graph": "IMPLEMENTED",
+    "finding_chain_planner": "IMPLEMENTED",
+    "chain_authorization_gate": "IMPLEMENTED",
+    "chain_claim_classifier": "IMPLEMENTED",
+    "chain_asset_gate": "IMPLEMENTED",
+    "finding_chain_coordinator": "IMPLEMENTED"
+  },
+  "tests": {
+    "finding_chain_tests": "39 passed",
+    "regression_tests": "110 passed",
+    "total": "149 passed"
+  },
+  "scenarios": {
+    "scenario_1_residual_biology": "PASS",
+    "scenario_2_contradictory_trial": "PASS",
+    "scenario_3_failed_asset_rescue": "PASS",
+    "scenario_4_no_ownership": "PASS",
+    "scenario_5_unsupported_valuation": "PASS",
+    "scenario_6_service_vs_asset": "PASS",
+    "scenario_7_decision_reversal": "PASS",
+    "scenario_8_no_viable_opportunity": "PASS",
+    "negative_scenarios": "10 tests PASSED"
+  },
+  "verdict": "GOVERNED FINDING-CHAINING ENGINE CERTIFIED"
+}

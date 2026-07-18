@@ -1,0 +1,10 @@
+{
+  "classification": "BITWISE_STABLE",
+  "claim_preservation": 100.0,
+  "evidence_overlap": 100.0,
+  "verification_stability": 100.0,
+  "contradiction_preservation": 100.0,
+  "calibration_stability": 100.0,
+  "decision_stability": 100.0,
+  "violations": []
+}

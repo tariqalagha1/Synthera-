@@ -1,0 +1,30 @@
+{
+  "mission_id": "TDTE-ED-DEEP-CORRECTION-002",
+  "parent_mission": "TDTE-ED-DEEP-REPURPOSING-001",
+  "date": "2026-07-16",
+  "final_verdict": "MAJOR PROVENANCE ERRORS CORRECTED",
+  "clinical_trial_readiness": "NOT READY FOR HUMAN INTERVENTION",
+  "minimum_next_experiment_level": 1,
+  "minimum_next_experiment": "Human ex-vivo corporal tissue study with losartan for TGF-β1 suppression, collagen ratio, and alpha-SMA in PDE5i-refractory post-prostatectomy tissue",
+  "corrected_claims": [
+    {"claim_id": "ED-CORR-001", "compound": "Losartan", "claim": "Fibrosis irreversibility window is 3-12 months in humans", "status": "OVERSTATED", "correction": "No human longitudinal study establishes this. Animal model synthesis + 1 small human observational study (n=19). Contradiction: Qiu 2012 rat study shows 4-week delay equally effective."},
+    {"claim_id": "ED-CORR-002", "compound": "Losartan", "claim": "Negative human data may be confounded by timing", "status": "MISATTRIBUTED", "correction": "Negative data (Ismail 2019) tested ARBs in hypertensive men with established ED — wrong population for post-prostatectomy prevention claim. This is population mismatch, not confounding by timing."},
+    {"claim_id": "ED-CORR-003", "compound": "ALCAR", "claim": "ALCAR supports cavernous nerve regeneration", "status": "MISATTRIBUTED", "correction": "Zero human ALCAR monotherapy data. Animal nNOS data real but limited. All human ED data uses propionyl-L-carnitine + PDE5i combination. ALCAR ≠ PLC."},
+    {"claim_id": "ED-CORR-004", "compound": "SAR407899", "claim": "SAR407899 is additive with vardenafil in human PDE5i-non-responder tissue", "status": "MISATTRIBUTED", "correction": "The compound showing vardenafil additivity is Y-27632 (PMID 27763717), NOT SAR407899. SAR407899 reached Phase 2 but results never published; compound abandoned."}
+  ],
+  "candidate_status_changes": {
+    "losartan": {"previous": "CONDITIONAL_HYPOTHESIS", "corrected": "CONDITIONAL_HYPOTHESIS_WEAKENED", "reason": "Negative human data is INDIRECT (wrong population). Hypothesis intact but human evidence base is population-mismatched"},
+    "alcarnitine_monotherapy": {"previous": "CONDITIONAL_HYPOTHESIS", "corrected": "TERMINATED", "reason": "Zero human monotherapy data. Attribution failure confirmed"},
+    "propionyl_carnitine_combo": {"previous": "NOT_SEPARATED", "corrected": "CONDITIONAL_HYPOTHESIS", "reason": "Single positive RCT (n=96). Combination signal only"},
+    "sar407899": {"previous": "INVESTIGATIONAL", "corrected": "TERMINATED", "reason": "Phase 2 completed 2009, results unpublished, compound abandoned"},
+    "y27632": {"previous": "NOT_IDENTIFIED", "corrected": "MECHANISM_VALID_DRUG_NOT_QUALIFIED", "reason": "Research tool only; never in human trials"},
+    "fasudil": {"previous": "NOT_ASSESSED", "corrected": "REQUIRES_PHARMACOLOGY_VALIDATION", "reason": "Approved (Japan/China, IV). Zero human penile tissue data"}
+  },
+  "disease_model_changes": [
+    "Fibrosis timeline: universal irreversibility deadline → progressive worsening documented; reversibility window not established in humans",
+    "Fibrosis causation: implicit primary driver → unresolved (primary/secondary/marker)",
+    "ARB mechanism: timing-confounded → population-mismatched (hypertensive ED ≠ post-prostatectomy prevention)",
+    "Carnitine: ALCAR monotherapy → PLC+PDE5i combination only",
+    "ROCK: SAR407899 lead → Y-27632 validated in human tissue but is research tool; no approved drug qualifies"
+  ]
+}

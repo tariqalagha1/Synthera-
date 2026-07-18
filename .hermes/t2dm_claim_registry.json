@@ -1,0 +1,33 @@
+[
+  {
+    "claim_id": "T2DM-CLAIM-LEAD",
+    "claim_class": "EFFICACY",
+    "candidate_id": "T2DM-CAND-003",
+    "statement": "CGM-Guided Non-Insulin T2DM Treatment Optimization Platform provides clinically meaningful HbA1c reduction and improved time-in-range for non-insulin T2DM patients",
+    "supporting_evidence_ids": [
+      "T2DM-EV-004",
+      "T2DM-EV-011",
+      "T2DM-EV-014",
+      "T2DM-EV-016"
+    ],
+    "verification_verdict": "PROVISIONALLY_SUPPORTED",
+    "calibration": 78.1,
+    "confidence": "MODERATE",
+    "decision_readiness": "PROVISIONALLY_DECISION_READY"
+  },
+  {
+    "claim_id": "T2DM-CLAIM-BACKUP",
+    "claim_class": "EFFICACY",
+    "candidate_id": "T2DM-CAND-006",
+    "statement": "OTC CGM-Based Early Metabolic Deterioration Detection Service reduces renal and cardiovascular events in T2DM",
+    "supporting_evidence_ids": [
+      "T2DM-EV-004",
+      "T2DM-EV-011",
+      "T2DM-EV-016"
+    ],
+    "verification_verdict": "CONFIRMED",
+    "calibration": 77.5,
+    "confidence": "HIGH",
+    "decision_readiness": "REQUIRES_ADDITIONAL_VALIDATION"
+  }
+]

@@ -1,0 +1,106 @@
+{
+  "mission_id": "PHASE4B-MASH-001",
+  "disease": "Metabolic dysfunction-associated steatohepatitis (MASH)",
+  "timestamp": "2026-07-16T20:57:51.756405+00:00",
+  "metrics": {
+    "total_findings": 17,
+    "total_route_hops": 7,
+    "same_engine_hops": 2,
+    "cross_engine_hops": 5,
+    "assets_generated": 3,
+    "contradictions_detected": 1,
+    "concepts_terminated": 1,
+    "maximum_depth": 5,
+    "engines_engaged": [
+      "ASSET",
+      "EVIDENCE",
+      "MECHANISM"
+    ],
+    "avoided_cost_estimate": "$200-400M (ACC inhibitor Phase 3)"
+  },
+  "lead_asset": {
+    "name": "FGF21-Fc beta-Klotho selective fusion protein",
+    "mechanism": "Dual: hepatic fat reduction + adiponectin activation",
+    "differentiation": "Beta-Klotho selectivity \u2014 novel, patentable",
+    "target_population": "MASH F2-F3, NAS >= 4",
+    "safety": "Bone density monitoring required (MODERATE risk)",
+    "ip_position": "Independent composition-of-matter + method-of-use",
+    "phase": "Preclinical \u2014 Phase 1 ready in 12 months"
+  },
+  "backup_asset": {
+    "name": "PNPLA3 I148M PROTAC degrader",
+    "mechanism": "Selective degradation of mutant PNPLA3",
+    "differentiation": "First-in-class, addresses genetic driver",
+    "target_population": "PNPLA3 I148M carriers (~30% of MASH)"
+  },
+  "terminated_concepts": [
+    {
+      "concept": "ACC inhibitor",
+      "reason": "Class-wide hypertriglyceridemia",
+      "avoided_cost": "$200-400M Phase 3"
+    }
+  ],
+  "commercial": {
+    "market_size": "$24B by 2030",
+    "peak_revenue_estimate": "$4-6B (FGF21 class)",
+    "fastest_revenue_route": "Phase 2b partnership \u2014 upfront $150-250M",
+    "target_buyers": [
+      "Gilead",
+      "Novo Nordisk",
+      "Merck"
+    ],
+    "time_to_first_revenue": "18-24 months (partnership upfront)",
+    "decisive_validation": "Phase 2b biopsy endpoint (NAS resolution + fibrosis)"
+  },
+  "route_log": [
+    {
+      "hop": 1,
+      "from": "EVIDENCE",
+      "to": "EVIDENCE",
+      "action": "TARGET_VALIDATION_SEARCH",
+      "findings": 5
+    },
+    {
+      "hop": 2,
+      "from": "EVIDENCE",
+      "to": "MECHANISM",
+      "action": "CAUSAL_DIRECTION_TEST",
+      "findings": 1
+    },
+    {
+      "hop": 3,
+      "from": "MECHANISM",
+      "to": "ASSET",
+      "action": "MODALITY_SELECTION",
+      "findings": 1
+    },
+    {
+      "hop": "3b",
+      "from": "MECHANISM",
+      "to": "ASSET",
+      "action": "MODALITY_SELECTION",
+      "note": "Backup from contradiction"
+    },
+    {
+      "hop": 4,
+      "from": "ASSET",
+      "to": "MECHANISM",
+      "action": "TISSUE_SPECIFICITY_MODEL",
+      "findings": 1
+    },
+    {
+      "hop": "4b",
+      "from": "ASSET",
+      "to": "EVIDENCE",
+      "action": "COMPETITOR_LANDSCAPE_REFRESH",
+      "findings": 3
+    },
+    {
+      "hop": 5,
+      "from": "ASSET",
+      "to": "ASSET",
+      "action": "IP_DIFFERENTIATION_STRATEGY",
+      "findings": 3
+    }
+  ]
+}

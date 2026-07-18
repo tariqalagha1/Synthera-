@@ -1,0 +1,70 @@
+{
+  "phase": "5D",
+  "title": "Deterministic Confidence Calibration — Gate Report",
+  "timestamp": "2026-07-16T20:30:00Z",
+  "git_commit": "e2bd2df3a4dac8180d05b7cd6a6f89be53c71497",
+  "phase5a_artifact_verified": true,
+  "phase5b_artifact_verified": true,
+  "phase5c_artifact_verified": true,
+  "files_created": [
+    "src/synthera/enterprise/phase5/calibration_errors.py",
+    "src/synthera/enterprise/phase5/confidence_types.py",
+    "src/synthera/enterprise/phase5/calibration_rules.py",
+    "src/synthera/enterprise/phase5/confidence_calibrator.py",
+    "src/synthera/enterprise/phase5/calibration_profiles.py",
+    "src/synthera/enterprise/phase5/sensitivity_analyzer.py",
+    "src/synthera/enterprise/phase5/calibration_registry.py",
+    "tests/phase5d/test_calibration.py"
+  ],
+  "files_modified": [],
+  "changes_outside_phase5d": [],
+  "findings_module_diff_status": "ZERO CHANGES",
+  "seven_dimensions_implemented": [
+    "EVIDENCE_STRENGTH", "EVIDENCE_DIVERSITY", "PROVENANCE_INTEGRITY",
+    "VERIFICATION_CONSISTENCY", "CONTRADICTION_BURDEN",
+    "INDEPENDENCE_QUALITY", "APPLICABILITY_COMPLETENESS"
+  ],
+  "profiles_implemented": [
+    "balanced-scientific", "safety-sensitive", "regulatory-sensitive",
+    "commercial-screening", "operational-readiness"
+  ],
+  "confidence_classifications": ["VERY_LOW", "LOW", "MODERATE", "HIGH", "VERY_HIGH"],
+  "decision_readiness_classifications": [
+    "NOT_DECISION_READY", "EXPLORATORY_ONLY", "REQUIRES_ADDITIONAL_VALIDATION",
+    "PROVISIONALLY_DECISION_READY", "DECISION_READY"
+  ],
+  "evidence_validity_classifications": [
+    "NO_EVIDENCE", "MOCK_ONLY", "LIVE_ONLY", "HYBRID",
+    "CONTESTED_MOCK_ONLY", "CONTESTED_LIVE", "CONTESTED_HYBRID"
+  ],
+  "hard_rules_implemented": 10,
+  "penalties_tested": ["mock_decision_cap", "material_contradiction_cap", "independence_cap"],
+  "caps_tested": ["mock_decision_cap", "material_contradiction_cap_at_60", "independence_cap_at_50"],
+  "sensitivity_scenarios_tested": ["profile_change", "evidence_removal"],
+  "fragility_scenarios": 2,
+  "calibration_history_tests": ["latest_lookup", "history_preserved", "classification_lookup"],
+  "phase5d_focused_test_count": 44,
+  "phase5c_regression_count": 50,
+  "phase5b_regression_count": 106,
+  "phase5a_regression_count": 151,
+  "selected_legacy_regression_count": 455,
+  "total_tests_passed": 806,
+  "full_suite_status": "NOT COMPLETED",
+  "network_calls": 0,
+  "mock_evidence_count": "All",
+  "live_evidence_count": 0,
+  "calibration_infrastructure_verdict": "PASS",
+  "structural_calibration_verdict": "PASS",
+  "empirical_calibration_verdict": "NOT YET VALIDATED",
+  "live_evidence_validity_verdict": "NOT YET VALIDATED",
+  "independence_quality_verdict": "LIMITED",
+  "full_regression_verdict": "NOT COMPLETED",
+  "known_limitations": [
+    "All evidence is mock — calibration is simulation-level only",
+    "Empirical calibration not validated (no outcome-labelled historical data)",
+    "Independence is LIMITED (SAME_MODEL_SEPARATE_CONTEXT)",
+    "Confidence is NOT probability — it is a deterministic scoring framework",
+    "Full 2066-test repository suite not completed"
+  ],
+  "final_phase5d_verdict": "PHASE 5D: CERTIFIED PASS"
+}

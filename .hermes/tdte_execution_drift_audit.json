@@ -1,0 +1,104 @@
+{
+  "investigation_id": "TDTE-EXECUTION-DRIFT-001",
+  "mission_type": "Execution System Investigation",
+  "target": "TDTE-EXEC-003 (Psoriasis) End-to-End Execution Chain",
+  "date": "2026-07-13",
+  "root_cause_verdict": "MULTIFACTOR EXECUTION FAILURE",
+  "repair_verdict": "PROMPT AND ROUTING REPAIR",
+  "executive_summary": {
+    "finding": "TDTE-EXEC-003 required 6 separate user prompts to advance through 5 phases (Phase 2 through 5H). The fragmentation is caused by three converging defects: (1) Phase-local prompting — each prompt authorized only one phase, (2) No phase-to-phase routing logic — scripts are standalone and exit after artifact generation, (3) Gate decisions are text labels, not routing instructions. The existing Synthera architecture (OrchestrationEngine, StateMachine, LangGraph workflow) supports single-manifest execution but lacks the TDTE multi-phase pipeline routing. The repair requires ~180 lines of code (GateResult dataclass, phase return contract, mission state persistence, mission driver) and a mission-level prompt template. No major architectural change is required.",
+    "genuine_stop_conditions": 2,
+    "unnecessary_stops": 4,
+    "min_prompts_needed": 2,
+    "actual_prompts_used": 6
+  },
+  "defects": [
+    {
+      "id": "DEFECT-001",
+      "severity": "CRITICAL",
+      "classification": "No Phase-to-Phase Routing Logic",
+      "location": "All TDTE phase scripts + orchestration_engine.py",
+      "description": "No code chains phases. Each script runs standalone and exits. The OrchestrationEngine executes one manifest then marks mission COMPLETE."
+    },
+    {
+      "id": "DEFECT-002",
+      "severity": "CRITICAL",
+      "classification": "Phase-Local Prompting",
+      "location": "User prompts (not in code)",
+      "description": "Each prompt defined exactly one phase scope. No prompt authorized continuous execution through multiple phases."
+    },
+    {
+      "id": "DEFECT-003",
+      "severity": "HIGH",
+      "classification": "Standalone Script Architecture",
+      "location": "tdte_exec_003_phase{3,4,4a,5h}.py",
+      "description": "All scripts use if __name__ == '__main__' guard. Main produces artifacts and exits. No return value indicating continuation intent."
+    },
+    {
+      "id": "DEFECT-004",
+      "severity": "HIGH",
+      "classification": "No Persistent Mission State",
+      "location": "Between Hermes sessions",
+      "description": "Scientific state must be reconstructed from JSON artifacts each phase. No structured mission state file persists across phases."
+    },
+    {
+      "id": "DEFECT-005",
+      "severity": "MEDIUM",
+      "classification": "Gate-as-Text-Not-Action",
+      "location": "All phase scripts",
+      "description": "Gate decisions are strings/JSON fields describing what should happen next but not triggering it."
+    },
+    {
+      "id": "DEFECT-006",
+      "severity": "MEDIUM",
+      "classification": "Overly Restrictive Stop Language",
+      "location": "Phase 4A prompt: 'Do not proceed to Phase 5'",
+      "description": "Absolute stop blocked valid hypothesis-conditioned continuation branch."
+    },
+    {
+      "id": "DEFECT-007",
+      "severity": "MEDIUM",
+      "classification": "No Mission-Level Completion Predicate",
+      "location": "No such logic exists",
+      "description": "System knows how to finish phases (produce artifacts → exit) but not when the disease mission is complete."
+    }
+  ],
+  "execution_trace": {
+    "total_phases": 5,
+    "total_prompts": 6,
+    "unnecessary_stops": 4,
+    "genuine_stops": 1,
+    "phases": [
+      {"phase": "Phase 2", "gate": "APPROVE_WITH_RESERVATIONS", "stop": "Script exit", "necessary": false},
+      {"phase": "Phase 3", "gate": "ADVANCE WITH CONDITIONAL HUBS", "stop": "Script exit", "necessary": false},
+      {"phase": "Phase 4", "gate": "OBLIGATE RECIPROCAL CIRCUIT VALIDATED (later corrected)", "stop": "Script exit + evidence concern", "necessary": false},
+      {"phase": "Phase 4A", "gate": "ADVANCE TO PHASE 5 AS HYPOTHESIS ONLY", "stop": "Explicit prompt directive", "necessary": false},
+      {"phase": "Phase 5H", "gate": "READY FOR CAUSAL EXPERIMENTS", "stop": "Genuine boundary (lab experiments required)", "necessary": true}
+    ]
+  },
+  "gate_audit": {
+    "problem": "Gate values conflate scientific classification, routing decision, and mission status",
+    "solution": "GateResult dataclass with separate fields: scientific_classification, routing_decision, mission_status, next_phase_id"
+  },
+  "repairs": [
+    {"id": "REPAIR-1", "name": "Mission-Level Prompt Template", "effort": "5 min", "impact": "HIGH"},
+    {"id": "REPAIR-2", "name": "GateResult Dataclass", "effort": "15 min", "impact": "HIGH"},
+    {"id": "REPAIR-3", "name": "Phase Return Contract", "effort": "30 min", "impact": "MEDIUM"},
+    {"id": "REPAIR-4", "name": "Mission State Persistence", "effort": "30 min", "impact": "HIGH"},
+    {"id": "REPAIR-5", "name": "Conditional Stop Language", "effort": "5 min", "impact": "MEDIUM"},
+    {"id": "REPAIR-6", "name": "Mission Driver Script (optional)", "effort": "30 min", "impact": "MEDIUM"}
+  ],
+  "total_repair_effort": "~2 hours, ~180 lines of code",
+  "deliverables": [
+    "TDTE_EXECUTION_DRIFT_ROOT_CAUSE_REPORT.md",
+    "PSORIASIS_END_TO_END_EXECUTION_TRACE.md",
+    "PHASE_TERMINATION_DEFECT_REGISTER.md",
+    "PROMPT_STOP_LANGUAGE_AUDIT.md",
+    "GATE_SEMANTICS_CORRECTION.md",
+    "MISSION_LEVEL_COMPLETION_CONTRACT.md",
+    "CONTINUOUS_EXECUTION_ROUTING_SPEC.md",
+    "MINIMAL_REPAIR_PLAN.md",
+    "REGRESSION_TEST_PLAN.md"
+  ],
+  "final_principle": "The system produces excellent science but cannot continue on its own. Each phase delivers what was asked and stops — correctly honoring its prompt scope. The fragmentation is not a failure of scientific reasoning but of execution continuity. The fix is not a new architecture but a routing table, a continuation rule, and a mission-level scope."
+}

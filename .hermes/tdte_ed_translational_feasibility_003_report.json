@@ -1,0 +1,31 @@
+{
+  "mission_id": "TDTE-ED-TRANSLATIONAL-FEASIBILITY-003",
+  "parent_missions": ["TDTE-ED-DEEP-REPURPOSING-001", "TDTE-ED-DEEP-CORRECTION-002"],
+  "date": "2026-07-17",
+  "final_verdict": "HUMAN EX-VIVO FUNCTIONAL STUDY READY (fasudil mechanism validation only)",
+  "losartan_verdict": "EX-VIVO MODEL CANNOT TEST THE CLAIM",
+  "fasudil_verdict": "HUMAN FUNCTIONAL VALIDATION JUSTIFIED (mechanism-level only)",
+  "tissue_sources_identified": {
+    "prosthesis_surgery": {"availability": "HIGH", "representativeness": "END-STAGE ONLY", "classification": "SUITABLE WITH MAJOR LIMITATIONS"},
+    "organ_donor": {"availability": "LOW", "representativeness": "HEALTHY", "classification": "REQUIRES TRANSPLANT COORDINATION"},
+    "gender_affirming": {"availability": "DECLINING", "representativeness": "HEALTHY_YOUNG", "classification": "RARE"}
+  },
+  "key_pharmacology_findings": {
+    "losartan_prodrug": "Requires CYP2C9 hepatic metabolism to EXP3174 — cannot convert ex vivo",
+    "exp3174_protein_binding": "99.8% bound → free Cmax ~1nM. Tissue bath overestimates by 500x",
+    "losartan_mechanism": "Chronic (days-weeks) TGF-β1 suppression — incompatible with acute organ bath",
+    "fasudil_clinical_cmax": "0.35 µM — no standalone CC relaxation at this concentration",
+    "y27632_effective_concentration": "10 µM — equivalent to ~60-85x clinical fasudil concentration",
+    "fasudil_pde5i_combination": "Untested at clinical concentrations — most clinically plausible path"
+  },
+  "selected_minimum_experiment": "Fasudil + PDE5i combination in phenotyped human CC tissue from prosthesis surgery. Functional endpoints: relaxation response, additive effect. Molecular: ROCK1/2, MYPT1-p, cGMP.",
+  "go_criteria": "Fasudil at ≤3µM + sildenafil ≥20% additional relaxation in ≥50% PDE5i-non-responder strips",
+  "rejected_experiments": [
+    "Losartan acute organ bath — prodrug issue, chronic mechanism, tissue mismatch",
+    "Losartan organ culture — unvalidated for human CC with functional endpoints",
+    "Fasudil monotherapy at clinical Cmax — published null result",
+    "RCT — not ready",
+    "Healthy volunteer CC biopsy — ethically infeasible"
+  ],
+  "mission_objective_achieved": "PREVENTED THE WRONG EXPERIMENT — losartan CC organ bath would have been scientifically invalid"
+}

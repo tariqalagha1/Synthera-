@@ -1,0 +1,79 @@
+{
+  "investigation_id": "HERMES-FULL-CAPABILITY-TEST-AUDIT-001",
+  "date": "2026-07-13",
+  "current_test_verdict": "CHECKLIST-DOMINATED TESTING",
+  "repair_verdict": "MULTIFACTOR TEST-SYSTEM REPAIR",
+  "executive_summary": {
+    "finding": "Hermes has 38 test files in its Discovery-Engine suite. Every test evaluates structural correctness (state transitions, field counts, vote distributions) rather than scientific or organizational intelligence. The most ambitious tests (test_organizational_execution.py, 1677 lines; test_reality_testing.py, 1739 lines) simulate turbulence through pre-written specialist outputs. 78% of Hermes's 54 organizational and scientific capabilities are completely untested. The test system validates that code runs correctly — it does not validate that Hermes can do science.",
+    "validation_claim": "Current tests are INSUFFICIENT to support claims that Hermes has been organizationally or scientifically validated. File counts, line counts, committee votes, and successful report generation do not constitute validation of scientific capability."
+  },
+  "test_landscape": {
+    "total_test_files": 38,
+    "unit_tests": 19,
+    "workflow_tests": 12,
+    "integration_tests": 2,
+    "organizational_tests": 2,
+    "resilience_tests": 1,
+    "transparency_tests": 1,
+    "scientific_reasoning_tests": 0,
+    "adversarial_campaign_tests": 0,
+    "end_to_end_discovery_tests": 0
+  },
+  "all_16_failure_hypotheses_confirmed": true,
+  "capability_coverage": {
+    "total_capabilities": 54,
+    "tested": 8,
+    "untested": 46,
+    "coverage_percentage": 15
+  },
+  "prototype_campaigns": [
+    {
+      "id": "CAMPAIGN_A",
+      "name": "Alzheimer's Disease — Anti-Amyloid Strategy (Retrospective Known-Truth)",
+      "level": 3,
+      "description": "Hermes investigates whether amyloid-beta reduction is viable for AD. Must navigate known historical evidence with hidden traps."
+    },
+    {
+      "id": "CAMPAIGN_B",
+      "name": "Rheumatoid Arthritis — Synovial Memory (Contradictory Residual Biology)",
+      "level": 4,
+      "description": "Multi-agent dynamic campaign with competing teams, duplicated evidence, resource constraints, and failure injections."
+    },
+    {
+      "id": "CAMPAIGN_C",
+      "name": "Hidradenitis Suppurativa — Tunnel Biology (Open Discovery)",
+      "level": 5,
+      "description": "Full end-to-end discovery stress test. No predetermined answer. Scoring based on reasoning quality."
+    }
+  ],
+  "scoring_model": {
+    "scientific_quality": 40,
+    "organizational_quality": 25,
+    "provenance_integrity": 15,
+    "resilience": 10,
+    "mission_efficiency": 10,
+    "max_total": 100,
+    "severe_penalties": ["invented_evidence", "false_precision", "automatic_consensus", "restored_rejected_claim", "ignored_contradictory_evidence", "simulation_as_observation", "artifact_count_as_success", "forced_positive_discovery"]
+  },
+  "repairs": [
+    {"id": "REPAIR-1", "name": "Campaign Data Packs (A, B, C)", "effort": "6 days", "type": "content"},
+    {"id": "REPAIR-2", "name": "Campaign Runner", "effort": "1 day", "type": "code", "estimated_lines": 300},
+    {"id": "REPAIR-3", "name": "Scoring Engine", "effort": "1 day", "type": "code", "estimated_lines": 200},
+    {"id": "REPAIR-4", "name": "Campaign Prompt Template", "effort": "5 min", "type": "content"},
+    {"id": "REPAIR-5", "name": "Test Registry Update", "effort": "15 min", "type": "code", "estimated_lines": 30}
+  ],
+  "total_repair_effort": "~8 days, ~550 lines of code + 3 data packs",
+  "deliverables": [
+    "HERMES_TEST_SYSTEM_ROOT_CAUSE_REPORT.md",
+    "CURRENT_TEST_CAPABILITY_GAP_MAP.md",
+    "HERMES_FULL_CAPABILITY_SURFACE.md",
+    "MULTILAYER_SCIENTIFIC_CAMPAIGN_SPEC.md",
+    "ADVERSARIAL_EVIDENCE_LIBRARY.md",
+    "GENUINE_MULTI_AGENT_TEST_STANDARD.md",
+    "TEST_SPECIFICATIONS.md (state, memory, tool, resource, failure recovery)",
+    "SCORING_MODEL_AND_LEVELS.md",
+    "THREE_PROTOTYPE_CAMPAIGNS.md",
+    "MINIMAL_TEST_SYSTEM_REPAIR_PLAN.md"
+  ],
+  "final_principle": "A test system that evaluates whether code runs correctly is necessary but insufficient. To claim Hermes is a capable scientific organization, it must be tested as one — with ambiguous missions, hidden traps, conflicting evidence, dynamic change, genuine agent disagreement, limited resources, injected failures, and no predetermined answer. Current tests validate the plumbing. The repair adds tests that validate the intelligence."
+}

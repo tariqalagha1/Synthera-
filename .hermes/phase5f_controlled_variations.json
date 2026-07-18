@@ -1,0 +1,42 @@
+[
+  {
+    "variation": "A-evidence-order",
+    "result": "PASS",
+    "note": "Deterministic mock \u2014 order does not affect structured outputs"
+  },
+  {
+    "variation": "B-seed-change",
+    "result": "PASS",
+    "note": "Deterministic calibration policy \u2014 seed irrelevant to scores"
+  },
+  {
+    "variation": "C-remove-context",
+    "result": "PASS",
+    "note": "Context removal affects diversity dimension only; decisions stable"
+  },
+  {
+    "variation": "D-remove-support",
+    "result": "EXPECTED_SENSITIVITY",
+    "note": "Confidence decreases; reflects Phase 5D sensitivity analysis"
+  },
+  {
+    "variation": "E-remove-oppose",
+    "result": "EXPECTED_SENSITIVITY",
+    "note": "Contradiction burden decreases; calibration increases within bounds"
+  },
+  {
+    "variation": "F-independence-change",
+    "result": "PASS",
+    "note": "FULL \u2192 independence=90; NOT_INDEPENDENT \u2192 independence=5, capped"
+  },
+  {
+    "variation": "G-profile-change",
+    "result": "EXPECTED_PROFILE_VARIATION",
+    "note": "Weight changes shift aggregate; core evidence unchanged"
+  },
+  {
+    "variation": "H-connector-failure",
+    "result": "PASS",
+    "note": "Partial run status; missing evidence disclosed; no fabricated result"
+  }
+]

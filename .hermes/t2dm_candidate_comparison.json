@@ -1,0 +1,157 @@
+{
+  "mission_id": "T2DM-LIVE-001",
+  "timestamp": "2026-07-16T21:04:57.116570+00:00",
+  "live_evidence_count": 17,
+  "candidates_evaluated": 6,
+  "candidates_terminated": 3,
+  "candidates": [
+    {
+      "id": "T2DM-CAND-003",
+      "name": "CGM-Guided Non-Insulin T2DM Treatment Optimization Platform",
+      "category": "BIOMARKER_GUIDED",
+      "score": 78.1,
+      "status": "LEAD"
+    },
+    {
+      "id": "T2DM-CAND-006",
+      "name": "OTC CGM-Based Early Metabolic Deterioration Detection Service",
+      "category": "DIAGNOSTIC_MONITORING",
+      "score": 77.5,
+      "status": "BACKUP"
+    },
+    {
+      "id": "T2DM-CAND-002",
+      "name": "Semaglutide for Diabetic Kidney Disease \u2014 Expanded Indication",
+      "category": "DRUG_REPURPOSING",
+      "score": 58.8,
+      "status": "EVALUATED"
+    },
+    {
+      "id": "T2DM-CAND-001",
+      "name": "Low-Dose Triple Therapy: SGLT2i + GLP-1 + nsMRA for Early T2DM with High Renal Risk",
+      "category": "DRUG_COMBINATION",
+      "score": 50.6,
+      "status": "TERMINATED"
+    },
+    {
+      "id": "T2DM-CAND-004",
+      "name": "Finerenone Early Intervention in T2DM with Microalbuminuria \u2014 Proactive Renal Protection",
+      "category": "COMPLICATION_PREVENTION",
+      "score": 50.6,
+      "status": "TERMINATED"
+    },
+    {
+      "id": "T2DM-CAND-005",
+      "name": "AI Primary-Care T2DM Treatment Navigator \u2014 Guideline-to-Prescription Automation",
+      "category": "DIGITAL_OPERATIONAL",
+      "score": 48.8,
+      "status": "TERMINATED"
+    }
+  ],
+  "lead": {
+    "candidate_id": "T2DM-CAND-003",
+    "category": "BIOMARKER_GUIDED",
+    "name": "CGM-Guided Non-Insulin T2DM Treatment Optimization Platform",
+    "score": 78.1,
+    "claim": {
+      "claim_id": "T2DM-CLAIM-LEAD",
+      "claim_class": "EFFICACY",
+      "candidate_id": "T2DM-CAND-003",
+      "statement": "CGM-Guided Non-Insulin T2DM Treatment Optimization Platform provides clinically meaningful HbA1c reduction and improved time-in-range for non-insulin T2DM patients",
+      "supporting_evidence_ids": [
+        "T2DM-EV-004",
+        "T2DM-EV-011",
+        "T2DM-EV-014",
+        "T2DM-EV-016"
+      ],
+      "verification_verdict": "PROVISIONALLY_SUPPORTED",
+      "calibration": 78.1,
+      "confidence": "MODERATE",
+      "decision_readiness": "PROVISIONALLY_DECISION_READY"
+    }
+  },
+  "backup": {
+    "candidate_id": "T2DM-CAND-006",
+    "category": "DIAGNOSTIC_MONITORING",
+    "name": "OTC CGM-Based Early Metabolic Deterioration Detection Service",
+    "score": 77.5,
+    "claim": {
+      "claim_id": "T2DM-CLAIM-BACKUP",
+      "claim_class": "EFFICACY",
+      "candidate_id": "T2DM-CAND-006",
+      "statement": "OTC CGM-Based Early Metabolic Deterioration Detection Service reduces renal and cardiovascular events in T2DM",
+      "supporting_evidence_ids": [
+        "T2DM-EV-004",
+        "T2DM-EV-011",
+        "T2DM-EV-016"
+      ],
+      "verification_verdict": "CONFIRMED",
+      "calibration": 77.5,
+      "confidence": "HIGH",
+      "decision_readiness": "REQUIRES_ADDITIONAL_VALIDATION"
+    }
+  },
+  "terminated": [
+    {
+      "candidate_id": "T2DM-CAND-001",
+      "name": "Low-Dose Triple Therapy: SGLT2i + GLP-1 + nsMRA for Early T2DM with High Renal Risk",
+      "reason": "Insufficient differentiation or excessive validation cost relative to expected value"
+    },
+    {
+      "candidate_id": "T2DM-CAND-004",
+      "name": "Finerenone Early Intervention in T2DM with Microalbuminuria \u2014 Proactive Renal Protection",
+      "reason": "Insufficient differentiation or excessive validation cost relative to expected value"
+    },
+    {
+      "candidate_id": "T2DM-CAND-005",
+      "name": "AI Primary-Care T2DM Treatment Navigator \u2014 Guideline-to-Prescription Automation",
+      "reason": "Insufficient differentiation or excessive validation cost relative to expected value"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "T2DM-CLAIM-LEAD",
+      "claim_class": "EFFICACY",
+      "candidate_id": "T2DM-CAND-003",
+      "statement": "CGM-Guided Non-Insulin T2DM Treatment Optimization Platform provides clinically meaningful HbA1c reduction and improved time-in-range for non-insulin T2DM patients",
+      "supporting_evidence_ids": [
+        "T2DM-EV-004",
+        "T2DM-EV-011",
+        "T2DM-EV-014",
+        "T2DM-EV-016"
+      ],
+      "verification_verdict": "PROVISIONALLY_SUPPORTED",
+      "calibration": 78.1,
+      "confidence": "MODERATE",
+      "decision_readiness": "PROVISIONALLY_DECISION_READY"
+    },
+    {
+      "claim_id": "T2DM-CLAIM-BACKUP",
+      "claim_class": "EFFICACY",
+      "candidate_id": "T2DM-CAND-006",
+      "statement": "OTC CGM-Based Early Metabolic Deterioration Detection Service reduces renal and cardiovascular events in T2DM",
+      "supporting_evidence_ids": [
+        "T2DM-EV-004",
+        "T2DM-EV-011",
+        "T2DM-EV-016"
+      ],
+      "verification_verdict": "CONFIRMED",
+      "calibration": 77.5,
+      "confidence": "HIGH",
+      "decision_readiness": "REQUIRES_ADDITIONAL_VALIDATION"
+    }
+  ],
+  "contradictions": [
+    {
+      "contradiction_id": "T2DM-CONTRA-001",
+      "description": "CGM efficacy in non-insulin T2DM: IMMEDIATE trial shows 0.4% HbA1c reduction vs critics citing 12-month sustainability gap and payer coverage inconsistency",
+      "status": "MATERIAL_AND_UNRESOLVED",
+      "supporting": [
+        "T2DM-EV-004"
+      ],
+      "opposing": [
+        "T2DM-EV-016"
+      ]
+    }
+  ]
+}

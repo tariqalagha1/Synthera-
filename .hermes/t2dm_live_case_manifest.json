@@ -1,0 +1,21 @@
+{
+  "mission_id": "T2DM-LIVE-001",
+  "disease": "Type 2 Diabetes Mellitus",
+  "timestamp": "2026-07-16T21:06:17.026218+00:00",
+  "mission_type": "Real-time common disease case study",
+  "infrastructure": "Hermes Phase 5 (5A-5J certified)",
+  "live_evidence_records": 17,
+  "source_classes_used": [
+    "SCIENTIFIC_LITERATURE",
+    "CLINICAL_TRIALS",
+    "COMMERCIAL_MARKET",
+    "REGULATORY",
+    "PATENTS_IP"
+  ],
+  "candidates_evaluated": 6,
+  "lead": "CGM-Guided Non-Insulin T2DM Treatment Optimization Platform",
+  "backup": "OTC CGM-Based Early Metabolic Deterioration Detection Service",
+  "terminated_count": 3,
+  "contradictions_detected": 1,
+  "final_decision": "ADVANCE WITH CONDITIONS"
+}

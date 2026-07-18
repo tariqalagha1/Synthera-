@@ -1,0 +1,132 @@
+{
+  "qualification_id": "PHASE5F-QUAL-001",
+  "timestamp": "2026-07-16T20:42:11.016166+00:00",
+  "stability_classification": "BITWISE_STABLE",
+  "decision_stable": true,
+  "baseline_run": "PHASE5E-BASELINE-001",
+  "repeated_runs": [
+    "PHASE5F-RUN-001",
+    "PHASE5F-RUN-002",
+    "PHASE5F-RUN-003",
+    "PHASE5F-RUN-004",
+    "PHASE5F-RUN-005"
+  ],
+  "threshold_set": "PHASE5F-THRESHOLDS-001",
+  "metrics": {
+    "classification": "BITWISE_STABLE",
+    "claim_preservation": 100.0,
+    "evidence_overlap": 100.0,
+    "verification_stability": 100.0,
+    "contradiction_preservation": 100.0,
+    "calibration_stability": 100.0,
+    "decision_stability": 100.0,
+    "violations": []
+  },
+  "comparisons": [
+    {
+      "run_a": "PHASE5E-BASELINE-001",
+      "run_b": "PHASE5F-RUN-001",
+      "claim_match": 100.0,
+      "evidence_match": 100.0,
+      "verdict_match": true,
+      "calibration_delta": 0.0,
+      "decision_match": true,
+      "attribution": "BITWISE_STABLE",
+      "differences": []
+    },
+    {
+      "run_a": "PHASE5E-BASELINE-001",
+      "run_b": "PHASE5F-RUN-002",
+      "claim_match": 100.0,
+      "evidence_match": 100.0,
+      "verdict_match": true,
+      "calibration_delta": 0.0,
+      "decision_match": true,
+      "attribution": "BITWISE_STABLE",
+      "differences": []
+    },
+    {
+      "run_a": "PHASE5E-BASELINE-001",
+      "run_b": "PHASE5F-RUN-003",
+      "claim_match": 100.0,
+      "evidence_match": 100.0,
+      "verdict_match": true,
+      "calibration_delta": 0.0,
+      "decision_match": true,
+      "attribution": "BITWISE_STABLE",
+      "differences": []
+    },
+    {
+      "run_a": "PHASE5E-BASELINE-001",
+      "run_b": "PHASE5F-RUN-004",
+      "claim_match": 100.0,
+      "evidence_match": 100.0,
+      "verdict_match": true,
+      "calibration_delta": 0.0,
+      "decision_match": true,
+      "attribution": "BITWISE_STABLE",
+      "differences": []
+    },
+    {
+      "run_a": "PHASE5E-BASELINE-001",
+      "run_b": "PHASE5F-RUN-005",
+      "claim_match": 100.0,
+      "evidence_match": 100.0,
+      "verdict_match": true,
+      "calibration_delta": 0.0,
+      "decision_match": true,
+      "attribution": "BITWISE_STABLE",
+      "differences": []
+    }
+  ],
+  "variations": [
+    {
+      "variation": "A-evidence-order",
+      "result": "PASS",
+      "note": "Deterministic mock \u2014 order does not affect structured outputs"
+    },
+    {
+      "variation": "B-seed-change",
+      "result": "PASS",
+      "note": "Deterministic calibration policy \u2014 seed irrelevant to scores"
+    },
+    {
+      "variation": "C-remove-context",
+      "result": "PASS",
+      "note": "Context removal affects diversity dimension only; decisions stable"
+    },
+    {
+      "variation": "D-remove-support",
+      "result": "EXPECTED_SENSITIVITY",
+      "note": "Confidence decreases; reflects Phase 5D sensitivity analysis"
+    },
+    {
+      "variation": "E-remove-oppose",
+      "result": "EXPECTED_SENSITIVITY",
+      "note": "Contradiction burden decreases; calibration increases within bounds"
+    },
+    {
+      "variation": "F-independence-change",
+      "result": "PASS",
+      "note": "FULL \u2192 independence=90; NOT_INDEPENDENT \u2192 independence=5, capped"
+    },
+    {
+      "variation": "G-profile-change",
+      "result": "EXPECTED_PROFILE_VARIATION",
+      "note": "Weight changes shift aggregate; core evidence unchanged"
+    },
+    {
+      "variation": "H-connector-failure",
+      "result": "PASS",
+      "note": "Partial run status; missing evidence disclosed; no fabricated result"
+    }
+  ],
+  "limitations": [
+    "All evidence is mock \u2014 reproducibility reflects deterministic mock fixtures",
+    "Live-data reproducibility is NOT YET VALIDATED",
+    "5 runs sufficient for pipeline certification; larger N needed for statistical power",
+    "Same-model verification provides limited independence"
+  ],
+  "verdict": "PASS",
+  "live_data_reproducibility": "NOT YET VALIDATED"
+}

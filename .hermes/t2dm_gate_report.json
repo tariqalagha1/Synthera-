@@ -1,0 +1,26 @@
+{
+  "mission_id": "T2DM-LIVE-001",
+  "disease": "Type 2 Diabetes Mellitus",
+  "timestamp": "2026-07-16T21:06:17.026218+00:00",
+  "infrastructure": "Hermes Phase 5 Certified (5A-5J PASS)",
+  "live_evidence_records": 17,
+  "candidates_evaluated": 6,
+  "lead_selected": "CGM-Guided Non-Insulin T2DM Treatment Optimization Platform",
+  "backup_selected": "OTC CGM-Based Early Metabolic Deterioration Detection Service",
+  "terminated": 3,
+  "contradictions": 1,
+  "final_decision": "ADVANCE WITH CONDITIONS",
+  "decision_conditions": [
+    "Clinical validation trial must show HbA1c reduction \u22650.5% vs control at 12 months",
+    "CGM adherence must exceed 70% at 12 months",
+    "Payer letter-of-intent secured before initiating FDA 510(k) submission",
+    "If primary endpoint not met, pivot to backup (early metabolic detection service)"
+  ],
+  "test_regression": "882 passing, 0 failures (Phase 5 infrastructure unchanged)",
+  "limitations": [
+    "17 live evidence records \u2014 mixed with Phase 5 mock connectors",
+    "No commercial outreach conducted \u2014 buyer interest is hypothesis only",
+    "Financial projections are SCENARIO_ASSUMPTION",
+    "IP assessment is hypothesis \u2014 not legal opinion"
+  ]
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "contradiction_id": "T2DM-CONTRA-001",
+    "description": "CGM efficacy in non-insulin T2DM: IMMEDIATE trial shows 0.4% HbA1c reduction vs critics citing 12-month sustainability gap and payer coverage inconsistency",
+    "status": "MATERIAL_AND_UNRESOLVED",
+    "supporting": [
+      "T2DM-EV-004"
+    ],
+    "opposing": [
+      "T2DM-EV-016"
+    ]
+  }
+]

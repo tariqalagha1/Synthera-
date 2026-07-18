@@ -1,0 +1,89 @@
+{
+  "audit_id": "TDTE-EXEC-004-COMMERCIAL-CORRECTION",
+  "date": "2026-07-14",
+  "prior_output_audited": "TDTE-EXEC-004 Commercial Decision Layer (2026-07-14 06:36)",
+  "audit_finding": "Prior output presented scientific hypotheses as validated commercial assets with unsupported financial values. Asset codes assigned to opportunities Synthera does not own or control.",
+  "corrected_classification": "ASSET-FORMATION OPPORTUNITY IDENTIFIED",
+  "funding_decision": "FUND IP AND OWNERSHIP REVIEW ONLY",
+  "lead_decision": "NO LEAD ASSET SELECTED — PRIOR LEAD REJECTED",
+  "cdh11_status": {
+    "scientific_classification": "CONDITIONALLY SUPPORTED",
+    "clinical_status": "INSUFFICIENT DATA — Phase II status unknown",
+    "ownership": "UNKNOWN — Harvard/MGH IP; pharma licensee likely",
+    "synthera_access": "NONE — Synthera does not own or control any anti-CDH11 antibody",
+    "patent_status": "UNKNOWN — foundational patents may be expired; antibody patents unknown",
+    "final_classification": "SCIENTIFIC HYPOTHESIS WITH COMMERCIAL POTENTIAL — ASSET FORMATION REQUIRED"
+  },
+  "dkk1_status": {
+    "scientific_classification": "CONDITIONALLY SUPPORTED",
+    "ownership": "Denosumab: generic, accessible. DKK1 inhibitor: no approved agent exists.",
+    "protectability": "NOT PROTECTABLE without clinical data",
+    "final_classification": "SCIENTIFIC HYPOTHESIS ONLY — NO COMMERCIAL OPPORTUNITY"
+  },
+  "three_gate_results": {
+    "CDH11_blockade": {"gate1": "CONDITIONALLY SUPPORTED", "gate2": "INSUFFICIENT IP DATA", "gate3": "MARKET UNTESTED"},
+    "DKK1_combination": {"gate1": "CONDITIONALLY SUPPORTED", "gate2": "NOT PROTECTABLE", "gate3": "COMMERCIAL VALUE UNCLEAR"},
+    "CD64_macrophage": {"gate1": "CONDITIONALLY SUPPORTED", "gate2": "NOT PROTECTABLE", "gate3": "MARKET UNTESTED"},
+    "Anti_CD38_plasma": {"gate1": "WEAKENED", "gate2": "PARTNERSHIP-DEPENDENT", "gate3": "MARKET UNTESTED"},
+    "JAKi_repurposed": {"gate1": "WEAKENED", "gate2": "NOT PROTECTABLE", "gate3": "COMMERCIALLY UNATTRACTIVE"},
+    "TRM_depletion": {"gate1": "INSUFFICIENT EVIDENCE", "gate2": "NOT PROTECTABLE", "gate3": "MARKET UNTESTED"}
+  },
+  "financial_audit": {
+    "total_claims_audited": 15,
+    "claims_with_evidence": 0,
+    "claims_with_partial_reference": 3,
+    "claims_unsourced": 12,
+    "surviving_estimates": [
+      "Patent landscape search: $10-30K (industry range, quotation pending)",
+      "NIH SBIR Phase I ceiling: ~$300K (competitive, not guaranteed)",
+      "Internal planning budget (IP diligence only): $15-45K"
+    ],
+    "removed_values": [
+      "$70-100M licensing milestones",
+      "$12-27M avoided programs",
+      "$25-75K paid assessment pricing",
+      "$300-590K validation budget",
+      "6-12 month licensing timeline",
+      "12-18 month partner-ready timeline",
+      "3-6 month MENA partnership timeline"
+    ]
+  },
+  "buyer_evidence": {
+    "companies_identified": 0,
+    "companies_contacted": 0,
+    "expressions_of_interest": 0,
+    "status": "NO MARKET VALIDATION PERFORMED"
+  },
+  "income_routes": {
+    "service_income": {
+      "route": "Paid RA residual biology assessment",
+      "status": "OPPORTUNITY — UNVALIDATED",
+      "dependency": "None — analysis completed",
+      "next_step": "Outreach to 5-10 pharma companies to test demand"
+    },
+    "asset_income": {
+      "status": "BLOCKED — no asset owned or controlled",
+      "blocked_by": ["CDH11 antibody ownership unknown", "Patent status unknown", "No FTO analysis", "No clinical data"]
+    }
+  },
+  "corrected_budget": {
+    "justified_spending": "IP and ownership diligence only: $15-45K",
+    "next_step": "Patent landscape search: $10-30K, 4-8 weeks",
+    "contingent_spending": "Antibody access + scientific validation: $150K-$2.3M (only if IP diligence clears)",
+    "not_justified": "All spending beyond IP diligence until ownership confirmed"
+  },
+  "prior_claims_withdrawn": [
+    "SYN-RA-001 as lead asset — withdrawn",
+    "SYN-RA-002 as backup asset — withdrawn",
+    "All financial values without reconstructable basis — withdrawn",
+    "Partner-ready status claims — withdrawn",
+    "MENA partnership timeline — withdrawn"
+  ],
+  "deliverables_produced": [
+    "RA_COMMERCIAL_CLAIM_AUDIT.md",
+    "RA_FINANCIAL_CLAIM_RECONSTRUCTION.md",
+    "RA_CORRECTED_EXECUTIVE_REPORT.md",
+    "RA_CONSOLIDATED_CORRECTION_DELIVERABLES.md (CDH11 history, three-gate test, IP map, buyer evidence, service vs asset, unsupported claims register)"
+  ],
+  "final_principle": "The correct sequence is: scientific opportunity → asset formation → ownership and access → minimum validation → commercial demand → income. Synthera reversed this sequence. The correction restores it. A scientific hypothesis is not a commercial asset. Synthera does not currently own a therapeutic asset in RA."
+}

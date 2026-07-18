@@ -1,0 +1,30 @@
+{
+  "lead_candidate": "CGM-Guided Non-Insulin T2DM Treatment Optimization Platform",
+  "decisive_validation": {
+    "study_design": "Prospective, randomized controlled trial: CGM + AI-guided treatment optimization vs usual care",
+    "population": "Adults with T2DM, HbA1c 7.5-10%, not on insulin, using 1-3 oral agents \u00b1 GLP-1",
+    "n": 800,
+    "duration": "12 months",
+    "primary_endpoint": "Change in HbA1c at 12 months",
+    "key_secondary": [
+      "Time-in-range (70-180 mg/dL)",
+      "Time-above-range (>180 mg/dL)",
+      "Treatment intensification rate",
+      "Patient satisfaction (DTSQ)",
+      "Hypoglycemia events"
+    ],
+    "stop_conditions": [
+      "HbA1c difference <0.3% at 6-month interim",
+      "Serious hypoglycemia rate >1% above control",
+      "Dropout rate >25%"
+    ],
+    "estimated_cost": "$3.2M",
+    "estimated_timeline": "18 months to topline data"
+  },
+  "regulatory_pathway": "FDA 510(k) for AI-driven decision support software (Class II). CGM hardware already FDA-cleared (Dexcom Stelo). Clinical trial to support claims.",
+  "key_dependencies": [
+    "CGM OTC access (cleared 2024)",
+    "EHR integration API",
+    "ADA/EASD guideline alignment"
+  ]
+}

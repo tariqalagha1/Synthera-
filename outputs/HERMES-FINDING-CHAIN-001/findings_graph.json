@@ -1,0 +1,90 @@
+{
+  "mission_id": "HERMES-FINDING-CHAIN-001",
+  "graph": {
+    "tenant_id": "",
+    "nodes": [
+      {
+        "node_id": "4469f3ae-2c20-4873-9888-5aecd11eacbc",
+        "mission_id": "HERMES-FINDING-CHAIN-001",
+        "correlation_id": "",
+        "causation_id": null,
+        "node_type": "RESIDUAL_BIOLOGY_HUB",
+        "title": "STAT3 Escape Mechanism Identified",
+        "description": "Residual pSTAT3 in post-TKI cells suggests escape.",
+        "source_team": "BIOLOGY",
+        "source_agent_id": "",
+        "approving_manager_id": "mgr-001",
+        "evidence_ids": [],
+        "artifact_ids": [],
+        "source_references": [],
+        "observed_fact": "Persistent STAT3 phosphorylation",
+        "published_observation": null,
+        "internal_observation": null,
+        "inferred_meaning": null,
+        "evidence_type": "",
+        "evidence_quality": "",
+        "confidence_classification": "QUALITATIVE_CONFIDENCE_ONLY",
+        "causal_level": null,
+        "scientific_status": "OBSERVED",
+        "asset_status": "NOT_AN_ASSET",
+        "commercial_status": "NOT_COMMERCIAL",
+        "materiality": "",
+        "affected_diseases": [],
+        "affected_populations": [],
+        "affected_treatment_classes": [],
+        "affected_assets": [],
+        "affected_workstreams": [],
+        "assumption_ids": [],
+        "contradiction_ids": [],
+        "authorization_status": "APPROVED",
+        "validation_status": "UNVALIDATED",
+        "disposition_status": "ACTIVE",
+        "created_at": "2026-07-15T10:13:29.716040+00:00",
+        "updated_at": "2026-07-15T10:13:29.716087+00:00",
+        "version": 2
+      }
+    ],
+    "edges": [],
+    "hypotheses": [],
+    "blocked_hypotheses": [],
+    "events": [
+      {
+        "event_id": "fe95c550-2bf1-4363-b628-16455a3f51f5",
+        "event_type": "FINDING_REGISTERED",
+        "mission_id": "HERMES-FINDING-CHAIN-001",
+        "chain_id": "",
+        "finding_id": "4469f3ae-2c20-4873-9888-5aecd11eacbc",
+        "hypothesis_id": "",
+        "correlation_id": "",
+        "causation_id": "",
+        "producer_role": "",
+        "receiver_role": "",
+        "evidence_reference": "",
+        "instruction_version": "",
+        "authorization_reference": "",
+        "timestamp": "2026-07-15T10:13:29.716076+00:00",
+        "status": "UNVALIDATED",
+        "reason": ""
+      }
+    ],
+    "stats": {
+      "node_count": 1,
+      "edge_count": 0,
+      "hypothesis_count": 0,
+      "event_count": 1,
+      "blocked_count": 0
+    }
+  },
+  "manager_decisions": [
+    {
+      "finding_id": "4469f3ae-2c20-4873-9888-5aecd11eacbc",
+      "manager_id": "mgr-001",
+      "decision": "APPROVED",
+      "reason": "",
+      "timestamp": "2026-07-15T10:13:29.716090+00:00"
+    }
+  ],
+  "supervisor_observations": [],
+  "blocked_actions": [],
+  "stop_conditions": []
+}

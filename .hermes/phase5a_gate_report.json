@@ -1,0 +1,93 @@
+{
+  "phase": "5A",
+  "title": "Evidence Connector Foundation — Gate Report",
+  "timestamp": "2026-07-16T17:10:00Z",
+  "git_commit": "e2bd2df3a4dac8180d05b7cd6a6f89be53c71497",
+  "git_branch": "master",
+  "baseline_test_count": 635,
+  "new_test_count": 151,
+  "total_collected": 786,
+  "passed": 786,
+  "failed": 0,
+  "skipped": 0,
+  "xfailed": 0,
+  "errors": 0,
+  "files_created": [
+    "src/synthera/enterprise/phase5/__init__.py",
+    "src/synthera/enterprise/phase5/evidence_types.py",
+    "src/synthera/enterprise/phase5/connector_protocol.py",
+    "src/synthera/enterprise/phase5/connector_registry.py",
+    "src/synthera/enterprise/phase5/connectors/__init__.py",
+    "src/synthera/enterprise/phase5/connectors/literature.py",
+    "src/synthera/enterprise/phase5/connectors/clinical_trials.py",
+    "src/synthera/enterprise/phase5/connectors/patents.py",
+    "src/synthera/enterprise/phase5/connectors/regulatory.py",
+    "src/synthera/enterprise/phase5/connectors/commercial.py",
+    "tests/phase5a/test_evidence_types.py",
+    "tests/phase5a/test_connector_protocol.py",
+    "tests/phase5a/test_connectors_literature.py",
+    "tests/phase5a/test_connectors_all.py",
+    "tests/phase5a/test_failure_provenance_security.py"
+  ],
+  "files_modified_outside_phase5a": [],
+  "connectors_by_source_class": {
+    "SCIENTIFIC_LITERATURE": 1,
+    "CLINICAL_TRIALS": 1,
+    "PATENTS_IP": 1,
+    "REGULATORY": 1,
+    "COMMERCIAL_MARKET": 1
+  },
+  "connectors_by_operating_mode": {
+    "MOCK": 5
+  },
+  "live_connectors_exercised": 0,
+  "mock_connectors_exercised": 5,
+  "network_calls_attempted": 0,
+  "failure_scenarios_tested": [
+    "AUTHENTICATION_FAILURE",
+    "AUTHORIZATION_FAILURE",
+    "INVALID_QUERY",
+    "UNSUPPORTED_CAPABILITY",
+    "TIMEOUT",
+    "RATE_LIMITED",
+    "UPSTREAM_UNAVAILABLE",
+    "MALFORMED_RESPONSE",
+    "RECORD_NOT_FOUND",
+    "PARTIAL_RETRIEVAL",
+    "INTERNAL_CONNECTOR_FAILURE"
+  ],
+  "provenance_checks": [
+    "connector_id_present_on_every_record",
+    "connector_version_present_on_every_record",
+    "retrieval_timestamp_present_on_every_record",
+    "retrieval_mode_present_on_every_record",
+    "query_text_preserved_on_every_record",
+    "integrity_fingerprint_present_on_every_record",
+    "search_result_has_connector_metadata",
+    "fetch_result_has_connector_metadata",
+    "mock_evidence_visible_in_entire_provenance_chain",
+    "mock_cannot_be_mistaken_for_live",
+    "partial_result_warnings_preserved"
+  ],
+  "security_checks": [
+    "no_credentials_in_metadata",
+    "no_credentials_in_evidence_records",
+    "mock_connectors_require_no_authentication",
+    "bounded_timeouts",
+    "bounded_retries",
+    "pagination_bounded",
+    "query_input_validated_not_crashing"
+  ],
+  "regression_result": "PASS — 635 existing tests still pass, 0 regressions, 0 import cycles",
+  "known_limitations": [
+    "All connectors are MOCK — no live external evidence retrieval",
+    "Mock evidence is deterministic and synthetic, not peer-reviewed",
+    "No PubMed, ClinicalTrials.gov, USPTO, FDA, or commercial API integration",
+    "Patent-family deduplication is structural but not tested against real patent databases",
+    "Rate limiting, auth failure, and upstream unavailability are simulated",
+    "Content hashing is SHA-256 based; collision resistance is cryptographic but payload normalization is string-based"
+  ],
+  "infrastructure_verdict": "PASS",
+  "live_evidence_validity_verdict": "NOT YET VALIDATED",
+  "final_phase5a_verdict": "PHASE 5A: CERTIFIED PASS"
+}
