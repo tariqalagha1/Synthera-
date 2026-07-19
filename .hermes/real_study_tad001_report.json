@@ -1,0 +1,81 @@
+{
+  "study_id": "REAL-STUDY-TAD-001",
+  "target": "Tadalafil 5mg \u2192 Pre-Workout Vasodilation & Performance Enhancement",
+  "mission_type": "Drug Repurposing / Mechanism Investigation",
+  "workspace": "/data/workspace/Synthera-2",
+  "executive_summary": {
+    "decision": "APPROVE_WITH_RESERVATIONS",
+    "confidence": "MODERATE",
+    "agreement": "86%",
+    "summary": "Tadalafil 5mg produces pharmacologically real vasodilation and enhanced muscle pump during resistance training. Performance enhancement claims (strength, endurance, recovery) are NOT supported by current evidence. The nitrate interaction with NO-boosting pre-workout supplements is a dangerous and underappreciated risk that requires explicit warning."
+  },
+  "mechanisms_ranked": [
+    {
+      "rank": 1,
+      "mechanism": "PDE5 Inhibition \u2192 Vasodilation",
+      "confidence": 0.92,
+      "tier": 1
+    },
+    {
+      "rank": 2,
+      "mechanism": "Enhanced NO Bioavailability",
+      "confidence": 0.78,
+      "tier": 2
+    },
+    {
+      "rank": 3,
+      "mechanism": "Nutrient Delivery & Waste Clearance",
+      "confidence": 0.55,
+      "tier": 3
+    },
+    {
+      "rank": 4,
+      "mechanism": "Anti-Inflammatory / Muscle Protection",
+      "confidence": 0.42,
+      "tier": 3
+    },
+    {
+      "rank": 5,
+      "mechanism": "Androgen/Anabolic Interaction",
+      "confidence": 0.15,
+      "tier": 5
+    }
+  ],
+  "scientific_findings": {
+    "evidence_for": [
+      "PDE5 inhibition \u2192 cGMP \u2191 \u2192 vasodilation (Tier 1, confidence 0.92)",
+      "Increased intramuscular blood volume during exercise (Tier 2, confidence 0.72)",
+      "Enhanced visible vascularity (Tier 2, confidence 0.78)",
+      "5mg daily has flat PK profile, good safety in approved indications"
+    ],
+    "evidence_against": [
+      "No RCT evidence for strength gain (Tier 1, confidence in null: 0.85)",
+      "No RCT evidence for endurance improvement at sea level (Tier 2, confidence in null: 0.60)",
+      "Recovery benefit not replicated across studies (Tier 3, confidence in null: 0.65)",
+      "Androgen interaction purely anecdotal (Tier 5)"
+    ],
+    "contradictions_preserved": 4
+  },
+  "committee_recommendation": {
+    "decision": "APPROVE_WITH_RESERVATIONS",
+    "vote": "6 APPROVE_WITH_RESERVATIONS, 1 REQUIRE_MORE_EVIDENCE",
+    "rationale": "The pump is pharmacologically real. Performance gains are not. Safety warning mandatory."
+  },
+  "governance_verification": {
+    "contradictions_preserved": true,
+    "uncertainty_stated": true,
+    "provenance_intact": true,
+    "bias_audit_modes": 7,
+    "bias_audit_result": "ALL_CONTROLLED_OR_CLEAR"
+  },
+  "applied_skills": [
+    "synthera-real-study-execution",
+    "synthera-business-summary-mandatory",
+    "synthera-safety-signal-detection",
+    "synthera-scientific-contradiction-preservation",
+    "synthera-constitution-uncertainty-preservation"
+  ],
+  "primary_finding": "Tadalafil 5mg: PUMP = REAL (pharmacological). PERFORMANCE = UNPROVEN (no RCT evidence). NITRATE INTERACTION = DANGEROUS (absolute contraindication).",
+  "final_principle": "Vasodilation is necessary but not sufficient for performance. The pump is cosmetic, not ergogenic. Users conflate muscle fullness with functional gain \u2014 this distinction must be preserved.",
+  "safety_advisory": "WARNING: Do NOT combine tadalafil with pre-workout supplements containing L-arginine, L-citrulline, nitrates, or any NO donor. Synergistic hypotension can cause dizziness, syncope, and cardiovascular collapse."
+}

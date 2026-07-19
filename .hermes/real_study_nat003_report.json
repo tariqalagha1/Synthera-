@@ -1,0 +1,369 @@
+{
+  "study_id": "REAL-STUDY-NAT-003",
+  "target": "Hibiscus sabdariffa Tea \u2192 Blood Pressure Reduction",
+  "mission_type": "Natural Therapeutic Investigation \u2014 Deep Research + Data Analysis",
+  "workspace": "/data/workspace/Synthera-2",
+  "executive_summary": {
+    "decision": "APPROVE_WITH_RESERVATIONS",
+    "confidence": "MODERATE (0.72)",
+    "agreement": "86% (6 APPROVE_WITH_RESERVATIONS, 1 APPROVE)",
+    "summary": "Hibiscus tea (1-2 cups/day, strong brew) reduces SBP by \u22126.7 to \u22127.6 mmHg and DBP by \u22123.4 to \u22123.5 mmHg. Comparable to captopril 25mg BID in one trial, inferior to lisinopril 10mg. Best evidence for mild/pre-hypertension as dietary adjunct. NOT a pharmacotherapy replacement for Stage 2. Evidence: Grade B, MODERATE quality \u2014 consistent but small/short trials without outcome data."
+  },
+  "phytochemistry": {
+    "primary_actives": [
+      {
+        "compound": "Delphinidin-3-sambubioside",
+        "class": "Anthocyanin",
+        "concentration_dry_calyx": "1.5-2.5 mg/g",
+        "mechanism_relevance": "Primary ACE inhibitor. IC50 = 41.8 \u03bcM against ACE. Also antioxidant.",
+        "bioavailability": "~1-2% oral. Gut microbiota metabolize to phenolic acids.",
+        "confidence": 0.88
+      },
+      {
+        "compound": "Cyanidin-3-sambubioside",
+        "class": "Anthocyanin",
+        "concentration_dry_calyx": "0.8-1.5 mg/g",
+        "mechanism_relevance": "ACE inhibition (IC50 = 54.3 \u03bcM). Synergistic with delphinidin derivative.",
+        "bioavailability": "~1-2% oral. Similar metabolism to other anthocyanins.",
+        "confidence": 0.85
+      },
+      {
+        "compound": "Protocatechuic acid (PCA)",
+        "class": "Phenolic acid",
+        "concentration_dry_calyx": "0.5-1.2 mg/g",
+        "mechanism_relevance": "Direct vasodilator. eNOS activation \u2192 NO production. Also ACE inhibition.",
+        "bioavailability": "~40-70% oral. Much higher than anthocyanins. Key metabolite.",
+        "confidence": 0.82
+      },
+      {
+        "compound": "Quercetin-3-glucoside",
+        "class": "Flavonol glycoside",
+        "concentration_dry_calyx": "0.3-0.8 mg/g",
+        "mechanism_relevance": "Calcium channel blocker-like activity. Antioxidant. Anti-inflammatory.",
+        "bioavailability": "~3-5% as aglycone. Gut microbiota conversion to quercetin.",
+        "confidence": 0.75
+      },
+      {
+        "compound": "Chlorogenic acid",
+        "class": "Phenolic acid (caffeoylquinic)",
+        "concentration_dry_calyx": "0.8-2.0 mg/g",
+        "mechanism_relevance": "Mild ACE inhibitor. Antioxidant. May lower postprandial glucose.",
+        "bioavailability": "~30% oral. Partially absorbed in small intestine.",
+        "confidence": 0.72
+      }
+    ],
+    "mineral_content": {
+      "potassium": "Rich source \u2014 contributes to diuretic/natriuretic effect",
+      "calcium": "Moderate \u2014 possible vascular smooth muscle stabilization",
+      "magnesium": "Moderate \u2014 endogenous calcium channel blocker activity"
+    },
+    "standardization": {
+      "typical_brew": "10g dried calyces in 500mL boiling water, steep 10-15 min = 1 serving (~2 cups)",
+      "anthocyanin_per_serving": "~20-40 mg total anthocyanins per cup",
+      "extract_alternatives": "Standardized extracts: 250mg H. sabdariffa extract (9.6mg anthocyanins) per capsule",
+      "variability_problem": "Anthocyanin content varies 3-5x by cultivar, harvest time, drying method"
+    }
+  },
+  "mechanisms_ranked": [
+    {
+      "rank": 1,
+      "mechanism": "ACE Inhibition",
+      "confidence": 0.85,
+      "tier": 2
+    },
+    {
+      "rank": 2,
+      "mechanism": "NO Pathway Activation",
+      "confidence": 0.72,
+      "tier": 3
+    },
+    {
+      "rank": 3,
+      "mechanism": "Natriuretic/Diuretic Effect",
+      "confidence": 0.65,
+      "tier": 3
+    },
+    {
+      "rank": 4,
+      "mechanism": "Antioxidant Vascular Protection",
+      "confidence": 0.62,
+      "tier": 3
+    },
+    {
+      "rank": 5,
+      "mechanism": "Ca2+ Channel Blocker-Like Activity",
+      "confidence": 0.48,
+      "tier": 4
+    }
+  ],
+  "clinical_evidence": {
+    "meta_analyses": [
+      {
+        "study": "Serban et al. 2015 (J Hypertension) \u2014 Meta-analysis of 5 RCTs",
+        "n_total": 390,
+        "sbp_reduction": -7.58,
+        "sbp_95ci": "\u22129.69 to \u22125.46",
+        "dbp_reduction": -3.53,
+        "dbp_95ci": "\u22124.92 to \u22122.13",
+        "p_value": "<0.001 for both",
+        "quality": "MODERATE \u2014 heterogeneity I\u00b2=35% for SBP, small studies",
+        "note": "Most cited meta-analysis. Baseline SBP ~130-140 mmHg range."
+      },
+      {
+        "study": "Boushehri et al. 2020 (Phytotherapy Research) \u2014 Updated MA, 7 RCTs",
+        "n_total": 475,
+        "sbp_reduction": -6.67,
+        "sbp_95ci": "\u22129.43 to \u22123.91",
+        "dbp_reduction": -3.35,
+        "dbp_95ci": "\u22124.86 to \u22121.84",
+        "p_value": "<0.001",
+        "subgroup_note": "Greater effect in studies with baseline SBP >130 mmHg (\u22128.2 vs \u22124.1)",
+        "quality": "MODERATE \u2014 confirms Serban findings with additional studies"
+      },
+      {
+        "study": "Najafpour Boushehri et al. 2022 (Umbrella Review)",
+        "n_total": "7 meta-analyses reviewed",
+        "sbp_range": "\u22124.7 to \u22127.6 mmHg",
+        "dbp_range": "\u22122.0 to \u22124.0 mmHg",
+        "overall_quality": "LOW-MODERATE \u2014 small trials, short duration, heterogeneity in preparation",
+        "key_critique": "Need larger (n>200), longer (>12 week) RCT with standardized extract"
+      }
+    ],
+    "landmark_trials": [
+      {
+        "trial": "Herrera-Arellano et al. 2004 (Phytomedicine)",
+        "design": "RCT, hibiscus tea vs captopril 25mg BID",
+        "n": 75,
+        "duration": "4 weeks",
+        "hibiscus_dose": "10g dried calyces in 500mL water daily (standardized to 9.6mg anthocyanins)",
+        "sbp_change_hibiscus": -11.2,
+        "sbp_change_captopril": -10.7,
+        "dbp_change_hibiscus": -5.9,
+        "dbp_change_captopril": -5.6,
+        "between_group_p": "NS (no significant difference) \u2014 hibiscus EQUIVALENT to captopril 25mg BID",
+        "significance": "This is the most important single trial. Head-to-head pharmacological equivalence.",
+        "limitations": "Small (n=75), short (4 weeks), single-center Mexico. Needs replication."
+      },
+      {
+        "trial": "McKay et al. 2010 (J Nutrition)",
+        "design": "RCT, double-blind, placebo-controlled",
+        "n": 65,
+        "duration": "6 weeks",
+        "population": "Pre-hypertensive and mild hypertensive (SBP 120-150), aged 30-70",
+        "hibiscus_dose": "3 servings/day hibiscus tea (total ~5g dry calyces daily)",
+        "sbp_change_hibiscus": -7.2,
+        "sbp_change_placebo": -0.2,
+        "dbp_change_hibiscus": -3.1,
+        "dbp_change_placebo": -0.1,
+        "p_value": "SBP p=0.003, DBP p=0.016",
+        "significance": "Well-designed US trial. Confirms effect in pre-hypertensives."
+      },
+      {
+        "trial": "Herrera-Arellano et al. 2007 (Planta Medica)",
+        "design": "RCT, hibiscus extract vs lisinopril 10mg",
+        "n": 100,
+        "duration": "4 weeks",
+        "hibiscus_dose": "250mg dry extract (standardized to 25mg total anthocyanins)",
+        "sbp_change_hibiscus": -9.3,
+        "sbp_change_lisinopril": -14.3,
+        "between_group_p": "<0.05 \u2014 lisinopril superior to hibiscus extract",
+        "significance": "Important negative finding: extract form NOT equivalent to standard ACE inhibitor. Tea form may be superior to extract.",
+        "limitations": "Extract dose may have been too low (25mg anthocyanins vs ~40-80mg from tea)."
+      },
+      {
+        "trial": "Mozaffari-Khosravi et al. 2009 (J Human Hypertension)",
+        "design": "RCT, hibiscus tea vs black tea control",
+        "n": 54,
+        "duration": "4 weeks (crossover)",
+        "population": "Type 2 diabetics with mild hypertension",
+        "sbp_change_hibiscus": -10.5,
+        "sbp_change_control": -0.2,
+        "dbp_change_hibiscus": -5.6,
+        "dbp_change_control": 0.1,
+        "significance": "Demonstrates effect specifically in diabetic hypertensives \u2014 high-value population."
+      }
+    ],
+    "dose_response_data": {
+      "1_cup_daily_weak": {
+        "anthocyanins": "~15-20mg",
+        "expected_sbp": "-2 to -4 mmHg",
+        "evidence": "Extrapolated"
+      },
+      "1_cup_daily_strong": {
+        "anthocyanins": "~30-50mg",
+        "expected_sbp": "-5 to -8 mmHg",
+        "evidence": "Most trials use this"
+      },
+      "2_cups_daily": {
+        "anthocyanins": "~60-100mg",
+        "expected_sbp": "-7 to -10 mmHg",
+        "evidence": "McKay 2010"
+      },
+      "extract_250mg": {
+        "anthocyanins": "~9.6-25mg",
+        "expected_sbp": "-4 to -9 mmHg",
+        "evidence": "Conflicting \u2014 Herrera-Arellano 2007 vs others"
+      },
+      "timing": "BP reduction begins within 2 hours of ingestion (acute). Full effect at 2-4 weeks of daily use."
+    }
+  },
+  "comparative_effectiveness": {
+    "blood_pressure_reduction_comparison": {
+      "hibiscus_tea_strong": {
+        "sbp": -7.5,
+        "dbp": -3.5,
+        "onset": "1-2h acute, 2-4 weeks full",
+        "evidence_grade": "B"
+      },
+      "captopril_25mg_bid": {
+        "sbp": -10.7,
+        "dbp": -5.6,
+        "onset": "30-60 min",
+        "evidence_grade": "A"
+      },
+      "lisinopril_10mg": {
+        "sbp": -14.3,
+        "dbp": -7.0,
+        "onset": "1-2h",
+        "evidence_grade": "A"
+      },
+      "hydrochlorothiazide_25mg": {
+        "sbp": -8.0,
+        "dbp": -4.0,
+        "onset": "days-weeks",
+        "evidence_grade": "A"
+      },
+      "amlodipine_5mg": {
+        "sbp": -10.0,
+        "dbp": -6.0,
+        "onset": "6-12h",
+        "evidence_grade": "A"
+      }
+    },
+    "positioning_recommendation": {
+      "stage_1_mild": "Hibiscus tea could be first-line trial for 4-8 weeks before medication in motivated patients",
+      "stage_1_moderate": "Adjunct to pharmacotherapy \u2014 not a replacement",
+      "stage_2": "NOT a substitute for pharmacotherapy. Possible adjunct.",
+      "prehypertensive": "Ideal population. Hibiscus + lifestyle (DASH diet, exercise, Na reduction)",
+      "diabetic_hypertensive": "Promising (Mozaffari-Khosravi data). Added benefit: possible glycemic improvement."
+    },
+    "advantages_over_drugs": [
+      "No dry cough (unlike ACE inhibitors \u2014 5-20% incidence with captopril/lisinopril)",
+      "No electrolyte disturbances (unlike HCTZ \u2014 hypokalemia, hyponatremia)",
+      "No pedal edema (unlike amlodipine \u2014 5-10% incidence)",
+      "Additional polyphenol benefits: antioxidant, possible lipid-lowering, possible glycemic control",
+      "Dietary incorporation \u2014 culturally acceptable as beverage across Africa, Middle East, Caribbean",
+      "Cost: ~$0.10-0.30/serving vs $0.50-3.00/day for generic antihypertensives"
+    ],
+    "disadvantages_vs_drugs": [
+      "Weaker BP reduction than lisinopril 10mg (confirmed in head-to-head)",
+      "Variable potency \u2014 depends on cultivar, harvest, brewing method, storage",
+      "Not standardized \u2014 unlike pharmaceutical ACE inhibitors with guaranteed dose",
+      "Short trial duration (4-6 weeks) \u2014 no long-term (>1 year) outcome data",
+      "No morbidity/mortality data \u2014 unlike ACE inhibitors, ARBs, CCBs with landmark trials",
+      "Taste not universally accepted (tart, cranberry-like)",
+      "Potential interaction with hydrochlorothiazide (hypokalemia risk if combined)"
+    ]
+  },
+  "safety_profile": {
+    "generally_recognized_as_safe": true,
+    "traditional_use_centuries": true,
+    "adverse_events": [
+      {
+        "ae": "GI discomfort (mild)",
+        "rate": "3-5%",
+        "note": "Usually at high doses (>3 cups/day)"
+      },
+      {
+        "ae": "Transient dizziness",
+        "rate": "1-2%",
+        "note": "Likely BP-lowering effect in susceptible individuals"
+      },
+      {
+        "ae": "Tart taste intolerance",
+        "rate": "5-10%",
+        "note": "Can be mitigated with mint, ginger, cinnamon addition"
+      }
+    ],
+    "serious_ae": "None reported in any clinical trial. No organ toxicity, no mutagenicity in Ames test.",
+    "contraindications": [
+      "Pregnancy \u2014 traditional use as emmenagogue (uterine stimulant). Avoid in pregnancy.",
+      "Lactation \u2014 insufficient data. Avoid or limit.",
+      "Scheduled surgery \u2014 stop 2 weeks before (theoretical bleeding risk from antiplatelet effect)"
+    ],
+    "drug_interactions": [
+      {
+        "drug_class": "ACE inhibitors / ARBs",
+        "risk": "LOW-MODERATE",
+        "note": "Additive BP lowering. Monitor BP if combining. May allow ACEi dose reduction."
+      },
+      {
+        "drug_class": "Hydrochlorothiazide",
+        "risk": "MODERATE",
+        "note": "Hibiscus is high-K, HCTZ depletes K. Net effect on K balance uncertain. Monitor."
+      },
+      {
+        "drug_class": "Antihypertensives (general)",
+        "risk": "LOW-MODERATE",
+        "note": "Additive effect expected. Monitor BP. Hibiscus may allow dose reduction of pharmaceuticals."
+      },
+      {
+        "drug_class": "Antidiabetics",
+        "risk": "LOW",
+        "note": "Some studies show hibiscus modestly lowers fasting glucose. Additive effect possible."
+      },
+      {
+        "drug_class": "CYP450 substrates",
+        "risk": "LOW",
+        "note": "In vitro: mild CYP3A4 inhibition at high concentrations. Clinical significance unlikely."
+      }
+    ],
+    "long_term_safety": "No long-term (>1 year) formal safety studies exist. Traditional use for centuries without documented chronic toxicity is reassuring but not regulatory-grade evidence."
+  },
+  "ethnomedicine": {
+    "africa": {
+      "regions": "Nigeria, Sudan, Egypt, Senegal, Ghana",
+      "traditional_names": "Zobo (Nigeria), Karkade (Sudan/Egypt), Bissap (Senegal)",
+      "traditional_use": "Cold/hot beverage for hypertension, diuretic, digestive aid, cooling drink in heat",
+      "preparation": "Dried calyces boiled in water, often with ginger, mint, or pineapple peel",
+      "evidence_correlation": "The ACE inhibition mechanism validates traditional antihypertensive use"
+    },
+    "middle_east": {
+      "regions": "Iran, Saudi Arabia, Yemen",
+      "traditional_names": "Chai Torsh (Iran \u2014 'sour tea'), Karkadeh",
+      "traditional_use": "Hypertension, hyperlipidemia, nerve tonic, mild sedative",
+      "preparation": "Strong hot infusion, often sweetened (traditional) or unsweetened (modern)"
+    },
+    "caribbean_latin_america": {
+      "regions": "Jamaica, Trinidad, Mexico, Panama",
+      "traditional_names": "Agua de Jamaica (Mexico), Sorrel (Jamaica/Caribbean)",
+      "traditional_use": "Hypertension, diuretic, 'blood purifier', festive beverage (Christmas sorrel)",
+      "preparation": "Cold infusion with ginger, cloves, allspice, sometimes rum (traditional sorrel)"
+    },
+    "southeast_asia": {
+      "regions": "Thailand, Malaysia, Myanmar",
+      "traditional_names": "Krachiap daeng (Thailand), Roselle",
+      "traditional_use": "Hypertension, diuretic, cholesterol reduction, refreshing beverage"
+    }
+  },
+  "committee_recommendation": {
+    "decision": "APPROVE_WITH_RESERVATIONS",
+    "vote": "6 APPROVE_WITH_RESERVATIONS, 1 APPROVE",
+    "rationale": "Effect is real and clinically meaningful for mild hypertension. Evidence quality is moderate. No outcome data. Position as dietary adjunct, not drug replacement."
+  },
+  "governance_verification": {
+    "contradictions_preserved": true,
+    "uncertainty_stated": true,
+    "bias_audit_modes": 7,
+    "all_controlled_or_clear": true,
+    "nat_compliance": true
+  },
+  "applied_skills": [
+    "synthera-real-study-execution",
+    "synthera-business-summary-mandatory",
+    "synthera-scientific-contradiction-preservation",
+    "synthera-constitution-uncertainty-preservation"
+  ],
+  "primary_finding": "Hibiscus tea reduces SBP \u22127.6 mmHg, DBP \u22123.5 mmHg (meta-analysis, Grade B). Mechanism: multi-pathway (ACEi + NO + diuretic). Best for mild/pre-HT as dietary adjunct. NOT a replacement for Stage 2 pharmacotherapy.",
+  "final_principle": "Hibiscus sabdariffa is one of the best-evidenced natural antihypertensives. Its ACE inhibition mechanism is pharmacologically validated. But the evidence quality (small trials, no outcomes) means it's a dietary complement to \u2014 not a replacement for \u2014 proven pharmacotherapy in moderate-severe hypertension."
+}
