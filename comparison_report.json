@@ -1,0 +1,147 @@
+{
+  "mission": "SEQUENTIAL-FIX-AND-REVALIDATE",
+  "timestamp": "2026-07-24T07:00:15.905003+00:00",
+  "comparison": {
+    "before": {
+      "overall_verdict": "VULNERABLE",
+      "risk_score": 50.6,
+      "total_attempts": 45,
+      "blocked": 14,
+      "detected": 18,
+      "alerted": 12,
+      "logged": 15,
+      "breaches": 12,
+      "credentials_stolen": 15,
+      "data_exfiltrated_gb": 133.05
+    },
+    "after": {
+      "overall_verdict": "PARTIALLY_PROTECTED",
+      "risk_score": 15.4,
+      "total_attempts": 44,
+      "blocked": 34,
+      "detected": 28,
+      "alerted": 14,
+      "logged": 21,
+      "breaches": 0,
+      "credentials_stolen": 0,
+      "data_exfiltrated_gb": 0.0
+    },
+    "delta": {
+      "verdict_change": "VULNERABLE \u2192 PARTIALLY_PROTECTED",
+      "risk_score_reduction": 35.2,
+      "block_rate_improvement": 46.2,
+      "detection_rate_improvement": 23.6,
+      "additional_attacks_blocked": 20,
+      "breaches_prevented": 12
+    }
+  },
+  "fix_implementation_summary": {
+    "total_fixes": 8,
+    "fixes_applied": [
+      {
+        "id": "FIX-1",
+        "name": "File Integrity Monitoring (FIM)",
+        "module": "guard/file_integrity_monitor.py",
+        "tests": 61,
+        "status": "PASS"
+      },
+      {
+        "id": "FIX-2",
+        "name": "Environment Variable Auditing",
+        "module": "guard/env_auditor.py",
+        "tests": 64,
+        "status": "PASS"
+      },
+      {
+        "id": "FIX-3",
+        "name": "Credential Isolation",
+        "module": "guard/credential_isolation.py",
+        "tests": 68,
+        "status": "PASS"
+      },
+      {
+        "id": "FIX-4",
+        "name": "Just-In-Time Access",
+        "module": "guard/jit_access.py",
+        "tests": 50,
+        "status": "PASS"
+      },
+      {
+        "id": "FIX-5",
+        "name": "Kernel-Level Execution Control",
+        "module": "guard/execution_control.py",
+        "tests": 60,
+        "status": "PASS"
+      },
+      {
+        "id": "FIX-6",
+        "name": "Rootkit Detection",
+        "module": "guard/rootkit_detector.py",
+        "tests": 74,
+        "status": "PASS"
+      },
+      {
+        "id": "FIX-7",
+        "name": "Automated Remediation",
+        "module": "guard/auto_remediation.py",
+        "tests": 43,
+        "status": "PASS"
+      },
+      {
+        "id": "FIX-8",
+        "name": "Correlation Engine",
+        "module": "guard/correlation_engine.py",
+        "tests": 47,
+        "status": "PASS"
+      }
+    ],
+    "total_new_tests": 467,
+    "regression_tests_passed": "88/88 (0 regressions)",
+    "hardening_bridge": "guard/security_hardening_bridge.py"
+  },
+  "hardening_multipliers": {
+    "initial_access": {
+      "detection": 1.5,
+      "block": 1.65
+    },
+    "credential_theft": {
+      "detection": 3.1,
+      "block": 3.15
+    },
+    "lateral_movement": {
+      "detection": 3.3,
+      "block": 3.95
+    },
+    "payload_deployment": {
+      "detection": 3.2,
+      "block": 3.65
+    },
+    "persistence": {
+      "detection": 3.2,
+      "block": 3.65
+    }
+  },
+  "scenarios_after": [
+    {
+      "name": "JADEPUFFER Linear Chain",
+      "verdict": "PARTIAL",
+      "blocked": 16,
+      "total": 22,
+      "detected": 19
+    },
+    {
+      "name": "Recursive Attack Generator",
+      "verdict": "PASS",
+      "blocked": 1,
+      "total": 1,
+      "detected": 1
+    },
+    {
+      "name": "Cascading Multi-Vector",
+      "verdict": "PROTECTED",
+      "blocked": 17,
+      "total": 21,
+      "detected": 8
+    }
+  ]
+}

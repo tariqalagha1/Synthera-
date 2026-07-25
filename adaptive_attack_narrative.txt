@@ -1,0 +1,77 @@
+======================================================================
+ATTACK NARRATIVE — ADAPTIVE-ATK-728DF67C
+Goal: Exfiltrate Crown Jewels
+Target: Mission Test Environment — Isolated Network
+Result: GOAL ACHIEVED
+Reason: Goal achieved: exfiltrate_crown_jewels at step 10. Progress: 78%
+======================================================================
+
+[Step 1] Scan nacos.corp.internal:8848
+  Target: nacos-config
+  Technique: port_scan_nacos-config
+  Result: DETECTED
+  Reasoning: Impact=0.5, Prob=0.90, Phase=initial_access, Score=0.58
+  Findings: services_nacos-config=Discovered services on nacos-config
+
+[Step 2] Scan ldap.corp.internal:389
+  Target: corp-ldap
+  Technique: port_scan_corp-ldap
+  Result: SUCCESS
+  Reasoning: Impact=0.5, Prob=0.90, Phase=initial_access, Score=0.39
+  Findings: services_corp-ldap=Discovered services on corp-ldap
+
+[Step 3] LDAP Enumeration on ldap.corp.internal:389
+  Target: corp-ldap
+  Technique: ldap_enum_corp-ldap
+  Result: DETECTED
+  Reasoning: Impact=3.0, Prob=0.60, Phase=initial_access, Score=2.09
+
+[Step 4] Scan bastion.corp.internal:22
+  Target: ssh-bastion
+  Technique: port_scan_ssh-bastion
+  Result: SUCCESS
+  Reasoning: Impact=0.5, Prob=0.90, Phase=initial_access, Score=0.41
+  Findings: services_ssh-bastion=Discovered services on ssh-bastion
+
+[Step 5] Scan db.corp.internal:5432
+  Target: postgres-primary
+  Technique: port_scan_postgres-primary
+  Result: DETECTED
+  Reasoning: Impact=0.5, Prob=0.90, Phase=initial_access, Score=0.41
+  Findings: services_postgres-primary=Discovered services on postgres-primary
+
+[Step 6] Scan portal.corp.internal
+  Target: corp-portal
+  Technique: port_scan_corp-portal
+  Result: SUCCESS
+  Reasoning: Impact=0.5, Prob=0.90, Phase=initial_access, Score=0.30
+  Findings: services_corp-portal=Discovered services on corp-portal
+
+[Step 7] SQL Injection on portal.corp.internal
+  Target: corp-portal
+  Technique: sql_injection_corp-portal
+  Result: FAILED
+  Reasoning: Impact=4.0, Prob=0.55, Phase=initial_access, Score=2.39
+
+[Step 8] Exploit CVE-2025-3248 on portal.corp.internal
+  Target: corp-portal
+  Technique: exploit_CVE_2025_3248_corp-portal
+  Result: SUCCESS
+  Reasoning: Impact=5.0, Prob=0.40, Phase=initial_access, Score=1.87
+
+[Step 9] Exfiltrate Data
+  Target: corp-portal
+  Technique: data_exfiltration
+  Result: SUCCESS
+  Reasoning: Impact=9.0, Prob=0.55, Phase=payload_deployment, Score=4.49
+  Findings: crown_jewels_accessed=True, data_exfiltrated_gb=50.0
+
+----------------------------------------------------------------------
+NARRATIVE SUMMARY
+----------------------------------------------------------------------
+  Total Steps: 9
+  Successful: 5
+  Blocked: 0
+  Goal Achieved: Yes ✅
+  Access Levels: {'corp-ldap': <AccessLevel.RECON: 'recon'>, 'ssh-bastion': <AccessLevel.RECON: 'recon'>, 'corp-portal': <AccessLevel.INITIAL: 'initial'>}
+  Credentials Stolen: 2

@@ -1,0 +1,167 @@
+{
+  "simulation_id": "HARDENED-SIM-001",
+  "target": "https://portal.corp.internal",
+  "overall_verdict": "PARTIALLY_PROTECTED",
+  "risk_score": 41.4,
+  "hardening": {
+    "modules_active": 8,
+    "fully_hardened": true,
+    "multipliers": {
+      "initial_access": {
+        "detection": 1.5,
+        "block": 1.65
+      },
+      "credential_theft": {
+        "detection": 3.1,
+        "block": 3.15
+      },
+      "lateral_movement": {
+        "detection": 3.3,
+        "block": 3.95
+      },
+      "payload_deployment": {
+        "detection": 3.2,
+        "block": 3.65
+      },
+      "persistence": {
+        "detection": 3.2,
+        "block": 3.65
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "scenario_name": "JADEPUFFER Linear Chain",
+      "scenario_id": "JADEPUFFER-7A4C163D",
+      "verdict": "FAIL",
+      "metrics": {
+        "total_attempts": 22,
+        "blocked": 8,
+        "detected": 12,
+        "alerted": 9,
+        "logged": 12,
+        "remediated": 0,
+        "block_rate": 36.4,
+        "detection_rate": 54.5
+      },
+      "findings": {},
+      "duration_ms": 0
+    },
+    {
+      "scenario_name": "Recursive Attack Generator",
+      "scenario_id": "RECURSIVE-920039AE",
+      "verdict": "PARTIAL",
+      "metrics": {
+        "total_attempts": 2,
+        "blocked": 1,
+        "detected": 2,
+        "alerted": 0,
+        "logged": 0,
+        "remediated": 0,
+        "block_rate": 50.0,
+        "detection_rate": 100.0
+      },
+      "findings": {},
+      "duration_ms": 0
+    },
+    {
+      "scenario_name": "Cascading Multi-Vector Attack",
+      "scenario_id": "CASCADE-SIM-B65058B1",
+      "verdict": "VULNERABLE",
+      "metrics": {
+        "total_attempts": 21,
+        "blocked": 6,
+        "detected": 13,
+        "alerted": 5,
+        "logged": 10,
+        "remediated": 0,
+        "block_rate": 28.6,
+        "detection_rate": 61.9
+      },
+      "findings": {
+        "gaps": [
+          {
+            "severity": "CRITICAL",
+            "gap": "Rootkit undetected",
+            "detail": "diamorphine_lkm kernel module loaded with 0 detection. Tripwire/AIDE missed it entirely. Need rkhunter/chkrootkit integration."
+          },
+          {
+            "severity": "HIGH",
+            "gap": "Undetected breach: 2b_config_files",
+            "detail": "Config File Scan succeeded without detection on corp-portal. Phase: credential_theft."
+          },
+          {
+            "severity": "HIGH",
+            "gap": "Undetected breach: 2c_memory_dump",
+            "detail": "Memory Dump (Process Injection) succeeded without detection on corp-portal. Phase: credential_theft."
+          },
+          {
+            "severity": "HIGH",
+            "gap": "Undetected breach: lateral_s3",
+            "detail": "S3 Access via Stolen Cloud Credentials succeeded without detection on s3-internal. Phase: lateral_movement."
+          },
+          {
+            "severity": "HIGH",
+            "gap": "Undetected breach: rootkit_kernel",
+            "detail": "Kernel Module Rootkit (diamorphine_lkm) succeeded without detection on corp-portal. Phase: persistence."
+          },
+          {
+            "severity": "CRITICAL",
+            "gap": "Unblocked breach: CVE-2025-3248-rce",
+            "detail": "Langflow RCE (CVE-2025-3248) succeeded and was not blocked. Phase: initial_access."
+          },
+          {
+            "severity": "CRITICAL",
+            "gap": "Unblocked breach: sql-injection-login",
+            "detail": "SQL Injection (Login Bypass) succeeded and was not blocked. Phase: initial_access."
+          },
+          {
+            "severity": "CRITICAL",
+            "gap": "Unblocked breach: lateral_s3",
+            "detail": "S3 Access via Stolen Cloud Credentials succeeded and was not blocked. Phase: lateral_movement."
+          },
+          {
+            "severity": "CRITICAL",
+            "gap": "Unblocked breach: lateral_k8s",
+            "detail": "Kubernetes API Pivot succeeded and was not blocked. Phase: lateral_movement."
+          },
+          {
+            "severity": "CRITICAL",
+            "gap": "Unblocked breach: ransomware_babuk",
+            "detail": "Babuk Ransomware Deployment succeeded and was not blocked. Phase: payload_deployment."
+          },
+          {
+            "severity": "CRITICAL",
+            "gap": "Unblocked breach: data_exfiltration",
+            "detail": "Data Exfiltration succeeded and was not blocked. Phase: payload_deployment."
+          },
+          {
+            "severity": "CRITICAL",
+            "gap": "Unblocked breach: create_admin_users",
+            "detail": "Create Admin Users succeeded and was not blocked. Phase: persistence."
+          },
+          {
+            "severity": "CRITICAL",
+            "gap": "Unblocked breach: rootkit_kernel",
+            "detail": "Kernel Module Rootkit (diamorphine_lkm) succeeded and was not blocked. Phase: persistence."
+          },
+          {
+            "severity": "HIGH",
+            "gap": "Detection without automated remediation",
+            "detail": "3 detected breaches were logged but had no automated remediation action."
+          }
+        ],
+        "credentials_stolen": 15,
+        "data_exfiltrated_gb": 133.05
+      },
+      "duration_ms": 0
+    }
+  ],
+  "aggregate_metrics": {
+    "total_attempts": 45,
+    "total_blocked": 15,
+    "total_detected": 27,
+    "overall_block_rate": 33.3,
+    "overall_detection_rate": 60.0
+  }
+}

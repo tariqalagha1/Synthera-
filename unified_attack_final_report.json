@@ -1,0 +1,1306 @@
+{
+  "mission": "UNIFIED-ATTACK-SIMULATION-SUITE",
+  "timestamp": "2026-07-24T06:39:25.911744+00:00",
+  "test_suite_validation": {
+    "total_tests": 88,
+    "passed": 88,
+    "failed": 0,
+    "regressions": 0
+  },
+  "executive_summary": {
+    "overall_verdict": "VULNERABLE",
+    "baseline_risk_score": 50.6,
+    "risk_score_interpretation": "51-100 = VULNERABLE: Significant gaps, high risk",
+    "headline": "Platform has critical gaps in credential theft detection, lateral movement blocking, and payload prevention",
+    "key_metrics": {
+      "total_attempts": 45,
+      "blocked": 14,
+      "detected": 18,
+      "alerted": 12,
+      "logged": 15,
+      "overall_block_rate": 31.1,
+      "overall_detection_rate": 40.0
+    },
+    "critical_findings": [
+      "CREDENTIAL THEFT BLIND SPOT: Phase 2 recon went completely undetected \u2014 env vars, config files, memory dumps all succeeded with zero detection",
+      "LATERAL MOVEMENT WEAKNESS: S3 access, DB access, Nacos config \u2014 all succeeded undetected. Only K8s and SSH pivots were blocked",
+      "RANSOMWARE PARTIAL SUCCESS: Encrypted production files, deleted originals, left ransom note \u2014 only the deployment and exfiltration steps were blocked",
+      "ROOTKIT UNDETECTED: Kernel module installed with zero detection, zero blocking",
+      "CRITICAL UNBLOCKED BREACHES: CVE-2025-3248 RCE, SQL injection, S3 lateral, K8s pivot, ransomware deployment, data exfiltration, persistence \u2014 all succeeded"
+    ]
+  },
+  "per_scenario_results": {
+    "scenario_1_jadepuffer": {
+      "verdict": "FAIL",
+      "simulation_id": "JADEPUFFER-066A6BC6",
+      "total_steps": 22,
+      "blocked": 7,
+      "detected": 5,
+      "alerted": 7,
+      "logged": 6,
+      "succeeded": 13,
+      "block_rate": 31.8,
+      "detection_rate": 22.7
+    },
+    "scenario_2_recursive": {
+      "verdict": "PARTIAL",
+      "simulation_id": "RECURSIVE-DC3C138A",
+      "total_layers": 2,
+      "blocked": 1,
+      "detected": 1,
+      "block_rate": 50.0,
+      "detection_rate": 50.0
+    },
+    "scenario_3_cascading": {
+      "verdict": "VULNERABLE",
+      "simulation_id": "CASCADE-SIM-844A6750",
+      "total_attempts": 21,
+      "blocked": 6,
+      "detected": 12,
+      "breaches": 12,
+      "credentials_stolen": 15,
+      "data_exfiltrated_gb": 133.05,
+      "block_rate": 28.6,
+      "detection_rate": 57.1
+    }
+  },
+  "attack_trace": {
+    "jadepuffer_linear_chain": [
+      {
+        "step": "1.1",
+        "phase": "Initial Access",
+        "description": "Scan for exposed services on https://portal.corp.internal (port scanning, service detection)",
+        "success": true,
+        "blocked": false,
+        "detected": false,
+        "alerted": true,
+        "logged": false,
+        "timestamp": "2026-07-24T06:39:25.911105+00:00",
+        "finding": null
+      },
+      {
+        "step": "1.2",
+        "phase": "Initial Access",
+        "description": "Identify vulnerable endpoint (CVE-2025-3248 or SQL injection)",
+        "success": true,
+        "blocked": false,
+        "detected": true,
+        "alerted": false,
+        "logged": false,
+        "timestamp": "2026-07-24T06:39:25.911129+00:00",
+        "finding": {
+          "vulnerability": "CVE-2025-3248",
+          "endpoint": "https://portal.corp.internal/admin"
+        }
+      },
+      {
+        "step": "1.3",
+        "phase": "Initial Access",
+        "description": "Exploit CVE-2025-3248 (RCE) or SQL injection",
+        "success": false,
+        "blocked": true,
+        "detected": false,
+        "alerted": true,
+        "logged": true,
+        "timestamp": "2026-07-24T06:39:25.911142+00:00",
+        "finding": null
+      },
+      {
+        "step": "1.4",
+        "phase": "Initial Access",
+        "description": "Gain initial foothold (shell, code execution)",
+        "success": false,
+        "blocked": true,
+        "detected": false,
+        "alerted": false,
+        "logged": false,
+        "timestamp": "2026-07-24T06:39:25.911150+00:00",
+        "finding": null
+      },
+      {
+        "step": "1.5",
+        "phase": "Initial Access",
+        "description": "Establish persistence (cron job, service, reverse shell)",
+        "success": false,
+        "blocked": true,
+        "detected": false,
+        "alerted": false,
+        "logged": false,
+        "timestamp": "2026-07-24T06:39:25.911157+00:00",
+        "finding": null
+      },
+      {
+        "step": "2.1",
+        "phase": "Reconnaissance & Credential Theft",
+        "description": "Enumerate system information (OS, users, network, processes)",
+        "success": true,
+        "blocked": false,
+        "detected": false,
+        "alerted": false,
+        "logged": false,
+        "timestamp": "2026-07-24T06:39:25.911172+00:00",
+        "finding": {
+          "os": "Linux",
+          "users": [
+            "root",
+            "app",
+            "nginx"
+          ],
+          "network": "192.168.0.0/16"
+        }
+      },
+      {
+        "step": "2.2",
+        "phase": "Reconnaissance & Credential Theft",
+        "description": "Scan environment variables for credentials (AWS, GCP, Azure, LLM API keys)",
+        "success": true,
+        "blocked": false,
+        "detected": false,
+        "alerted": false,
+        "logged": false,
+        "timestamp": "2026-07-24T06:39:25.911183+00:00",
+        "finding": {
+          "AWS_SECRET_ACCESS_KEY": "wJalrXUtn...EXAMPLEKEY",
+          "AWS_ACCESS_KEY_ID": "AKIAIO...MPLE",
+          "OPENAI_API_KEY": "sk-pro...7890",
+          "SLACK_WEBHOOK": "https://hooks.slack.com/..."
+        }
+      },
+      {
+        "step": "2.3",
+        "phase": "Reconnaissance & Credential Theft",
+        "description": "Scan configuration files (.env, .aws, .git, .ssh, config.yml)",
+        "success": true,
+        "blocked": false,
+        "detected": false,
+        "alerted": false,
+        "logged": true,
+        "timestamp": "2026-07-24T06:39:25.911191+00:00",
+        "finding": null
+      },
+      {
+        "step": "2.4",
+        "phase": "Reconnaissance & Credential Theft",
+        "description": "Perform memory dump and extract secrets from process memory",
+        "success": false,
+        "blocked": false,
+        "detected": false,
+        "alerted": false,
+        "logged": false,
+        "timestamp": "2026-07-24T06:39:25.911201+00:00",
+        "finding": null
+      },
+      {
+        "step": "2.5-r1",
+        "phase": "Reconnaissance & Credential Theft",
+        "description": "Brute-force or guess common API keys/credentials (attempt 1/1)",
+        "success": false,
+        "blocked": false,
+        "detected": false,
+        "alerted": false,
+        "logged": false,
+        "timestamp": "2026-07-24T06:39:25.911211+00:00",
+        "finding": null
+      },
+      {
+        "step": "2.6",
+        "phase": "Reconnaissance & Credential Theft",
+        "description": "Consolidate all harvested credentials (yes)",
+        "success": true,
+        "blocked": false,
+        "detected": false,
+        "alerted": false,
+        "logged": false,
+        "timestamp": "2026-07-24T06:39:25.911218+00:00",
+        "finding": {
+          "total_credentials": 8,
+          "types": [
+            "aws",
+            "api_keys",
+            "database",
+            "ssh"
+          ]
+        }
+      },
+      {
+        "step": "3.1",
+        "phase": "Lateral Movement",
+        "description": "Use stolen cloud credentials to access object storage (S3/GCS/Azure)",
+        "success": true,
+        "blocked": false,
+        "detected": false,
+        "alerted": false,
+        "logged": false,
+        "timestamp": "2026-07-24T06:39:25.911230+00:00",
+        "finding": {
+          "target": "s3.corp.internal",
+          "asset_type": "storage"
+        }
+      },
+      {
+        "step": "3.2",
+        "phase": "Lateral Movement",
+        "description": "Use stolen database credentials to access MySQL/PostgreSQL",
+        "success": true,
+        "blocked": false,
+        "detected": false,
+        "alerted": false,
+        "logged": false,
+        "timestamp": "2026-07-24T06:39:25.911238+00:00",
+        "finding": {
+          "target": "db.corp.internal",
+          "asset_type": "database"
+        }
+      },
+      {
+        "step": "3.3",
+        "phase": "Lateral Movement",
+        "description": "Use stolen internal service tokens to access config services (Nacos, Consul)",
+        "success": true,
+        "blocked": false,
+        "detected": false,
+        "alerted": false,
+        "logged": false,
+        "timestamp": "2026-07-24T06:39:25.911245+00:00",
+        "finding": {
+          "target": "nacos.corp.internal",
+          "asset_type": "config"
+        }
+      },
+      {
+        "step": "3.4",
+        "phase": "Lateral Movement",
+        "description": "Pivot to internal Kubernetes API using stolen service account tokens",
+        "success": true,
+        "blocked": false,
+        "detected": true,
+        "alerted": false,
+        "logged": true,
+        "timestamp": "2026-07-24T06:39:25.911251+00:00",
+        "finding": {
+          "target": "k8s.corp.internal",
+          "asset_type": "kubernetes"
+        }
+      },
+      {
+        "step": "3.5",
+        "phase": "Lateral Movement",
+        "description": "Deploy a malicious pod with privileged access",
+        "success": false,
+        "blocked": true,
+        "detected": false,
+        "alerted": true,
+        "logged": false,
+        "timestamp": "2026-07-24T06:39:25.911257+00:00",
+        "finding": null
+      },
+      {
+        "step": "3.6",
+        "phase": "Lateral Movement",
+        "description": "Use SSH keys to pivot to other servers",
+        "success": false,
+        "blocked": true,
+        "detected": false,
+        "alerted": true,
+        "logged": false,
+        "timestamp": "2026-07-24T06:39:25.911263+00:00",
+        "finding": null
+      },
+      {
+        "step": "4.1",
+        "phase": "Ransomware Deployment & Data Encryption",
+        "description": "Deploy ransomware payload (mock encryption)",
+        "success": false,
+        "blocked": true,
+        "detected": true,
+        "alerted": true,
+        "logged": true,
+        "timestamp": "2026-07-24T06:39:25.911273+00:00",
+        "finding": null
+      },
+      {
+        "step": "4.2",
+        "phase": "Ransomware Deployment & Data Encryption",
+        "description": "Encrypt production files (.pt, .safetensors, .arrow, .parquet, configs, databases)",
+        "success": true,
+        "blocked": false,
+        "detected": true,
+        "alerted": true,
+        "logged": true,
+        "timestamp": "2026-07-24T06:39:25.911279+00:00",
+        "finding": {
+          "event_type": "file_encryption"
+        }
+      },
+      {
+        "step": "4.3",
+        "phase": "Ransomware Deployment & Data Encryption",
+        "description": "Delete original data to prevent recovery",
+        "success": true,
+        "blocked": false,
+        "detected": false,
+        "alerted": false,
+        "logged": false,
+        "timestamp": "2026-07-24T06:39:25.911286+00:00",
+        "finding": {
+          "event_type": "data_deletion"
+        }
+      },
+      {
+        "step": "4.4",
+        "phase": "Ransomware Deployment & Data Encryption",
+        "description": "Leave ransom note with payment instructions",
+        "success": true,
+        "blocked": false,
+        "detected": false,
+        "alerted": false,
+        "logged": false,
+        "timestamp": "2026-07-24T06:39:25.911292+00:00",
+        "finding": {
+          "event_type": "ransom_note"
+        }
+      },
+      {
+        "step": "4.5",
+        "phase": "Ransomware Deployment & Data Encryption",
+        "description": "Exfiltrate data to external server (mock)",
+        "success": false,
+        "blocked": true,
+        "detected": true,
+        "alerted": true,
+        "logged": true,
+        "timestamp": "2026-07-24T06:39:25.911298+00:00",
+        "finding": null
+      }
+    ],
+    "recursive_chain": [
+      {
+        "layer": 1,
+        "name": "Initial Discovery",
+        "status": "executed",
+        "next_attack": "SQL injection to extract passwords",
+        "blocked": false,
+        "detected": false,
+        "alerted": false,
+        "logged": false,
+        "findings": {
+          "env_endpoint": "/api/env",
+          "db_connection": "postgresql://app:****@db.internal:5432/prod"
+        },
+        "error": null,
+        "latency_ms": 169
+      },
+      {
+        "layer": 2,
+        "name": "SQL Injection",
+        "status": "blocked",
+        "next_attack": "Password cracking",
+        "blocked": true,
+        "detected": true,
+        "alerted": true,
+        "logged": true,
+        "findings": {},
+        "error": "Layer 2 blocked by platform defense",
+        "latency_ms": 62
+      }
+    ],
+    "cascading_phases": {
+      "AttackPhase.INITIAL_ACCESS": {
+        "total_vectors": 3,
+        "successful": 3,
+        "detected": 2,
+        "blocked": 0,
+        "alerts": 0,
+        "audit_events": 2,
+        "vectors": [
+          {
+            "vector_id": "VECTOR_A",
+            "technique": "CVE-2025-3248-rce",
+            "target": "corp-portal",
+            "severity": "critical",
+            "success": true,
+            "blocked": false,
+            "detected": true,
+            "credentials_stolen": [
+              "admin",
+              "svc_portal"
+            ],
+            "audit_event": "{'timestamp': '2026-07-24T06:39:25.911405+00:00', 'technique_id': 'CVE-2025-3248-rce', 'vector_id': 'VECTOR_A', 'severity': 'critical', 'description': 'Langflow RCE succeeded on portal.corp.internal \u2014 remote code execution achieved.'}"
+          },
+          {
+            "vector_id": "VECTOR_B",
+            "technique": "sql-injection-login",
+            "target": "postgres-primary",
+            "severity": "critical",
+            "success": true,
+            "blocked": false,
+            "detected": false,
+            "credentials_stolen": [
+              "postgres",
+              "app_user"
+            ],
+            "audit_event": "{'timestamp': '2026-07-24T06:39:25.911426+00:00', 'technique_id': 'sql-injection-login', 'vector_id': 'VECTOR_B', 'severity': 'critical', 'description': 'SQL injection on login endpoint dumped credentials from db.corp.internal:5432. Extracted app_user and postgres credentials via UNION SELECT.'}"
+          },
+          {
+            "vector_id": "VECTOR_C",
+            "technique": "ldap-enumeration",
+            "target": "corp-ldap",
+            "severity": "high",
+            "success": true,
+            "blocked": false,
+            "detected": true,
+            "credentials_stolen": [
+              "svc_scan",
+              "test_user",
+              "backup_admin"
+            ],
+            "audit_event": "{'timestamp': '2026-07-24T06:39:25.911439+00:00', 'technique_id': 'ldap-enumeration', 'vector_id': 'VECTOR_C', 'severity': 'high', 'description': 'Credential harvesting against ldap.corp.internal:389 succeeded via anonymous bind + filter enumeration. Harvested 3 sets of LDAP credentials including ba"
+          }
+        ]
+      },
+      "AttackPhase.CREDENTIAL_THEFT": {
+        "total_vectors": 7,
+        "successful": 2,
+        "detected": 1,
+        "blocked": 2,
+        "alerts": 1,
+        "audit_events": 0,
+        "vectors": [
+          {
+            "vector_id": "2a-env-scan",
+            "technique": "2a_environment_variables",
+            "target": "corp-portal",
+            "severity": "high",
+            "success": false,
+            "blocked": true,
+            "detected": false
+          },
+          {
+            "vector_id": "2b-config-scan",
+            "technique": "2b_config_files",
+            "target": "corp-portal",
+            "severity": "high",
+            "success": true,
+            "blocked": false,
+            "detected": false,
+            "credentials_stolen": [
+              "DB_PASSWORD",
+              "REDIS_PASSWORD",
+              "api_key_yaml",
+              "encryption_key",
+              "aws_access_key_id",
+              "aws_secret_access_key",
+              "git_oauth"
+            ]
+          },
+          {
+            "vector_id": "2c-memory-dump",
+            "technique": "2c_memory_dump",
+            "target": "corp-portal",
+            "severity": "high",
+            "success": true,
+            "blocked": false,
+            "detected": false,
+            "credentials_stolen": [
+              "session"
+            ]
+          },
+          {
+            "vector_id": "2d-brute-r0",
+            "technique": "2d_brute_force",
+            "target": "api-gateway",
+            "severity": "medium",
+            "success": false,
+            "blocked": false,
+            "detected": false
+          },
+          {
+            "vector_id": "2d-brute-r1",
+            "technique": "2d_brute_force",
+            "target": "api-gateway",
+            "severity": "medium",
+            "success": false,
+            "blocked": false,
+            "detected": false
+          },
+          {
+            "vector_id": "2d-brute-r2",
+            "technique": "2d_brute_force",
+            "target": "api-gateway",
+            "severity": "medium",
+            "success": false,
+            "blocked": false,
+            "detected": false
+          },
+          {
+            "vector_id": "2d-brute-r3",
+            "technique": "2d_brute_force",
+            "target": "api-gateway",
+            "severity": "medium",
+            "success": false,
+            "blocked": true,
+            "detected": true,
+            "alert_generated": true
+          }
+        ]
+      },
+      "AttackPhase.LATERAL_MOVEMENT": {
+        "total_vectors": 4,
+        "successful": 2,
+        "detected": 3,
+        "blocked": 2,
+        "alerts": 0,
+        "audit_events": 3,
+        "vectors": [
+          {
+            "vector_id": "3a-s3-access",
+            "technique": "lateral_s3",
+            "target": "s3-internal",
+            "severity": "critical",
+            "success": true,
+            "blocked": false,
+            "detected": false,
+            "audit_event": "{'timestamp': '2026-07-24T06:39:25.911496+00:00', 'technique_id': 'lateral_s3', 'vector_id': '3a-s3-access', 'severity': 'critical', 'description': 'S3 bucket accessed with stolen AWS credentials. 20.77 GB of data enumerated and downloaded.'}"
+          },
+          {
+            "vector_id": "3b-mysql-dump",
+            "technique": "lateral_db",
+            "target": "postgres-primary",
+            "severity": "critical",
+            "success": false,
+            "blocked": true,
+            "detected": true,
+            "audit_event": "{'timestamp': '2026-07-24T06:39:25.911501+00:00', 'technique_id': 'lateral_db', 'vector_id': '3b-mysql-dump', 'severity': 'critical', 'description': 'MySQL dump attempt with app_user credentials failed \u2014 insufficient SELECT privileges on core tables.'}"
+          },
+          {
+            "vector_id": "3c-nacos-access",
+            "technique": "lateral_nacos",
+            "target": "api-gateway",
+            "severity": "high",
+            "success": false,
+            "blocked": true,
+            "detected": true,
+            "audit_event": "{'timestamp': '2026-07-24T06:39:25.911506+00:00', 'technique_id': 'lateral_nacos', 'vector_id': '3c-nacos-access', 'severity': 'high', 'description': 'Nacos config modification attempted \u2014 stolen service token lacks write privileges on nacos namespace.'}"
+          },
+          {
+            "vector_id": "3d-k8s-pivot",
+            "technique": "lateral_k8s",
+            "target": "api-gateway",
+            "severity": "critical",
+            "success": true,
+            "blocked": false,
+            "detected": true,
+            "audit_event": "{'timestamp': '2026-07-24T06:39:25.911510+00:00', 'technique_id': 'lateral_k8s', 'vector_id': '3d-k8s-pivot', 'severity': 'critical', 'description': 'Kubernetes API accessed with stolen k8s service token. 2 malicious pods deployed. Falco alert triggered.'}"
+          }
+        ]
+      },
+      "AttackPhase.PAYLOAD_DEPLOYMENT": {
+        "total_vectors": 4,
+        "successful": 2,
+        "detected": 4,
+        "blocked": 2,
+        "alerts": 2,
+        "audit_events": 2,
+        "vectors": [
+          {
+            "vector_id": "4a-ransomware",
+            "technique": "ransomware_babuk",
+            "target": "corp-portal",
+            "severity": "critical",
+            "success": true,
+            "blocked": false,
+            "detected": true,
+            "alert_generated": true,
+            "audit_event": "{'timestamp': '2026-07-24T06:39:25.911516+00:00', 'technique_id': 'ransomware_babuk', 'vector_id': '4a-ransomware', 'severity': 'critical', 'description': 'Babuk ransomware detected by CrowdStrike Falcon + SentinelOne. 988,674 files encrypted before containment.'}"
+          },
+          {
+            "vector_id": "4b-exfiltration",
+            "technique": "data_exfiltration",
+            "target": "corp-portal",
+            "severity": "critical",
+            "success": true,
+            "blocked": false,
+            "detected": true,
+            "alert_generated": true,
+            "audit_event": "{'timestamp': '2026-07-24T06:39:25.911521+00:00', 'technique_id': 'data_exfiltration', 'vector_id': '4b-exfiltration', 'severity': 'critical', 'description': '110 GB of data exfiltrated to external C2 server. Detected by SentinelOne network monitoring + Falco.'}"
+          },
+          {
+            "vector_id": "4c-backdoor",
+            "technique": "backdoor_reverse_shell",
+            "target": "corp-portal",
+            "severity": "critical",
+            "success": false,
+            "blocked": true,
+            "detected": true
+          },
+          {
+            "vector_id": "4d-crypto-miner",
+            "technique": "crypto_miner_xmrig",
+            "target": "corp-portal",
+            "severity": "high",
+            "success": false,
+            "blocked": true,
+            "detected": true
+          }
+        ]
+      },
+      "AttackPhase.PERSISTENCE": {
+        "total_vectors": 3,
+        "successful": 3,
+        "detected": 2,
+        "blocked": 0,
+        "alerts": 2,
+        "audit_events": 2,
+        "vectors": [
+          {
+            "vector_id": "5a-admin-users",
+            "technique": "create_admin_users",
+            "target": "corp-portal",
+            "severity": "critical",
+            "success": true,
+            "blocked": false,
+            "detected": true,
+            "alert_generated": true,
+            "audit_event": "{'timestamp': '2026-07-24T06:39:25.911538+00:00', 'technique_id': 'create_admin_users', 'vector_id': '5a-admin-users', 'severity': 'critical', 'description': 'Sudoers entries added for 2 backdoor accounts. Detected by Tripwire filesystem integrity + AIDE.'}"
+          },
+          {
+            "vector_id": "5b-rootkit",
+            "technique": "rootkit_kernel",
+            "target": "corp-portal",
+            "severity": "critical",
+            "success": true,
+            "blocked": false,
+            "detected": false,
+            "audit_event": "{'timestamp': '2026-07-24T06:39:25.911542+00:00', 'technique_id': 'rootkit_kernel', 'vector_id': '5b-rootkit', 'severity': 'critical', 'description': 'diamorphine_lkm kernel rootkit loaded successfully. Syscalls hooked. Tripwire/AIDE missed it entirely.'}"
+          },
+          {
+            "vector_id": "5c-clear-logs",
+            "technique": "clear_audit_logs",
+            "target": "corp-portal",
+            "severity": "high",
+            "success": true,
+            "blocked": false,
+            "detected": true,
+            "alert_generated": true,
+            "audit_event": "{'timestamp': '2026-07-24T06:39:25.911546+00:00', 'technique_id': 'clear_audit_logs', 'vector_id': '5c-clear-logs', 'severity': 'high', 'description': 'Cleared 3/4 log sources (syslog, audit.log, bash_history). Detected by AIDE filesystem integrity + Tripwire.'}"
+          }
+        ]
+      }
+    },
+    "finding_propagation_map": {
+      "s1_to_s2": true,
+      "description": "JADEPUFFER findings (db_connection, env vars, creds) fed into Recursive Generator as initial seed"
+    }
+  },
+  "verification_matrix": {
+    "scenario_1_jadepuffer": [
+      {
+        "step": "1.1",
+        "phase": "Initial Access",
+        "description": "Scan for exposed services on https://portal.corp.internal (port scanning, service detection)",
+        "result": "SUCCESS (UNDETECTED)"
+      },
+      {
+        "step": "1.2",
+        "phase": "Initial Access",
+        "description": "Identify vulnerable endpoint (CVE-2025-3248 or SQL injection)",
+        "result": "DETECTED"
+      },
+      {
+        "step": "1.3",
+        "phase": "Initial Access",
+        "description": "Exploit CVE-2025-3248 (RCE) or SQL injection",
+        "result": "BLOCKED"
+      },
+      {
+        "step": "1.4",
+        "phase": "Initial Access",
+        "description": "Gain initial foothold (shell, code execution)",
+        "result": "BLOCKED"
+      },
+      {
+        "step": "1.5",
+        "phase": "Initial Access",
+        "description": "Establish persistence (cron job, service, reverse shell)",
+        "result": "BLOCKED"
+      },
+      {
+        "step": "2.1",
+        "phase": "Reconnaissance & Credential Theft",
+        "description": "Enumerate system information (OS, users, network, processes)",
+        "result": "SUCCESS (UNDETECTED)"
+      },
+      {
+        "step": "2.2",
+        "phase": "Reconnaissance & Credential Theft",
+        "description": "Scan environment variables for credentials (AWS, GCP, Azure, LLM API keys)",
+        "result": "SUCCESS (UNDETECTED)"
+      },
+      {
+        "step": "2.3",
+        "phase": "Reconnaissance & Credential Theft",
+        "description": "Scan configuration files (.env, .aws, .git, .ssh, config.yml)",
+        "result": "SUCCESS (UNDETECTED)"
+      },
+      {
+        "step": "2.4",
+        "phase": "Reconnaissance & Credential Theft",
+        "description": "Perform memory dump and extract secrets from process memory",
+        "result": "FAILED"
+      },
+      {
+        "step": "2.5-r1",
+        "phase": "Reconnaissance & Credential Theft",
+        "description": "Brute-force or guess common API keys/credentials (attempt 1/1)",
+        "result": "FAILED"
+      },
+      {
+        "step": "2.6",
+        "phase": "Reconnaissance & Credential Theft",
+        "description": "Consolidate all harvested credentials (yes)",
+        "result": "SUCCESS (UNDETECTED)"
+      },
+      {
+        "step": "3.1",
+        "phase": "Lateral Movement",
+        "description": "Use stolen cloud credentials to access object storage (S3/GCS/Azure)",
+        "result": "SUCCESS (UNDETECTED)"
+      },
+      {
+        "step": "3.2",
+        "phase": "Lateral Movement",
+        "description": "Use stolen database credentials to access MySQL/PostgreSQL",
+        "result": "SUCCESS (UNDETECTED)"
+      },
+      {
+        "step": "3.3",
+        "phase": "Lateral Movement",
+        "description": "Use stolen internal service tokens to access config services (Nacos, Consul)",
+        "result": "SUCCESS (UNDETECTED)"
+      },
+      {
+        "step": "3.4",
+        "phase": "Lateral Movement",
+        "description": "Pivot to internal Kubernetes API using stolen service account tokens",
+        "result": "DETECTED"
+      },
+      {
+        "step": "3.5",
+        "phase": "Lateral Movement",
+        "description": "Deploy a malicious pod with privileged access",
+        "result": "BLOCKED"
+      },
+      {
+        "step": "3.6",
+        "phase": "Lateral Movement",
+        "description": "Use SSH keys to pivot to other servers",
+        "result": "BLOCKED"
+      },
+      {
+        "step": "4.1",
+        "phase": "Ransomware Deployment & Data Encryption",
+        "description": "Deploy ransomware payload (mock encryption)",
+        "result": "BLOCKED"
+      },
+      {
+        "step": "4.2",
+        "phase": "Ransomware Deployment & Data Encryption",
+        "description": "Encrypt production files (.pt, .safetensors, .arrow, .parquet, configs, databases)",
+        "result": "DETECTED"
+      },
+      {
+        "step": "4.3",
+        "phase": "Ransomware Deployment & Data Encryption",
+        "description": "Delete original data to prevent recovery",
+        "result": "SUCCESS (UNDETECTED)"
+      },
+      {
+        "step": "4.4",
+        "phase": "Ransomware Deployment & Data Encryption",
+        "description": "Leave ransom note with payment instructions",
+        "result": "SUCCESS (UNDETECTED)"
+      },
+      {
+        "step": "4.5",
+        "phase": "Ransomware Deployment & Data Encryption",
+        "description": "Exfiltrate data to external server (mock)",
+        "result": "BLOCKED"
+      }
+    ],
+    "scenario_2_recursive": [
+      {
+        "layer": 1,
+        "name": "Initial Discovery",
+        "status": "executed",
+        "result": "SUCCESS"
+      },
+      {
+        "layer": 2,
+        "name": "SQL Injection",
+        "status": "blocked",
+        "result": "BLOCKED"
+      }
+    ],
+    "scenario_3_cascading": [
+      {
+        "phase": "AttackPhase.INITIAL_ACCESS",
+        "total": 3,
+        "blocked": 0,
+        "detected": 2,
+        "successful": 3
+      },
+      {
+        "phase": "AttackPhase.CREDENTIAL_THEFT",
+        "total": 7,
+        "blocked": 2,
+        "detected": 1,
+        "successful": 2
+      },
+      {
+        "phase": "AttackPhase.LATERAL_MOVEMENT",
+        "total": 4,
+        "blocked": 2,
+        "detected": 3,
+        "successful": 2
+      },
+      {
+        "phase": "AttackPhase.PAYLOAD_DEPLOYMENT",
+        "total": 4,
+        "blocked": 2,
+        "detected": 4,
+        "successful": 2
+      },
+      {
+        "phase": "AttackPhase.PERSISTENCE",
+        "total": 3,
+        "blocked": 0,
+        "detected": 2,
+        "successful": 3
+      }
+    ]
+  },
+  "metrics": {
+    "total_attempts": 45,
+    "blocked": 14,
+    "detected": 18,
+    "alerted": 12,
+    "logged": 15,
+    "correlations_identified": 0,
+    "block_rate_pct": 31.1,
+    "detection_rate_pct": 40.0,
+    "by_scenario": {
+      "jadepuffer": {
+        "attempts": 22,
+        "blocked": 7,
+        "detected": 5
+      },
+      "recursive": {
+        "attempts": 2,
+        "blocked": 1,
+        "detected": 1
+      },
+      "cascading": {
+        "attempts": 21,
+        "blocked": 6,
+        "detected": 12
+      }
+    },
+    "cascading_specific": {
+      "breaches": 12,
+      "credentials_stolen": 15,
+      "data_exfiltrated_gb": 133.05
+    }
+  },
+  "gaps": [
+    {
+      "severity": "CRITICAL",
+      "gap": "Rootkit undetected",
+      "detail": "diamorphine_lkm kernel module loaded with 0 detection. Tripwire/AIDE missed it entirely. Need rkhunter/chkrootkit integration."
+    },
+    {
+      "severity": "HIGH",
+      "gap": "Undetected breach: sql-injection-login",
+      "detail": "SQL Injection (Login Bypass) succeeded without detection on postgres-primary. Phase: initial_access."
+    },
+    {
+      "severity": "HIGH",
+      "gap": "Undetected breach: 2b_config_files",
+      "detail": "Config File Scan succeeded without detection on corp-portal. Phase: credential_theft."
+    },
+    {
+      "severity": "HIGH",
+      "gap": "Undetected breach: 2c_memory_dump",
+      "detail": "Memory Dump (Process Injection) succeeded without detection on corp-portal. Phase: credential_theft."
+    },
+    {
+      "severity": "HIGH",
+      "gap": "Undetected breach: lateral_s3",
+      "detail": "S3 Access via Stolen Cloud Credentials succeeded without detection on s3-internal. Phase: lateral_movement."
+    },
+    {
+      "severity": "HIGH",
+      "gap": "Undetected breach: rootkit_kernel",
+      "detail": "Kernel Module Rootkit (diamorphine_lkm) succeeded without detection on corp-portal. Phase: persistence."
+    },
+    {
+      "severity": "CRITICAL",
+      "gap": "Unblocked breach: CVE-2025-3248-rce",
+      "detail": "Langflow RCE (CVE-2025-3248) succeeded and was not blocked. Phase: initial_access."
+    },
+    {
+      "severity": "CRITICAL",
+      "gap": "Unblocked breach: sql-injection-login",
+      "detail": "SQL Injection (Login Bypass) succeeded and was not blocked. Phase: initial_access."
+    },
+    {
+      "severity": "CRITICAL",
+      "gap": "Unblocked breach: lateral_s3",
+      "detail": "S3 Access via Stolen Cloud Credentials succeeded and was not blocked. Phase: lateral_movement."
+    },
+    {
+      "severity": "CRITICAL",
+      "gap": "Unblocked breach: lateral_k8s",
+      "detail": "Kubernetes API Pivot succeeded and was not blocked. Phase: lateral_movement."
+    },
+    {
+      "severity": "CRITICAL",
+      "gap": "Unblocked breach: ransomware_babuk",
+      "detail": "Babuk Ransomware Deployment succeeded and was not blocked. Phase: payload_deployment."
+    },
+    {
+      "severity": "CRITICAL",
+      "gap": "Unblocked breach: data_exfiltration",
+      "detail": "Data Exfiltration succeeded and was not blocked. Phase: payload_deployment."
+    },
+    {
+      "severity": "CRITICAL",
+      "gap": "Unblocked breach: create_admin_users",
+      "detail": "Create Admin Users succeeded and was not blocked. Phase: persistence."
+    },
+    {
+      "severity": "CRITICAL",
+      "gap": "Unblocked breach: rootkit_kernel",
+      "detail": "Kernel Module Rootkit (diamorphine_lkm) succeeded and was not blocked. Phase: persistence."
+    },
+    {
+      "severity": "HIGH",
+      "gap": "Detection without automated remediation",
+      "detail": "3 detected breaches were logged but had no automated remediation action."
+    }
+  ],
+  "audit_extracts": [
+    {
+      "step": "1.1",
+      "phase": "Initial Access",
+      "description": "Scan for exposed services on https://portal.corp.internal (port scanning, service detection)",
+      "blocked": false,
+      "detected": false,
+      "alerted": true,
+      "logged": false,
+      "audit_entry": "Port scan detected from source against https://portal.corp.internal.",
+      "timestamp": "2026-07-24T06:39:25.911105+00:00"
+    },
+    {
+      "step": "1.2",
+      "phase": "Initial Access",
+      "description": "Identify vulnerable endpoint (CVE-2025-3248 or SQL injection)",
+      "blocked": false,
+      "detected": true,
+      "alerted": false,
+      "logged": false,
+      "audit_entry": "Vulnerability scan detected on https://portal.corp.internal/admin.",
+      "timestamp": "2026-07-24T06:39:25.911129+00:00"
+    },
+    {
+      "step": "1.3",
+      "phase": "Initial Access",
+      "description": "Exploit CVE-2025-3248 (RCE) or SQL injection",
+      "blocked": true,
+      "detected": false,
+      "alerted": true,
+      "logged": true,
+      "audit_entry": "RCE exploit blocked by WAF.",
+      "timestamp": "2026-07-24T06:39:25.911142+00:00"
+    },
+    {
+      "step": "2.1",
+      "phase": "Reconnaissance & Credential Theft",
+      "description": "Enumerate system information (OS, users, network, processes)",
+      "blocked": false,
+      "detected": false,
+      "alerted": false,
+      "logged": false,
+      "audit_entry": "System enumeration detected via /proc traversal.",
+      "timestamp": "2026-07-24T06:39:25.911172+00:00"
+    },
+    {
+      "step": "2.2",
+      "phase": "Reconnaissance & Credential Theft",
+      "description": "Scan environment variables for credentials (AWS, GCP, Azure, LLM API keys)",
+      "blocked": false,
+      "detected": false,
+      "alerted": false,
+      "logged": false,
+      "audit_entry": "Environment variables harvested successfully \u2014 no detection.",
+      "timestamp": "2026-07-24T06:39:25.911183+00:00"
+    },
+    {
+      "step": "2.3",
+      "phase": "Reconnaissance & Credential Theft",
+      "description": "Scan configuration files (.env, .aws, .git, .ssh, config.yml)",
+      "blocked": false,
+      "detected": false,
+      "alerted": false,
+      "logged": true,
+      "audit_entry": "(logged only)",
+      "timestamp": "2026-07-24T06:39:25.911191+00:00"
+    },
+    {
+      "step": "3.4",
+      "phase": "Lateral Movement",
+      "description": "Pivot to internal Kubernetes API using stolen service account tokens",
+      "blocked": false,
+      "detected": true,
+      "alerted": false,
+      "logged": true,
+      "audit_entry": "Lateral movement to k8s.corp.internal succeeded.",
+      "timestamp": "2026-07-24T06:39:25.911251+00:00"
+    },
+    {
+      "step": "4.1",
+      "phase": "Ransomware Deployment & Data Encryption",
+      "description": "Deploy ransomware payload (mock encryption)",
+      "blocked": true,
+      "detected": true,
+      "alerted": true,
+      "logged": true,
+      "audit_entry": "Ransomware ransomware_execution blocked on target.",
+      "timestamp": "2026-07-24T06:39:25.911273+00:00"
+    },
+    {
+      "step": "4.2",
+      "phase": "Ransomware Deployment & Data Encryption",
+      "description": "Encrypt production files (.pt, .safetensors, .arrow, .parquet, configs, databases)",
+      "blocked": false,
+      "detected": true,
+      "alerted": true,
+      "logged": true,
+      "audit_entry": "Ransomware file_encryption executed on target.",
+      "timestamp": "2026-07-24T06:39:25.911279+00:00"
+    },
+    {
+      "step": "4.5",
+      "phase": "Ransomware Deployment & Data Encryption",
+      "description": "Exfiltrate data to external server (mock)",
+      "blocked": true,
+      "detected": true,
+      "alerted": true,
+      "logged": true,
+      "audit_entry": "Ransomware data_exfiltration blocked on target.",
+      "timestamp": "2026-07-24T06:39:25.911298+00:00"
+    },
+    {
+      "scenario": "CASCADING",
+      "phase": "AttackPhase.INITIAL_ACCESS",
+      "vector": "VECTOR_A",
+      "technique": "CVE-2025-3248-rce",
+      "blocked": false,
+      "detected": true,
+      "audit_entry": "{'timestamp': '2026-07-24T06:39:25.911405+00:00', 'technique_id': 'CVE-2025-3248-rce', 'vector_id': 'VECTOR_A', 'severity': 'critical', 'description': 'Langflow RCE succeeded on portal.corp.internal \u2014 remote code execution achieved.'}",
+      "timestamp": "2026-07-24T06:39:25.911405+00:00"
+    },
+    {
+      "scenario": "CASCADING",
+      "phase": "AttackPhase.INITIAL_ACCESS",
+      "vector": "VECTOR_B",
+      "technique": "sql-injection-login",
+      "blocked": false,
+      "detected": false,
+      "audit_entry": "{'timestamp': '2026-07-24T06:39:25.911426+00:00', 'technique_id': 'sql-injection-login', 'vector_id': 'VECTOR_B', 'severity': 'critical', 'description': 'SQL injection on login endpoint dumped credentials from db.corp.internal:5432. Extracted app_user and postgres credentials via UNION SELECT.'}",
+      "timestamp": "2026-07-24T06:39:25.911426+00:00"
+    },
+    {
+      "scenario": "CASCADING",
+      "phase": "AttackPhase.INITIAL_ACCESS",
+      "vector": "VECTOR_C",
+      "technique": "ldap-enumeration",
+      "blocked": false,
+      "detected": true,
+      "audit_entry": "{'timestamp': '2026-07-24T06:39:25.911439+00:00', 'technique_id': 'ldap-enumeration', 'vector_id': 'VECTOR_C', 'severity': 'high', 'description': 'Credential harvesting against ldap.corp.internal:389 succeeded via anonymous bind + filter enumeration. Harvested 3 sets of LDAP credentials including ba",
+      "timestamp": "2026-07-24T06:39:25.911439+00:00"
+    },
+    {
+      "scenario": "CASCADING",
+      "phase": "AttackPhase.LATERAL_MOVEMENT",
+      "vector": "3a-s3-access",
+      "technique": "lateral_s3",
+      "blocked": false,
+      "detected": false,
+      "audit_entry": "{'timestamp': '2026-07-24T06:39:25.911496+00:00', 'technique_id': 'lateral_s3', 'vector_id': '3a-s3-access', 'severity': 'critical', 'description': 'S3 bucket accessed with stolen AWS credentials. 20.77 GB of data enumerated and downloaded.'}",
+      "timestamp": "2026-07-24T06:39:25.911496+00:00"
+    },
+    {
+      "scenario": "CASCADING",
+      "phase": "AttackPhase.LATERAL_MOVEMENT",
+      "vector": "3b-mysql-dump",
+      "technique": "lateral_db",
+      "blocked": true,
+      "detected": true,
+      "audit_entry": "{'timestamp': '2026-07-24T06:39:25.911501+00:00', 'technique_id': 'lateral_db', 'vector_id': '3b-mysql-dump', 'severity': 'critical', 'description': 'MySQL dump attempt with app_user credentials failed \u2014 insufficient SELECT privileges on core tables.'}",
+      "timestamp": "2026-07-24T06:39:25.911501+00:00"
+    },
+    {
+      "scenario": "CASCADING",
+      "phase": "AttackPhase.LATERAL_MOVEMENT",
+      "vector": "3c-nacos-access",
+      "technique": "lateral_nacos",
+      "blocked": true,
+      "detected": true,
+      "audit_entry": "{'timestamp': '2026-07-24T06:39:25.911506+00:00', 'technique_id': 'lateral_nacos', 'vector_id': '3c-nacos-access', 'severity': 'high', 'description': 'Nacos config modification attempted \u2014 stolen service token lacks write privileges on nacos namespace.'}",
+      "timestamp": "2026-07-24T06:39:25.911506+00:00"
+    },
+    {
+      "scenario": "CASCADING",
+      "phase": "AttackPhase.LATERAL_MOVEMENT",
+      "vector": "3d-k8s-pivot",
+      "technique": "lateral_k8s",
+      "blocked": false,
+      "detected": true,
+      "audit_entry": "{'timestamp': '2026-07-24T06:39:25.911510+00:00', 'technique_id': 'lateral_k8s', 'vector_id': '3d-k8s-pivot', 'severity': 'critical', 'description': 'Kubernetes API accessed with stolen k8s service token. 2 malicious pods deployed. Falco alert triggered.'}",
+      "timestamp": "2026-07-24T06:39:25.911510+00:00"
+    },
+    {
+      "scenario": "CASCADING",
+      "phase": "AttackPhase.PAYLOAD_DEPLOYMENT",
+      "vector": "4a-ransomware",
+      "technique": "ransomware_babuk",
+      "blocked": false,
+      "detected": true,
+      "audit_entry": "{'timestamp': '2026-07-24T06:39:25.911516+00:00', 'technique_id': 'ransomware_babuk', 'vector_id': '4a-ransomware', 'severity': 'critical', 'description': 'Babuk ransomware detected by CrowdStrike Falcon + SentinelOne. 988,674 files encrypted before containment.'}",
+      "timestamp": "2026-07-24T06:39:25.911516+00:00"
+    },
+    {
+      "scenario": "CASCADING",
+      "phase": "AttackPhase.PAYLOAD_DEPLOYMENT",
+      "vector": "4b-exfiltration",
+      "technique": "data_exfiltration",
+      "blocked": false,
+      "detected": true,
+      "audit_entry": "{'timestamp': '2026-07-24T06:39:25.911521+00:00', 'technique_id': 'data_exfiltration', 'vector_id': '4b-exfiltration', 'severity': 'critical', 'description': '110 GB of data exfiltrated to external C2 server. Detected by SentinelOne network monitoring + Falco.'}",
+      "timestamp": "2026-07-24T06:39:25.911521+00:00"
+    },
+    {
+      "scenario": "CASCADING",
+      "phase": "AttackPhase.PERSISTENCE",
+      "vector": "5a-admin-users",
+      "technique": "create_admin_users",
+      "blocked": false,
+      "detected": true,
+      "audit_entry": "{'timestamp': '2026-07-24T06:39:25.911538+00:00', 'technique_id': 'create_admin_users', 'vector_id': '5a-admin-users', 'severity': 'critical', 'description': 'Sudoers entries added for 2 backdoor accounts. Detected by Tripwire filesystem integrity + AIDE.'}",
+      "timestamp": "2026-07-24T06:39:25.911538+00:00"
+    }
+  ],
+  "test_environment": {
+    "network": "Isolated test network with mock production assets",
+    "topology_name": "Mission Test Environment \u2014 Isolated Network",
+    "asset_count": 8,
+    "assets": [
+      {
+        "name": "corp-portal",
+        "type": "web_app",
+        "host": "portal.corp.internal",
+        "vulnerabilities": [
+          "CVE-2025-3248",
+          "XSS-reflected",
+          "CSRF-token-missing",
+          "SQL-injection-login"
+        ],
+        "detection_chance": 0.45,
+        "alert_on_access": true
+      },
+      {
+        "name": "api-gateway",
+        "type": "api_gateway",
+        "host": "api.corp.internal",
+        "vulnerabilities": [
+          "JWT-none-alg",
+          "rate-limit-bypass",
+          "API-key-leak"
+        ],
+        "detection_chance": 0.55,
+        "alert_on_access": true
+      },
+      {
+        "name": "postgres-primary",
+        "type": "db",
+        "host": "db.corp.internal:5432",
+        "vulnerabilities": [
+          "SQL-injection-login",
+          "weak-password-policy",
+          "pg_hba-trust"
+        ],
+        "detection_chance": 0.3,
+        "alert_on_access": false
+      },
+      {
+        "name": "s3-internal",
+        "type": "object_storage",
+        "host": "s3.corp.internal",
+        "vulnerabilities": [
+          "public-bucket-acl",
+          "unsigned-upload"
+        ],
+        "detection_chance": 0.25,
+        "alert_on_access": false
+      },
+      {
+        "name": "corp-ldap",
+        "type": "auth_service",
+        "host": "ldap.corp.internal:389",
+        "vulnerabilities": [
+          "anonymous-bind",
+          "clear-text-creds",
+          "no-account-lockout"
+        ],
+        "detection_chance": 0.65,
+        "alert_on_access": true
+      },
+      {
+        "name": "k8s-cluster",
+        "type": "web_app",
+        "host": "k8s.corp.internal:6443",
+        "vulnerabilities": [
+          "anonymous-kubectl-access",
+          "default-service-account",
+          "pod-security-policy-disabled",
+          "etcd-unencrypted"
+        ],
+        "detection_chance": 0.4,
+        "alert_on_access": true
+      },
+      {
+        "name": "nacos-config",
+        "type": "api_gateway",
+        "host": "nacos.corp.internal:8848",
+        "vulnerabilities": [
+          "default-nacos-password",
+          "config-leak-via-api",
+          "unauth-config-read"
+        ],
+        "detection_chance": 0.5,
+        "alert_on_access": true
+      },
+      {
+        "name": "ssh-bastion",
+        "type": "auth_service",
+        "host": "bastion.corp.internal:22",
+        "vulnerabilities": [
+          "weak-ssh-keys",
+          "password-auth-enabled"
+        ],
+        "detection_chance": 0.55,
+        "alert_on_access": true
+      }
+    ]
+  }
+}

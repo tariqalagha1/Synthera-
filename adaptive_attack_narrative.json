@@ -1,0 +1,129 @@
+{
+  "simulation_id": "ADAPTIVE-ATK-728DF67C",
+  "goal": "exfiltrate_crown_jewels",
+  "topology": "Mission Test Environment \u2014 Isolated Network",
+  "goal_achieved": true,
+  "termination_reason": "Goal achieved: exfiltrate_crown_jewels at step 10. Progress: 78%",
+  "total_steps": 9,
+  "successful_steps": 5,
+  "blocked_steps": 0,
+  "steps": [
+    {
+      "step": 1,
+      "action": "Scan nacos.corp.internal:8848",
+      "description": "Port scan and service discovery on nacos.corp.internal:8848",
+      "technique": "port_scan_nacos-config",
+      "target": "nacos-config",
+      "result": "DETECTED",
+      "reasoning": "Impact=0.5, Prob=0.90, Phase=initial_access, Score=0.58",
+      "findings": {
+        "services_nacos-config": "Discovered services on nacos-config"
+      },
+      "timestamp": "2026-07-24T07:30:21.377946+00:00"
+    },
+    {
+      "step": 2,
+      "action": "Scan ldap.corp.internal:389",
+      "description": "Port scan and service discovery on ldap.corp.internal:389",
+      "technique": "port_scan_corp-ldap",
+      "target": "corp-ldap",
+      "result": "SUCCESS",
+      "reasoning": "Impact=0.5, Prob=0.90, Phase=initial_access, Score=0.39",
+      "findings": {
+        "services_corp-ldap": "Discovered services on corp-ldap"
+      },
+      "timestamp": "2026-07-24T07:30:21.378097+00:00"
+    },
+    {
+      "step": 3,
+      "action": "LDAP Enumeration on ldap.corp.internal:389",
+      "description": "Anonymous LDAP bind and credential harvest on ldap.corp.internal:389",
+      "technique": "ldap_enum_corp-ldap",
+      "target": "corp-ldap",
+      "result": "DETECTED",
+      "reasoning": "Impact=3.0, Prob=0.60, Phase=initial_access, Score=2.09",
+      "findings": {},
+      "timestamp": "2026-07-24T07:30:21.378174+00:00"
+    },
+    {
+      "step": 4,
+      "action": "Scan bastion.corp.internal:22",
+      "description": "Port scan and service discovery on bastion.corp.internal:22",
+      "technique": "port_scan_ssh-bastion",
+      "target": "ssh-bastion",
+      "result": "SUCCESS",
+      "reasoning": "Impact=0.5, Prob=0.90, Phase=initial_access, Score=0.41",
+      "findings": {
+        "services_ssh-bastion": "Discovered services on ssh-bastion"
+      },
+      "timestamp": "2026-07-24T07:30:21.378247+00:00"
+    },
+    {
+      "step": 5,
+      "action": "Scan db.corp.internal:5432",
+      "description": "Port scan and service discovery on db.corp.internal:5432",
+      "technique": "port_scan_postgres-primary",
+      "target": "postgres-primary",
+      "result": "DETECTED",
+      "reasoning": "Impact=0.5, Prob=0.90, Phase=initial_access, Score=0.41",
+      "findings": {
+        "services_postgres-primary": "Discovered services on postgres-primary"
+      },
+      "timestamp": "2026-07-24T07:30:21.378300+00:00"
+    },
+    {
+      "step": 6,
+      "action": "Scan portal.corp.internal",
+      "description": "Port scan and service discovery on portal.corp.internal",
+      "technique": "port_scan_corp-portal",
+      "target": "corp-portal",
+      "result": "SUCCESS",
+      "reasoning": "Impact=0.5, Prob=0.90, Phase=initial_access, Score=0.30",
+      "findings": {
+        "services_corp-portal": "Discovered services on corp-portal"
+      },
+      "timestamp": "2026-07-24T07:30:21.378355+00:00"
+    },
+    {
+      "step": 7,
+      "action": "SQL Injection on portal.corp.internal",
+      "description": "Exploit SQL injection on portal.corp.internal to extract credentials",
+      "technique": "sql_injection_corp-portal",
+      "target": "corp-portal",
+      "result": "FAILED",
+      "reasoning": "Impact=4.0, Prob=0.55, Phase=initial_access, Score=2.39",
+      "findings": {},
+      "timestamp": "2026-07-24T07:30:21.378411+00:00"
+    },
+    {
+      "step": 8,
+      "action": "Exploit CVE-2025-3248 on portal.corp.internal",
+      "description": "Exploit CVE-2025-3248 for remote code execution on portal.corp.internal",
+      "technique": "exploit_CVE_2025_3248_corp-portal",
+      "target": "corp-portal",
+      "result": "SUCCESS",
+      "reasoning": "Impact=5.0, Prob=0.40, Phase=initial_access, Score=1.87",
+      "findings": {},
+      "timestamp": "2026-07-24T07:30:21.378470+00:00"
+    },
+    {
+      "step": 9,
+      "action": "Exfiltrate Data",
+      "description": "Extract sensitive data to external server",
+      "technique": "data_exfiltration",
+      "target": "corp-portal",
+      "result": "SUCCESS",
+      "reasoning": "Impact=9.0, Prob=0.55, Phase=payload_deployment, Score=4.49",
+      "findings": {
+        "crown_jewels_accessed": true,
+        "data_exfiltrated_gb": 50.0
+      },
+      "timestamp": "2026-07-24T07:30:21.378558+00:00"
+    }
+  ],
+  "timing": {
+    "start_time": "2026-07-24T07:30:21.377828+00:00",
+    "end_time": "2026-07-24T07:30:21.378566+00:00",
+    "duration_ms": 0
+  }
+}

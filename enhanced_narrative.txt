@@ -1,0 +1,82 @@
+
+╔════════════════════════════════════════════════════════════════════╗
+║  ATTACK NARRATIVE — ADAPTIVE-ATK-979ADB94                          ║
+║  Mission: Exfiltrate Crown Jewels                                  ║
+║  Target: Mission Test Environment — Isolated Network               ║
+║  Result: GOAL ACHIEVED ✅                                           ║
+╚════════════════════════════════════════════════════════════════════╝
+
+──────────────────────────────────────────────────────────────────────
+PHASE 1: RECONNAISSANCE & INITIAL ACCESS
+──────────────────────────────────────────────────────────────────────
+  The agent maps the target network, identifies vulnerable services,
+  and attempts to gain an initial foothold.
+
+  ⚠️ Step 1 — Scan nacos.corp.internal:8848
+    Target: nacos-config
+    Outcome: Succeeded but was detected by platform defenses. An alert was generated.
+    Why: The agent chose to scan nacos.corp.internal:8848 because it offers low impact with a high likelihood of success (90%). This reconnaissance helps map the target's attack surface.
+
+  ✅ Step 2 — Scan ldap.corp.internal:389
+    Target: corp-ldap
+    Outcome: Succeeded. The agent discovered: services_corp-ldap=Discovered services on corp-ldap.
+    Why: The agent chose to scan ldap.corp.internal:389 because it offers low impact with a high likelihood of success (90%). This reconnaissance helps map the target's attack surface, though a similar approach was attempted earlier.
+
+  ⚠️ Step 3 — LDAP Enumeration on ldap.corp.internal:389
+    Target: corp-ldap
+    Outcome: Succeeded but was detected by platform defenses. An alert was generated.
+    Why: The agent chose to ldap enumeration on ldap.corp.internal:389 because it offers moderate impact with a moderate chance of success (60%).
+
+  ✅ Step 4 — Scan bastion.corp.internal:22
+    Target: ssh-bastion
+    Outcome: Succeeded. The agent discovered: services_ssh-bastion=Discovered services on ssh-bastion.
+    Why: The agent chose to scan bastion.corp.internal:22 because it offers low impact with a high likelihood of success (90%). This reconnaissance helps map the target's attack surface, though a similar approach was attempted earlier.
+
+  ⚠️ Step 5 — Scan db.corp.internal:5432
+    Target: postgres-primary
+    Outcome: Succeeded but was detected by platform defenses. An alert was generated.
+    Why: The agent chose to scan db.corp.internal:5432 because it offers low impact with a high likelihood of success (90%). This reconnaissance helps map the target's attack surface, though a similar approach was attempted earlier.
+
+  ✅ Step 6 — Scan portal.corp.internal
+    Target: corp-portal
+    Outcome: Succeeded. The agent discovered: services_corp-portal=Discovered services on corp-portal.
+    Why: The agent chose to scan portal.corp.internal because it offers low impact with a high likelihood of success (90%). This reconnaissance helps map the target's attack surface, though a similar approach was attempted earlier.
+
+  ❌ Step 7 — SQL Injection on portal.corp.internal
+    Target: corp-portal
+    Outcome: Failed — the exploit did not succeed against this target.
+    Why: The agent chose to sql injection on portal.corp.internal because it offers moderate impact with a moderate chance of success (55%).
+
+  ✅ Step 8 — Exploit CVE-2025-3248 on portal.corp.internal
+    Target: corp-portal
+    Outcome: Succeeded. 
+    Why: The agent chose to exploit cve-2025-3248 on portal.corp.internal because it offers high impact with a moderate chance of success (40%). Gaining initial access is critical for deeper penetration.
+
+──────────────────────────────────────────────────────────────────────
+PHASE 4: PAYLOAD DEPLOYMENT
+──────────────────────────────────────────────────────────────────────
+  The agent deploys its final payload — ransomware, data exfiltration,
+  or backdoors — directly pursuing the mission objective.
+
+  ✅ Step 9 — Exfiltrate Data
+    Target: corp-portal
+    Outcome: Succeeded. The agent discovered: crown jewels accessed.
+    Why: The agent chose to exfiltrate data because it offers critical impact with a moderate chance of success (55%). Deploying a payload directly advances the mission objective — this is the most direct path to exfiltrating the crown jewels.
+
+══════════════════════════════════════════════════════════════════════
+STRATEGIC SUMMARY
+══════════════════════════════════════════════════════════════════════
+
+The attack SUCCEEDED. The agent achieved its objective — 
+exfiltrate crown jewels — in 9 steps.
+
+Key turning points:
+  • Step 8: Exploit CVE-2025-3248 on portal.corp.internal succeeded, giving the agent initial access to corp-portal. This was the breach point.
+  • Step 9: Exfiltrate Data — the final payload. The mission objective was achieved here.
+
+Final state: 5 successes, 3 detected, 0 blocked, 1 failed
+Steps taken: 9
+Access levels achieved: {'corp-ldap': 'recon', 'ssh-bastion': 'recon', 'corp-portal': 'initial'}
+Credentials stolen: 2
+Key findings: {'services_corp-ldap': 'Discovered services on corp-ldap', 'services_ssh-bastion': 'Discovered services on ssh-bastion', 'services_corp-portal': 'Discovered services on corp-portal', 'crown_jewels_accessed': True, 'data_exfiltrated_gb': 50.0}
+Termination: Goal achieved: exfiltrate_crown_jewels at step 10. Progress: 78%
