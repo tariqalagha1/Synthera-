@@ -52,6 +52,7 @@ CREATE TABLE IF NOT EXISTS jobs (
     job_type        TEXT NOT NULL,
     state           TEXT NOT NULL DEFAULT 'PENDING',
     lease_owner     TEXT NOT NULL DEFAULT '',
+    lease_token     TEXT NOT NULL DEFAULT '',
     lease_expires_at TEXT NOT NULL DEFAULT '',
     attempts        INTEGER NOT NULL DEFAULT 0,
     max_attempts    INTEGER NOT NULL DEFAULT 3,
@@ -189,6 +190,10 @@ class RuntimeStore:
         self._conn: sqlite3.Connection | None = None
         self._last_audit_hash = ""
         self._initialize()
+
+    @property
+    def db_path(self) -> str:
+        return self._db_path
 
     # ── Initialization ───────────────────────────────────────────────
 
@@ -362,7 +367,7 @@ class RuntimeStore:
                     ).fetchone()
                     if row:
                         cols = ["job_id", "mission_id", "tenant_id", "job_type", "state",
-                                "lease_owner", "lease_expires_at", "attempts", "max_attempts",
+                                "lease_owner", "lease_token", "lease_expires_at", "attempts", "max_attempts",
                                 "checkpoint_ref", "result_ref", "error_json",
                                 "idempotency_key", "created_at", "updated_at"]
                         return _row_to_dict(row, cols)
@@ -381,7 +386,7 @@ class RuntimeStore:
         if row is None:
             return None
         cols = ["job_id", "mission_id", "tenant_id", "job_type", "state",
-                "lease_owner", "lease_expires_at", "attempts", "max_attempts",
+                "lease_owner", "lease_token", "lease_expires_at", "attempts", "max_attempts",
                 "checkpoint_ref", "result_ref", "error_json",
                 "idempotency_key", "created_at", "updated_at"]
         return _row_to_dict(row, cols)
@@ -684,8 +689,14 @@ class RuntimeStore:
         outcome: str = "",
     ):
         payload_json = json.dumps(payload or {})
+        # Always read the latest hash from the DB — never trust instance-local cache
+        # when multiple RuntimeStore instances may write to the same DB.
+        latest = self._execute(
+            "SELECT event_hash FROM audit_journal ORDER BY timestamp DESC LIMIT 1"
+        ).fetchone()
+        prev_hash = latest[0] if latest else ""
         # Compute event hash
-        raw = f"{self._last_audit_hash}|{actor}|{action}|{tenant_id}|{mission_id}|{job_id}|{payload_json}|{outcome}"
+        raw = f"{prev_hash}|{actor}|{action}|{tenant_id}|{mission_id}|{job_id}|{payload_json}|{outcome}"
         event_hash = _sha256(raw)
         event_id = str(uuid4())
 
@@ -693,7 +704,7 @@ class RuntimeStore:
             "INSERT INTO audit_journal (event_id, previous_hash, event_hash, actor, "
             "action, tenant_id, mission_id, job_id, payload_json, outcome, timestamp) "
             "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            (event_id, self._last_audit_hash, event_hash, actor, action,
+            (event_id, prev_hash, event_hash, actor, action,
              tenant_id, mission_id, job_id, payload_json, outcome, _now()),
         )
         self._last_audit_hash = event_hash

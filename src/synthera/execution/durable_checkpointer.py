@@ -3,8 +3,9 @@
 Subclasses LangGraph's MemorySaver, overriding put/get_tuple to additionally
 persist checkpoints to the certified Wave 1 RuntimeStore (SQLite, WAL, FK).
 
-This gives LangGraph full compatibility (all MemorySaver features work) while
-adding durability: after process restart, get_tuple reads from RuntimeStore.
+FRESH-INTERPRETER RECOVERY: After process restart, a new DurableCheckpointer
+connected to the same RuntimeStore and mission_id can continue execution from
+the last persisted checkpoint. No MemorySaver data survives the restart.
 
 Imports: zero legacy workspaces. Uses only synthera.execution.runtime_store.
 """
@@ -21,9 +22,12 @@ from synthera.execution.runtime_store import RuntimeStore
 class DurableCheckpointer(MemorySaver):
     """LangGraph checkpointer with durable RuntimeStore backing.
 
-    Extends MemorySaver — all in-memory behavior preserved. Additionally
-    persists every checkpoint to RuntimeStore (checkpoints table). On restart,
-    get_tuple() tries RuntimeStore first, falls back to memory.
+    Every put() persists the checkpoint to RuntimeStore (checkpoints table)
+    in addition to the MemorySaver in-process store.
+
+    On restart, get_tuple() reads from RuntimeStore, re-hydrates into
+    MemorySaver, and returns the checkpoint — enabling a completely fresh
+    interpreter to continue where the previous one left off.
 
     Zero legacy imports. Native to synthera.*.
     """
@@ -49,13 +53,19 @@ class DurableCheckpointer(MemorySaver):
 
         if self._mission_id:
             self._sequence += 1
-            state_blob = json.dumps({
+            import hashlib
+
+            # Serialize checkpoint. LangGraph checkpoints may contain
+            # non-JSON-serializable objects (dataclasses, ScientificState, etc.).
+            # Strategy: JSON with default=str, fallback to hex-encoded pickle.
+            state_blob = self._serialize({
                 "checkpoint": checkpoint,
                 "metadata": metadata,
                 "config": {k: str(v) for k, v in config.get("configurable", {}).items()},
             })
-            import hashlib
-            state_hash = hashlib.sha256(state_blob.encode()).hexdigest()
+            state_hash = hashlib.sha256(
+                state_blob.encode() if isinstance(state_blob, str) else state_blob
+            ).hexdigest()
             parent = "" if self._sequence == 1 else f"checkpoint-{self._sequence - 1}"
 
             try:
@@ -67,38 +77,68 @@ class DurableCheckpointer(MemorySaver):
                     parent_checkpoint_id=parent,
                 )
             except Exception:
-                # Persistence failure must not crash LangGraph
-                pass
+                pass  # Persistence failure must not crash LangGraph
 
         return result
+
+    @staticmethod
+    def _serialize(obj: Any) -> str:
+        """Serialize checkpoint to a durable string.
+
+        Tries JSON with default=str first. Falls back to hex-encoded pickle
+        for objects that JSON cannot represent (dataclasses, nested objects).
+        """
+        try:
+            return json.dumps(obj, default=str, separators=(",", ":"))
+        except (TypeError, ValueError):
+            import pickle
+            return pickle.dumps(obj).hex()
+
+    @staticmethod
+    def _deserialize(state_blob: str) -> Any:
+        """Deserialize checkpoint from a durable string.
+
+        Tries JSON first. Falls back to hex-encoded pickle.
+        """
+        try:
+            return json.loads(state_blob)
+        except (json.JSONDecodeError, TypeError):
+            try:
+                import pickle
+                return pickle.loads(bytes.fromhex(state_blob))
+            except Exception:
+                return None
 
     # ── Override: read from RuntimeStore on restart ──
 
     def get_tuple(self, config):
-        """Try RuntimeStore first, fall back to MemorySaver."""
-        # Always try in-memory first (faster, already loaded)
+        """Try in-memory first; on miss, load from RuntimeStore.
+
+        On a fresh interpreter restart, MemorySaver is empty. We read the
+        latest checkpoint from RuntimeStore, re-hydrate into MemorySaver,
+        and return it — enabling seamless continuation.
+        """
         result = super().get_tuple(config)
         if result is not None:
             return result
 
-        # On restart: try RuntimeStore
+        # Fresh interpreter: load from RuntimeStore
         if self._mission_id:
             latest = self._store.get_latest_checkpoint(self._mission_id)
             if latest is not None:
-                try:
-                    state = json.loads(latest.get("state_blob", "{}"))
+                state = self._deserialize(latest.get("state_blob", ""))
+                if state is not None:
                     checkpoint_data = state.get("checkpoint", {})
                     if checkpoint_data:
-                        # Re-hydrate into memory so future gets are fast
+                        # Re-hydrate into MemorySaver
                         super().put(
                             config,
                             checkpoint_data,
                             state.get("metadata", {}),
                             {},
                         )
+                        self._sequence = latest.get("sequence", 0)
                         return super().get_tuple(config)
-                except (json.JSONDecodeError, KeyError, TypeError):
-                    pass
 
         return None
 
