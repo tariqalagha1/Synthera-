@@ -760,6 +760,8 @@ class MiningPhase(str, Enum):
 
 
 class MiningJobStatus(str, Enum):
+    """DEPRECATED: Use synthera.shared.models.common_enums.JobState instead.
+    This enum will be removed in Phase 3."""
     PENDING = "PENDING"
     SOURCES_REGISTERED = "SOURCES_REGISTERED"
     INGESTING = "INGESTING"
@@ -777,7 +779,9 @@ class MiningJobStatus(str, Enum):
 
 @dataclass
 class MiningJob:
-    """A governed data mining job within a workflow phase."""
+    """DEPRECATED: Use synthera.shared.models.job.JobContract/JobRecord instead.
+    This class will be removed in Phase 3.
+    A governed data mining job within a workflow phase."""
     job_id: str = field(default_factory=lambda: str(uuid4()))
     tenant_id: str = ""
     workflow_id: str = ""

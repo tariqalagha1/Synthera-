@@ -8,10 +8,13 @@ UPGRADED with Agency-Agents integration:
   - WorkflowObserver for progress visibility
   - DomainQualityCheck after each discovery domain
   - DomainActivation context injection
-  - DiscoveryHandoff for structured inter-domain communication
+
+WAVE 2 WIRING: Replace MemorySaver with RuntimeStoreSaver for durable checkpoints.
+  from synthera.execution.checkpoint_adapter import RuntimeStoreSaver
+  saver = RuntimeStoreSaver(runtime_store, mission_id=...)
+  graph = builder.compile(checkpointer=saver)
 """
 from __future__ import annotations
-from typing import Literal
 from datetime import datetime
 from uuid import uuid4
 

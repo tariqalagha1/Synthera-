@@ -26,6 +26,8 @@ from uuid import uuid4
 # ── Execution States ──
 
 class PackageState(str, Enum):
+    """DEPRECATED: Use synthera.shared.models.common_enums.JobState instead.
+    This enum will be removed in Phase 3. Retained for backward compatibility."""
     PENDING = "PENDING"
     QUEUED = "QUEUED"
     RUNNING = "RUNNING"
@@ -37,6 +39,8 @@ class PackageState(str, Enum):
 
 
 class MissionExecutionState(str, Enum):
+    """DEPRECATED: Use synthera.state.schema.LifecycleStage instead.
+    This enum will be removed in Phase 3. Retained for backward compatibility."""
     PLANNED = "PLANNED"
     EXECUTING = "EXECUTING"
     WAVE_IN_PROGRESS = "WAVE_IN_PROGRESS"
@@ -244,7 +248,9 @@ class PackageExecutionRecord:
 
 @dataclass
 class MissionExecutionRecord:
-    """Execution record for an entire mission."""
+    """DEPRECATED: Use synthera.shared.models.mission.MissionRecord instead.
+    This class will be removed in Phase 3. Retained for backward compatibility.
+    Execution record for an entire mission."""
     mission_id: str = ""
     manifest_id: str = ""
     state: MissionExecutionState = MissionExecutionState.PLANNED
@@ -307,7 +313,8 @@ class MissionExecutionRecord:
 
 @dataclass
 class ExecutionCheckpoint:
-    """Execution checkpoint for pause/resume/recovery."""
+    """DEPRECATED: Use synthera.shared.models.checkpoint.CheckpointRecord instead.
+    This class will be removed in Phase 3."""
     checkpoint_id: str = field(default_factory=lambda: str(uuid4()))
     mission_id: str = ""
     wave: int = 0
@@ -357,7 +364,8 @@ class OrchestrationEventType(str, Enum):
 
 @dataclass
 class OrchestrationEvent:
-    """An event in the orchestration event stream."""
+    """DEPRECATED: Use synthera.shared.models.audit_event.AuditEvent instead.
+    This class will be removed in Phase 3."""
     event_id: str = field(default_factory=lambda: str(uuid4()))
     event_type: OrchestrationEventType = OrchestrationEventType.EXECUTION_STARTED
     mission_id: str = ""

@@ -10,6 +10,11 @@ from pydantic import BaseModel, Field
 # ── Lifecycle States (05) ──
 
 class LifecycleStage(str, Enum):
+    # ── Pre-execution ──
+    RECEIVED = "RECEIVED"
+    VALIDATED = "VALIDATED"
+    AUTHORIZED = "AUTHORIZED"
+    # ── Discovery pipeline ──
     INTAKE = "INTAKE"
     NORMALIZATION = "NORMALIZATION"
     DISCOVERY = "DISCOVERY"
@@ -24,7 +29,20 @@ class LifecycleStage(str, Enum):
     HOLD = "HOLD"
     KILL = "KILL"
     COMPLETE = "COMPLETE"
+    COMPLETED = "COMPLETED"
     POST_MARKET_MONITORING = "POST_MARKET_MONITORING"
+    # ── Execution ──
+    QUEUED = "QUEUED"
+    LEASED = "LEASED"
+    EXECUTING = "EXECUTING"
+    CHECKPOINTED = "CHECKPOINTED"
+    PAUSED = "PAUSED"
+    RESUMING = "RESUMING"
+    AWAITING_VALIDATION = "AWAITING_VALIDATION"
+    FAILED_RETRYABLE = "FAILED_RETRYABLE"
+    FAILED_FINAL = "FAILED_FINAL"
+    CANCELLED = "CANCELLED"
+    TIMED_OUT = "TIMED_OUT"
 
 
 # ── Decisions (00) ──
