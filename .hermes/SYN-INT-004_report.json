@@ -1,0 +1,19 @@
+{
+  "mission_id": "SYN-INT-004",
+  "tenant_id": "synthera-pharma",
+  "target": "Metformin -> Colorectal Cancer",
+  "status": "COMPLETED",
+  "phases": {
+    "constitution": 20,
+    "planning": true,
+    "committee": "APPROVE_WITH_RESERVATIONS",
+    "dtl": "PASS",
+    "evidence": 5,
+    "findings": "6n/10e",
+    "report": "e6d95a6f-af23-4f91-bf80-8e7cdb335cb9",
+    "commercial": true
+  },
+  "audit_hash": "0d899b603fca26b569b82d0a4508215eff59144019455a8ea49fd38ea3a1d4e1",
+  "zero_legacy_imports": true,
+  "all_phases_executed": true
+}

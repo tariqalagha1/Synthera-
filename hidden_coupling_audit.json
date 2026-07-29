@@ -1,0 +1,516 @@
+{
+  "audit_metadata": {
+    "audit_date": "2026-07-28",
+    "workspaces_checked": [
+      "/data/workspace/H-scraper-/",
+      "/data/workspace/vision-alfa/",
+      "/data/workspace/Atlas/",
+      "/data/workspace/Discovery-Engine/",
+      "/data/workspace/vision-M/"
+    ],
+    "additional_workspace": "/data/workspace/Synthera-2/ (also checked for reverse couplings)"
+  },
+  "couplings": [
+    {
+      "category": "cross_workspace_imports",
+      "severity": "CRITICAL",
+      "findings": [
+        {
+          "from": "vision-alfa",
+          "to": "H-scraper-",
+          "files": ["guard/captcha_hscraper_bridge.py"],
+          "imports": [
+            "hscraper.shared.models.protection_enums.CaptchaType",
+            "hscraper.acquisition.anti_block.ChallengeDetector",
+            "hscraper.acquisition.anti_block.ChallengeType",
+            "hscraper.acquisition.anti_block.ChallengeSignature",
+            "hscraper.acquisition.anti_block.AntiBlockConfig",
+            "hscraper.acquisition.anti_block.RotationPolicy",
+            "hscraper.acquisition.anti_block.CHALLENGE_SIGNATURES"
+          ],
+          "mechanism": "sys.path.insert(0, '/data/workspace/H-scraper-') then lazy import",
+          "detail": "Bridge file tries multiple hardcoded paths to find H-scraper-, adds it to sys.path, then imports from hscraper package"
+        },
+        {
+          "from": "vision-M",
+          "to": "H-scraper-",
+          "files": ["bridge/mining_bridge.py"],
+          "imports": [
+            "hscraper.enterprise.business_intelligence.service.BusinessIntelligenceService",
+            "hscraper.intelligence.temporal.service.TemporalIntelligenceService"
+          ],
+          "mechanism": "sys.path.insert(0, '/data/workspace/H-scraper-/backend') and sys.path.insert(0, '/data/workspace/H-scraper-/') then lazy import",
+          "detail": "MiningBridge uses H-Scraper BI and temporal engines for pattern discovery and trend analysis"
+        },
+        {
+          "from": "vision-M",
+          "to": "Atlas",
+          "files": ["scan_books_toscrape.py"],
+          "imports": [
+            "services.assessment.assessment_dispatcher.dispatch_assessment"
+          ],
+          "mechanism": "sys.path.insert(0, '/data/workspace/Atlas') then direct import",
+          "detail": "vision-M scan script directly imports Atlas's assessment dispatcher"
+        },
+        {
+          "from": "Atlas",
+          "to": "vision-M",
+          "files": [
+            "services/assessment/vision_m_integration.py",
+            "services/notification/vision_m_notification.py",
+            "test_vision_m_integration.py"
+          ],
+          "imports": [
+            "layer1_orchestration.execution.real_workers.SecurityWorker",
+            "layer1_orchestration.execution.job_contract.JobRecord",
+            "layer1_orchestration.execution.job_contract.JobContract",
+            "layer1_orchestration.execution.job_contract.JobState",
+            "layer1_orchestration.execution.job_queue.JobQueue",
+            "layer1_orchestration.execution.job_store.JobStore",
+            "layer1_orchestration.execution.job_lifecycle.JobLifecycleManager",
+            "layer1_orchestration.core.alerts.send_critical_alert",
+            "layer1_orchestration.core.alerts.send_slack",
+            "bridge.security_bridge.SecurityBridge"
+          ],
+          "mechanism": "sys.path.insert(0, '/data/workspace/vision-M') then direct import",
+          "detail": "Atlas has dedicated integration bridges and notification bridges that directly import vision-M internals"
+        },
+        {
+          "from": "Atlas",
+          "to": "H-scraper-",
+          "files": [
+            "mycelium/execution/real_workers.py",
+            "docs/governance/_evidence_audit_validate.py",
+            "docs/governance/_rbep_validate.py",
+            "docs/governance/_api_validate.py",
+            "docs/governance/_cli_validate.py"
+          ],
+          "imports": [
+            "hscraper.shared.models.pipeline_models.ProtectionInfo",
+            "hscraper.shared.models.protection_enums.WAFProvider",
+            "hscraper.shared.models.protection_enums.CDNProvider",
+            "hscraper.shared.models.protection_enums.CaptchaType",
+            "hscraper.shared.models.protection_enums.AuthType",
+            "hscraper.shared.models.pipeline_models.AuditEntry",
+            "hscraper.shared.models.pipeline_models.KnowledgeRelationship",
+            "hscraper.shared.models.pipeline_models.ScrapingExecutionPlan",
+            "hscraper.shared.models.pipeline_models.AcquisitionStrategy",
+            "hscraper.shared.models.pipeline_models.ExecutionMode",
+            "hscraper.platform.memory.models.MemoryRelationship",
+            "hscraper.platform.memory.models.Relationship",
+            "hscraper.shared.security.audit.AuditTrail",
+            "hscraper.shared.security.audit_mapper",
+            "hscraper.governance.runtime_boundary.RBEPEngine",
+            "hscraper.platform.telemetry.TelemetryEngineImpl"
+          ],
+          "mechanism": "sys.path.insert(0, '/data/workspace/H-scraper-') in production code; governance validation scripts also import from hscraper.*",
+          "detail": "Atlas's ScrapingWorker delegates to H-scraper engines. Governance docs extensively import and validate hscraper models."
+        },
+        {
+          "from": "vision-alfa",
+          "to": "vision-M",
+          "files": [
+            "core/execution/real_workers.py",
+            "deliver/report_generator.py"
+          ],
+          "imports": [
+            "layer1_orchestration.* (via sys.path for worker dispatch)",
+            "Default report output path: /data/workspace/vision-M/layer1_orchestration/reports/"
+          ],
+          "mechanism": "sys.path.insert(0, '/data/workspace/vision-M') and hardcoded output directory",
+          "detail": "vision-alfa real_workers ensures vision-M is on path for backward compat; report_generator defaults to writing into vision-M's directory"
+        },
+        {
+          "from": "Discovery-Engine",
+          "to": "Synthera-2 (Synthera package in Discovery-Engine/src/)",
+          "files": [
+            "phase5e_mash_revalidation.py",
+            "phase5f_reproducibility.py",
+            "tdte_exec_003_phase4a_audit.py",
+            "real_study_002.py",
+            "real_study_003.py",
+            "real_study_004.py",
+            "real_study_005.py",
+            "real_study_006.py",
+            "t2dm_generate_artifacts.py",
+            "t2dm_live_case.py",
+            "phase5i_reporting.py",
+            "tdte_exec_003.py"
+          ],
+          "imports": [
+            "synthera.enterprise.phase5.*",
+            "synthera.enterprise.constitution.*",
+            "synthera.enterprise.memory.*",
+            "synthera.enterprise.workforce.*",
+            "synthera.enterprise.committee.*",
+            "synthera.enterprise.supervision.*",
+            "synthera.enterprise.executive.*",
+            "synthera.enterprise.transparency.*"
+          ],
+          "mechanism": "sys.path.insert(0, '/data/workspace/Discovery-Engine/src') then import synthera.*",
+          "detail": "Discovery-Engine contains a copy of the Synthera package under src/synthera/ with an egg-info. Dozens of scripts import from it."
+        },
+        {
+          "from": "Synthera-2",
+          "to": "vision-alfa",
+          "files": [
+            "final_comparison.py",
+            "run_hardened_final.py",
+            "run_hardened_v2.py",
+            "run_hardened_v3.py",
+            "run_hardened_simulation.py",
+            "check_apis.py",
+            "generate_final_report.py",
+            "unified_attack_mission.py"
+          ],
+          "imports": [
+            "guard.cascade_simulator.CascadingAttackSimulator",
+            "guard.cascade_simulator.production_topology",
+            "guard.cascade_simulator.AttackTopology",
+            "guard.cascade_simulator.Asset",
+            "guard.file_integrity_monitor.get_fim"
+          ],
+          "mechanism": "sys.path.insert(0, '/data/workspace/vision-alfa') then import guard.*",
+          "detail": "Synthera-2 hardening scripts extensively use vision-alfa's guard/cascade_simulator module"
+        },
+        {
+          "from": "Synthera-2",
+          "to": "Discovery-Engine",
+          "files": [
+            "t2dm_generate_artifacts.py",
+            "t2dm_live_case.py",
+            "phase5i_reporting.py",
+            "phase5f_reproducibility.py",
+            "phase5e_mash_revalidation.py",
+            "tdte_exec_003.py",
+            "tdte_exec_003_phase4a_audit.py",
+            "real_study_004.py",
+            "titan_oa.py"
+          ],
+          "imports": [
+            "synthera.enterprise.* (via Discovery-Engine/src)",
+            "Also writes reports to /data/workspace/Discovery-Engine/.hermes/"
+          ],
+          "mechanism": "sys.path.insert(0, '/data/workspace/Discovery-Engine/src') and hardcoded report paths",
+          "detail": "Synthera-2 is a near-duplicate of Discovery-Engine scripts, sharing the same synthera package and report output paths"
+        }
+      ]
+    },
+    {
+      "category": "sys_path_hacks",
+      "severity": "CRITICAL",
+      "summary": "All five workspaces plus Synthera-2 extensively use sys.path.insert/append for cross-workspace imports. Total matches exceed 900 across all workspaces.",
+      "counts_by_workspace": {
+        "H-scraper-": 110,
+        "vision-alfa": 209,
+        "Atlas": 145,
+        "Discovery-Engine": 209,
+        "vision-M": 131,
+        "Synthera-2": 210
+      },
+      "most_egregious": [
+        {
+          "file": "vision-alfa/guard/captcha_hscraper_bridge.py",
+          "paths_added": ["/data/workspace/H-scraper-", "~H-scraper-", "./H-scraper-", "/data/workspace/vision-alfa"]
+        },
+        {
+          "file": "vision-M/compat.py",
+          "paths_added": ["/data/workspace/vision-alfa", "/data/workspace/vision-M"]
+        },
+        {
+          "file": "vision-M/scan_books_toscrape.py",
+          "paths_added": ["/data/workspace/vision-M", "/data/workspace/Atlas"]
+        },
+        {
+          "file": "Atlas/mycelium/execution/real_workers.py",
+          "paths_added": ["/data/workspace/H-scraper-"]
+        },
+        {
+          "file": "Atlas/services/assessment/vision_m_integration.py",
+          "paths_added": ["/data/workspace/vision-M"]
+        },
+        {
+          "file": "Atlas/services/notification/vision_m_notification.py",
+          "paths_added": ["/data/workspace/vision-M"]
+        },
+        {
+          "file": "Atlas/test_vision_m_integration.py",
+          "paths_added": ["/data/workspace/Atlas", "/data/workspace/vision-M"]
+        },
+        {
+          "file": "vision-alfa/core/execution/real_workers.py",
+          "paths_added": ["/data/workspace/vision-M"]
+        },
+        {
+          "file": "vision-M/bridge/mining_bridge.py",
+          "paths_added": ["/data/workspace/H-scraper-/backend", "/data/workspace/H-scraper-"]
+        }
+      ]
+    },
+    {
+      "category": "shared_subsystem",
+      "severity": "CRITICAL",
+      "findings": [
+        {
+          "subsystem": "AISP (Atlas AI Security Platform)",
+          "locations": [
+            "/data/workspace/H-scraper-/aisp/",
+            "/data/workspace/Atlas/aisp/"
+          ],
+          "detail": "AISP is a full shared subsystem duplicated across H-scraper- and Atlas. Both have identical directory structures, pyproject.toml, models, routers, repositories, migrations, docker-compose.yml, env configs (AISP_* vars), and CI workflows. Only runtime artifacts (pyc, db, test cache) differ. This is effectively the same codebase deployed in two workspaces.",
+          "shared_files": [
+            "pyproject.toml (identical name/version)",
+            ".env.example (identical AISP_* variables)",
+            "docker-compose.yml (identical structure)",
+            "aisp/models/*.py (shared ORM models)",
+            "aisp/routers/*.py (shared API routes)",
+            "aisp/repositories/*.py (shared data access)",
+            "aisp/migrations/ (shared DB migrations)",
+            ".github/workflows/ci.yml (separate CI)"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "shared_pydantic_models_and_enums",
+      "severity": "HIGH",
+      "findings": [
+        {
+          "models_shared": [
+            "ProtectionInfo (from hscraper.shared.models.pipeline_models)",
+            "AuditEntry (dual: dataclass in hscraper.shared.security.audit + Pydantic in hscraper.shared.models.pipeline_models)",
+            "KnowledgeRelationship (from hscraper.shared.models.pipeline_models)",
+            "MemoryRelationship (from hscraper.platform.memory.models)",
+            "ScrapingExecutionPlan (from hscraper.shared.models.pipeline_models)",
+            "AcquisitionStrategy (from hscraper.shared.models.pipeline_models)",
+            "ExecutionMode (from hscraper.shared.models.pipeline_models)"
+          ],
+          "enums_shared": [
+            "WAFProvider (from hscraper.shared.models.protection_enums)",
+            "CDNProvider (from hscraper.shared.models.protection_enums)",
+            "CaptchaType (from hscraper.shared.models.protection_enums)",
+            "AuthType (from hscraper.shared.models.protection_enums)"
+          ],
+          "consumers": [
+            "Atlas governance validation scripts (_api_validate.py, _cli_validate.py, _evidence_audit_validate.py)",
+            "vision-alfa captcha_hscraper_bridge.py",
+            "Atlas docs/governance/PSI-0001_OBSERVABILITY_SPEC.md (documentation references)",
+            "Atlas docs/governance/HSG-0001_HERMES_SKILL_GOVERNANCE.md (governance rules)"
+          ],
+          "detail": "Atlas governance explicitly certifies that skills may import from hscraper.* (wrapping, not reimplementing). The hscraper package is treated as the canonical source for these models."
+        }
+      ]
+    },
+    {
+      "category": "editable_installs",
+      "severity": "MEDIUM",
+      "findings": [
+        {
+          "file": "vision-alfa/guard/captcha_hscraper_bridge.py",
+          "line": 17,
+          "instruction": "pip install -e /path/to/H-scraper-",
+          "detail": "Documentation in the bridge file explicitly instructs users to pip install H-scraper- in editable mode for full bridge functionality."
+        }
+      ]
+    },
+    {
+      "category": "hardcoded_cross_workspace_paths",
+      "severity": "HIGH",
+      "findings": [
+        {
+          "file": "Atlas/docs/governance/scripts/ecp_impact_analyzer.py",
+          "path": "/data/workspace/H-scraper-/hscraper",
+          "variable": "HSCRAPER_ROOT"
+        },
+        {
+          "file": "vision-alfa/deliver/report_generator.py",
+          "path": "/data/workspace/vision-M/layer1_orchestration/reports",
+          "usage": "Default report output directory"
+        },
+        {
+          "file": "Synthera-2/real_study_004.py",
+          "path": "/data/workspace/Discovery-Engine/.hermes/real_study_004_report.json",
+          "usage": "Report output path"
+        },
+        {
+          "file": "Synthera-2/titan_oa.py",
+          "path": "/data/workspace/Discovery-Engine/.hermes/titan_oa_report.json",
+          "usage": "Report output path"
+        },
+        {
+          "file": "Atlas/test_l3_certification.py and others",
+          "path": "/data/atlas/store",
+          "usage": "Shared data store path referenced in multiple Atlas test files"
+        }
+      ]
+    },
+    {
+      "category": "shared_database_schemas",
+      "severity": "HIGH",
+      "findings": [
+        {
+          "subsystem": "AISP database",
+          "detail": "Both H-scraper-/aisp/ and Atlas/aisp/ share identical SQLAlchemy ORM models and Alembic migrations. Table names, columns, relationships are shared. The same AISP_DATABASE_URL, AISP_DB_USER, AISP_DB_NAME, AISP_DB_PORT environment variables exist in both workspaces.",
+          "shared_models": [
+            "aisp.models.auth",
+            "aisp.models.api_auth",
+            "aisp.models.assessments",
+            "aisp.models.assets",
+            "aisp.models.base",
+            "aisp.models.evidence",
+            "aisp.models.monitoring",
+            "aisp.models.tenant"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "shared_environment_variables",
+      "severity": "MEDIUM",
+      "findings": [
+        {
+          "prefix": "AISP_",
+          "used_in": ["H-scraper-/aisp/.env.example", "Atlas/aisp/.env.example", "Atlas/aisp/.env.bak"],
+          "vars": [
+            "AISP_APP_NAME", "AISP_APP_VERSION", "AISP_DEBUG",
+            "AISP_DATABASE_URL", "AISP_DB_USER", "AISP_DB_PASSWORD",
+            "AISP_DB_NAME", "AISP_DB_PORT", "AISP_SECRET_KEY",
+            "AISP_ALGORITHM", "AISP_ACCESS_TOKEN_EXPIRE_MINUTES",
+            "AISP_ENGINE_PATH", "AISP_DEFAULT_QUOTA_ASSESSMENTS",
+            "AISP_DEFAULT_QUOTA_AI_SYSTEMS", "AISP_HOST", "AISP_PORT",
+            "AISP_MONITORING_*", "AISP_LOG_LEVEL", "AISP_LOG_FORMAT"
+          ]
+        },
+        {
+          "prefix": "HSCRAPER_TEST_",
+          "used_in": ["H-scraper-/.github/workflows/ci.yml"],
+          "vars": ["HSCRAPER_TEST_DB_HOST", "HSCRAPER_TEST_DB_PORT", "HSCRAPER_TEST_DB_USER", "HSCRAPER_TEST_DB_PASS", "HSCRAPER_TEST_DB_NAME", "HSCRAPER_TEST_REDIS_HOST", "HSCRAPER_TEST_REDIS_PORT"]
+        },
+        {
+          "prefix": "ATLAS_WORKER_ID",
+          "used_in": ["Atlas/standalone_worker.py"],
+          "detail": "Atlas uses ATLAS_WORKER_ID env var for worker identification"
+        }
+      ]
+    },
+    {
+      "category": "ci_workflows",
+      "severity": "LOW",
+      "findings": [
+        {
+          "workspace": "H-scraper-",
+          "ci_file": ".github/workflows/ci.yml",
+          "detail": "Single-repo CI. No cross-repo checkout. Tests only hscraper package."
+        },
+        {
+          "workspace": "Atlas",
+          "ci_file": ".github/workflows/ci.yml (in aisp/.github and root .github)",
+          "detail": "Single-repo CI. No cross-repo checkout. Tests aisp package."
+        },
+        {
+          "note": "No other workspaces (vision-alfa, vision-M, Discovery-Engine) have CI workflows"
+        }
+      ]
+    },
+    {
+      "category": "docker_volumes",
+      "severity": "LOW",
+      "findings": [
+        {
+          "detail": "No Docker volumes were found that mount paths from other workspaces. All docker-compose.yml files use named volumes (pgdata, app-data, postgres_data) scoped to their own deployment. H-scraper- and Atlas each have their own independent PostgreSQL containers.",
+          "note": "However, both H-scraper-/aisp/docker-compose.yml and Atlas/aisp/docker-compose.yml are structurally identical since AISP is a shared subsystem."
+        }
+      ]
+    },
+    {
+      "category": "shared_tests",
+      "severity": "MEDIUM",
+      "findings": [
+        {
+          "file": "Atlas/test_vision_m_integration.py",
+          "detail": "Atlas test that imports from vision-M's layer1_orchestration modules. Adds both /data/workspace/Atlas and /data/workspace/vision-M to sys.path."
+        },
+        {
+          "note": "AISP tests exist in both H-scraper-/aisp/ and Atlas/aisp/ but test the same shared subsystem."
+        }
+      ]
+    },
+    {
+      "category": "package_duplication",
+      "severity": "HIGH",
+      "findings": [
+        {
+          "package": "Synthera",
+          "locations": [
+            "/data/workspace/Discovery-Engine/src/synthera/ (with egg-info)",
+            "/data/workspace/Synthera-2/ (as standalone workspace, also imports from Discovery-Engine/src)"
+          ],
+          "detail": "The synthera package lives in Discovery-Engine/src/ but Synthera-2 is a sibling workspace that contains DUPLICATE copies of many Discovery-Engine scripts. Both reference the same synthera package via sys.path hacks to Discovery-Engine/src/."
+        },
+        {
+          "package": "AISP",
+          "locations": [
+            "/data/workspace/H-scraper-/aisp/",
+            "/data/workspace/Atlas/aisp/"
+          ],
+          "detail": "Full duplicate of AISP subsystem. Same pyproject.toml (name='aisp', version='1.0.1'), same ORM models, same API routes, same migrations."
+        }
+      ]
+    },
+    {
+      "category": "vision_M_compatibility_shim",
+      "severity": "CRITICAL",
+      "findings": [
+        {
+          "file": "vision-M/compat.py",
+          "detail": "This is a compatibility shim that maps deprecated layer1_orchestration/bridge import paths to new functional equivalents in vision-alfa. It hardcodes paths to BOTH /data/workspace/vision-alfa and /data/workspace/vision-M. It provides a lazy resolver that tries vision-alfa first, falls back to vision-M, and provides drop-in replacements for old imports. The path mapping table includes 24 entries mapping legacy paths to new paths. This is a deliberate coupling between the two vision workspaces."
+        }
+      ]
+    },
+    {
+      "category": "protobuf_openapi_serialization",
+      "severity": "LOW",
+      "findings": [
+        {
+          "detail": "No shared protobuf definitions or OpenAPI specs found across workspaces. One swagger reference exists in H-scraper- evidence directory but is not shared."
+        }
+      ]
+    },
+    {
+      "category": "synthera_2_to_workspaces",
+      "severity": "HIGH",
+      "findings": [
+        {
+          "from": "Synthera-2",
+          "to": "vision-alfa",
+          "file_count": 8,
+          "detail": "Multiple hardening/attack simulation scripts in Synthera-2 import from vision-alfa's guard module via sys.path.insert(0, '/data/workspace/vision-alfa')"
+        },
+        {
+          "from": "Synthera-2",
+          "to": "Discovery-Engine",
+          "file_count": 9,
+          "detail": "Multiple scripts import synthera.enterprise.* via sys.path.insert(0, '/data/workspace/Discovery-Engine/src'). Report outputs written to /data/workspace/Discovery-Engine/.hermes/"
+        }
+      ]
+    }
+  ],
+  "severity_summary": {
+    "CRITICAL": ["cross_workspace_imports", "sys_path_hacks", "shared_subsystem (AISP)", "vision_M_compatibility_shim"],
+    "HIGH": ["shared_pydantic_models_and_enums", "hardcoded_cross_workspace_paths", "shared_database_schemas", "package_duplication", "synthera_2_to_workspaces"],
+    "MEDIUM": ["editable_installs", "shared_environment_variables", "shared_tests"],
+    "LOW": ["ci_workflows", "docker_volumes", "protobuf_openapi_serialization"]
+  },
+  "coupling_graph": {
+    "vision-alfa---H-scraper-": "captcha bridge imports hscraper.* models/enums/anti_block",
+    "vision-M---H-scraper-": "mining_bridge imports hscraper BI/temporal engines",
+    "vision-M---Atlas": "scan_books_toscrape imports Atlas assessment_dispatcher",
+    "Atlas---vision-M": "vision_m_integration + notification bridges import layer1_orchestration.*",
+    "Atlas---H-scraper-": "real_workers delegates to H-scraper; governance validates hscraper models; shared AISP subsystem",
+    "vision-alfa---vision-M": "real_workers adds vision-M path; report_generator writes to vision-M dir; compat.py shim",
+    "Discovery-Engine---Synthera": "src/synthera/ package lives here; scripts import synthera.enterprise.*",
+    "Synthera-2---Discovery-Engine": "Duplicate scripts import synthera from Discovery-Engine/src; writes reports there",
+    "Synthera-2---vision-alfa": "Hardening scripts import guard.cascade_simulator from vision-alfa",
+    "H-scraper----Atlas": "AISP subsystem is duplicated between both workspaces (shared codebase)"
+  }
+}

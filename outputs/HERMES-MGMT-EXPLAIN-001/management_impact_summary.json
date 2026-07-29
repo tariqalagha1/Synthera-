@@ -1,0 +1,67 @@
+{
+  "project_id": "HERMES-MGMT-EXPLAIN-001",
+  "mission_id": "HERMES-MGMT-EXPLAIN-001",
+  "generated_at": "2026-07-26T08:30:00",
+  "overall_status": "MISSION_COMPLETE",
+  "findings_summary": {
+    "critical": 2,
+    "high": 3,
+    "medium": 2,
+    "low": 0,
+    "positive_controls": 3
+  },
+  "impact_assessment": {
+    "timeline": {
+      "assessment_phase": "NONE — mission complete",
+      "remediation": "1-3 days for critical fixes, 1-2 weeks for full hardening",
+      "confidence": "MODERATE — depends on platform owner's internal capacity"
+    },
+    "cost": {
+      "assessment_cost": "Internal resource only — no external expenditure",
+      "remediation_cost": "NOT YET ESTIMATED — requires platform owner's internal assessment",
+      "confidence": "LOW — platform owner's infrastructure costs unknown"
+    },
+    "risk": {
+      "current_level": "CRITICAL",
+      "post_remediation": "LOW",
+      "key_drivers": [
+        "Server key exposed in public JavaScript",
+        "Unauthenticated GraphQL backend",
+        "Cross-origin access with credential sharing"
+      ]
+    },
+    "customer": {
+      "users_potentially_affected": "All platform users",
+      "data_at_risk": "Listing data, user profiles, contact information, session tokens",
+      "exploitation_likelihood": "MODERATE — requires active exploitation, but barriers are low"
+    },
+    "commercial": {
+      "competitive_risk": "HIGH — full marketplace inventory harvestable by competitors",
+      "reputation_risk": "HIGH — if exploited before remediation",
+      "opportunity": "Structured security improvement could resolve multiple findings with one architectural change"
+    },
+    "compliance": {
+      "violations": [
+        "CORS configuration violates web security standards",
+        "Cookie SameSite=None with cross-origin credentials violates best practice",
+        "Server version disclosure increases attack surface"
+      ],
+      "regulatory_exposure": "Potential exposure under Saudi data protection requirements"
+    }
+  },
+  "decisions": {
+    "total": 3,
+    "approved": 2,
+    "deferred": 1,
+    "pending": 0,
+    "blocking": 0
+  },
+  "artifacts_produced": [
+    "executive_management_report.md",
+    "disclosure_report_haraj.md",
+    "management_decision_requests.json",
+    "management_decision_register.md",
+    "executive_report_certification.md",
+    "management_explanations/job_explanations.json"
+  ]
+}

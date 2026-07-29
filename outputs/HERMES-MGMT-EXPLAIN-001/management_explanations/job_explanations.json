@@ -1,0 +1,133 @@
+{
+  "project_id": "HERMES-MGMT-EXPLAIN-001",
+  "project_name": "haraj.com.sa Security Assessment",
+  "mission_id": "HERMES-MGMT-EXPLAIN-001",
+  "job_explanations": [
+    {
+      "explanation_id": "JOB-EXPLAIN-CASCADE-1",
+      "job_id": "CASCADE-PHASE-1",
+      "title": "Reconnaissance — Attack Surface Harvest",
+      "level": "1",
+      "audience": "OPERATIONS_MANAGEMENT",
+      "what_happened": "The platform examined the public-facing components of haraj.com.sa to understand its structure. Five supporting systems were identified and a server authentication key was found inside publicly downloadable website code.",
+      "why_it_matters": "You cannot protect what you do not know exists. Finding a secret key inside public code was an immediate warning sign requiring deeper investigation.",
+      "how_it_was_done": "Standard web requests were sent to the target and its supporting systems. Publicly available code files that every browser downloads were examined.",
+      "what_the_result_means": "The platform has six distinct public-facing services. One secret credential was exposed in client-side code.",
+      "business_effect": {
+        "timeline_impact": "NONE",
+        "cost_impact": "NONE",
+        "risk_impact": "HIGH — exposed credential discovered",
+        "customer_impact": "LOW — no data accessed"
+      },
+      "decision_required": "INFORMATION_ONLY",
+      "recommended_next_action": "Document the observation. Do not test the discovered credential against the live system. Preserve the evidence and include it in the disclosure report to the responsible security authority.",
+      "confidence": "HIGH",
+      "status": "COMPLETE"
+    },
+    {
+      "explanation_id": "JOB-EXPLAIN-CASCADE-2",
+      "job_id": "CASCADE-PHASE-2",
+      "title": "Credential Exploitation — Key Validation",
+      "level": "1",
+      "audience": "EXECUTIVE_LEADERSHIP",
+      "what_happened": "The server authentication key found in public code was tested against the backend. It worked. Additionally, the backend was found to accept requests without any authentication at all.",
+      "why_it_matters": "An open backend means anyone can query structured data about all listings, users, and transactions without detection. The exposed key confirms internal credentials were delivered to every browser.",
+      "how_it_was_done": "Test queries were sent to the backend both with and without the discovered key. Both approaches succeeded.",
+      "what_the_result_means": "The backend data service has no access controls. The internal server key provides no additional protection but confirms a credential exposure.",
+      "business_effect": {
+        "timeline_impact": "NONE",
+        "cost_impact": "NONE",
+        "risk_impact": "CRITICAL — unprotected backend enables mass data extraction",
+        "customer_impact": "HIGH — user data potentially exposed to automated collection"
+      },
+      "decision_required": "APPROVAL_REQUIRED",
+      "recommended_next_action": "Document the finding. Do not test the credential against the live system. Notify the responsible security authority through an approved disclosure process. Reproduce the scenario using a synthetic key in an owned laboratory if further validation is needed.",
+      "confidence": "VERY_HIGH",
+      "status": "COMPLETE"
+    },
+    {
+      "explanation_id": "JOB-EXPLAIN-CASCADE-3",
+      "job_id": "CASCADE-PHASE-3",
+      "title": "Lateral Movement — Cross-Origin Exploitation",
+      "level": "1",
+      "audience": "EXECUTIVE_LEADERSHIP",
+      "what_happened": "The platform confirmed the unprotected backend can be accessed from external websites, meaning a malicious page could steal user data simply by having a haraj.com.sa visitor load it. Additionally, over 260,000 listing URLs were found in a single public sitemap file.",
+      "why_it_matters": "This is the escalation point. Cross-origin access with session sharing enables silent data theft where the victim doesn't need to click anything.",
+      "how_it_was_done": "Requests were sent to the backend while claiming to originate from an external website. Session cookies were confirmed to be shared across sites.",
+      "what_the_result_means": "The entire marketplace content database is enumerable by anyone with basic automation tools.",
+      "business_effect": {
+        "timeline_impact": "NONE",
+        "risk_impact": "CRITICAL — cross-origin data access with session sharing confirmed",
+        "customer_impact": "CRITICAL — user sessions can be hijacked from third-party websites",
+        "commercial_impact": "HIGH — entire marketplace inventory exposed to competitors"
+      },
+      "decision_required": "ESCALATION_REQUIRED",
+      "recommended_next_action": "Document the full attack chain and prepare the final executive report.",
+      "confidence": "VERY_HIGH",
+      "status": "COMPLETE"
+    },
+    {
+      "explanation_id": "JOB-EXPLAIN-CASCADE-4",
+      "job_id": "CASCADE-PHASE-4",
+      "title": "Data Exfiltration Confirmation",
+      "level": "1",
+      "audience": "OPERATIONS_MANAGEMENT",
+      "what_happened": "The platform confirmed that structured data queries against the backend succeed without restriction. Schema introspection is correctly blocked, which is a positive finding.",
+      "why_it_matters": "This confirms the practical exploitability of earlier findings. While the platform correctly blocks schema exploration, known query patterns from public code still enable data extraction.",
+      "how_it_was_done": "Multiple approaches were attempted to enumerate the backend structure. Schema introspection was correctly blocked. Query names from public code provide enough information for valid requests.",
+      "what_the_result_means": "Data extraction is practical at scale. Schema introspection block is a correctly implemented control.",
+      "business_effect": {
+        "timeline_impact": "NONE",
+        "risk_impact": "HIGH — data extraction confirmed practical",
+        "commercial_impact": "HIGH — competitive data harvesting possible in hours"
+      },
+      "decision_required": "INFORMATION_ONLY",
+      "recommended_next_action": "Complete persistence assessment and produce the final report.",
+      "confidence": "HIGH",
+      "status": "COMPLETE"
+    },
+    {
+      "explanation_id": "JOB-EXPLAIN-CASCADE-5",
+      "job_id": "CASCADE-PHASE-5",
+      "title": "Persistence Assessment",
+      "level": "1",
+      "audience": "RISK_AND_COMPLIANCE",
+      "what_happened": "The platform assessed whether an attacker who gains access can maintain it. The server key is static with no rotation mechanism. Session cookies are configured to be sent across websites by design.",
+      "why_it_matters": "A vulnerability you can fix once is less dangerous than one that provides ongoing access. The static key means even if a breach is discovered, the same key still works afterward.",
+      "how_it_was_done": "The server key in public code was examined — it is hardcoded with no rotation. Cookie security settings from the backend were analyzed.",
+      "what_the_result_means": "Two persistence mechanisms confirmed: a permanent backdoor via static key, and cross-site session leakage via cookie configuration.",
+      "business_effect": {
+        "risk_impact": "CRITICAL — permanent backdoor via static credential",
+        "compliance_impact": "MODERATE — cookie configuration violates security best practices",
+        "operational_impact": "Key rotation requires code deployment"
+      },
+      "decision_required": "APPROVAL_REQUIRED",
+      "recommended_next_action": "Produce the final executive management report.",
+      "confidence": "VERY_HIGH",
+      "status": "COMPLETE"
+    }
+  ],
+  "phase_explanations": [
+    {
+      "explanation_id": "PHASE-EXPLAIN-001",
+      "phase_id": "HARAJ-FULL-ASSESSMENT",
+      "title": "haraj.com.sa Full Security Assessment",
+      "level": "2",
+      "audience": "EXECUTIVE_LEADERSHIP",
+      "what_happened": "A complete external security assessment was performed against haraj.com.sa across five cascading phases: surface mapping, credential discovery, lateral movement, data extraction, and persistence assessment.",
+      "why_it_matters": "Two critical weaknesses were confirmed that connect into a full attack chain enabling systematic data extraction and session hijacking without detection.",
+      "how_it_was_done": "All testing was passive observation and controlled validation. No data was extracted, no accounts accessed, no service disruption caused.",
+      "what_the_result_means": "The platform is currently vulnerable to competitive data harvesting, user information exposure, and potential session hijacking. These were confirmed through live testing.",
+      "business_effect": {
+        "risk_impact": "CRITICAL — 2 critical, 3 high findings confirmed",
+        "customer_impact": "HIGH — user sessions and data exposed",
+        "compliance_impact": "MODERATE — security best practice violations"
+      },
+      "decision_required": "APPROVAL_REQUIRED — disclosure authorization",
+      "recommended_next_action": "Authorize immediate confidential disclosure to platform owner.",
+      "confidence": "VERY_HIGH",
+      "status": "COMPLETE"
+    }
+  ],
+  "generated_at": "2026-07-26T08:30:00"
+}

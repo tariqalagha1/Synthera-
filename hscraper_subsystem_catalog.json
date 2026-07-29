@@ -1,0 +1,786 @@
+{
+  "catalog_version": "1.0",
+  "generated": "2026-07-28",
+  "source": "/data/workspace/H-scraper-/hscraper/",
+  "total_modules_catalogued": 48,
+  "subsystems": {
+    "acquisition": {
+      "acquisition.drivers": {
+        "purpose": "Provides 9 interchangeable capability drivers (Browser, API, GraphQL, RSS, Sitemap, XHR, Static, Search, Archive) implementing the common BaseDriver interface for URL acquisition.",
+        "key_classes_functions": [
+          "BaseDriver (ABC): acquire(), health_check(), get_capabilities(), supports()",
+          "BrowserDriver: Playwright-based full browser acquisition",
+          "APIDriver: httpx-based REST API calls with retry/rate-limit handling",
+          "GraphQLDriver: GraphQL endpoint acquisition",
+          "RSSDriver, SitemapDriver, XHRDriver, StaticDriver, SearchDriver, ArchiveDriver",
+          "DRIVER_REGISTRY: runtime driver registry",
+          "DriverType, DriverCapability, AcquisitionRequest, AcquisitionResponse, DriverHealth (Pydantic models)",
+          "DriverError, RateLimitError, AuthenticationError, DriverUnavailableError"
+        ],
+        "data_produces": "AcquisitionResponse (body bytes, status_code, headers, content_type, elapsed_ms, driver metadata); DriverHealth reports",
+        "depends_on": ["httpx", "playwright", "hscraper.acquisition.drivers.exceptions", "hscraper.acquisition.drivers.interfaces"],
+        "coupling": "Standalone capability — consumed by strategy engine, orchestrator, and crawler but has no upstream H-Scraper dependencies beyond its own exceptions"
+      },
+      "acquisition.strategy": {
+        "purpose": "Runtime adaptive strategy engine that manages dynamic strategy selection, fallback chains, capability promotion/demotion, and cooldown management between the Decision Engine and acquisition drivers.",
+        "key_classes_functions": [
+          "AdaptiveStrategyEngine (ABC): initialize(), select_active(), on_event(), switch_to(), get_fallback(), promote_capability(), demote_capability()",
+          "AdaptiveStrategyEngineImpl: concrete engine with S1-S11 strategy→driver mapping",
+          "CapabilityState, StrategyState, AdaptationEvent, StrategySwitch, AdaptationLogEntry, AdaptiveStrategyContext (Pydantic models)"
+        ],
+        "data_produces": "StrategySwitch records, AdaptationLogEntry history, AdaptiveStrategyContext (current state of all capabilities and fallback stack)",
+        "depends_on": ["hscraper.acquisition.drivers.models (DriverType)", "hscraper.intelligence.decision.models (DecisionResult, StrategyOption)", "hscraper.intelligence.world_model.protection.models (ProtectionProfile)"],
+        "coupling": "Coupled — bridges Decision Engine (intelligence) to acquisition drivers; consumes DecisionResult, feeds strategy selection into driver pool"
+      },
+      "acquisition.orchestrator": {
+        "purpose": "Single authority for executing 8-phase acquisition missions (Init→CapNegotiation→Execution→Adaptation→Evidence→Verification→Completion→Recovery) with checkpointing, resume, cancel, and progress reporting.",
+        "key_classes_functions": [
+          "AcquisitionOrchestrator (ABC): execute(), pause(), resume(), cancel(), get_progress(), checkpoint()",
+          "AcquisitionOrchestratorImpl: concrete orchestrator",
+          "AcquisitionMission, AcquisitionCheckpoint, AcquisitionPhase, AcquisitionStatus, ProgressReport (Pydantic models)",
+          "create_acquisition_orchestrator() factory"
+        ],
+        "data_produces": "AcquisitionMission (full mission state with checkpoints, evidence counts, errors, audit trail); ProgressReport snapshots",
+        "depends_on": ["hscraper.shared.models.pipeline_models (AcquisitionStrategy, AuditEntry, Evidence, TaskState)", "hscraper.intelligence.decision.models (DecisionResult)", "hscraper.acquisition.drivers.models"],
+        "coupling": "Coupled — coordinates between decision output, strategy engine, recovery engine, evidence collection, and monitoring; is the central execution hub"
+      },
+      "acquisition.evidence": {
+        "purpose": "Versioned, hashed (SHA-256), auditable evidence capture with Merkle-like chaining, integrity verification, snapshots, and full lifecycle management for mission forensics.",
+        "key_classes_functions": [
+          "EvidenceCollector (ABC): capture(), capture_response(), capture_screenshot(), create_chain(), verify_chain(), export_collection(), create_snapshot()",
+          "EvidenceCollectorImpl, get_collector()",
+          "EvidenceRecord, EvidenceChain, EvidenceCollection, EvidenceSnapshot, EvidenceType, VerificationStatus (Pydantic models)"
+        ],
+        "data_produces": "EvidenceRecord (SHA-256 hashed), EvidenceChain (Merkle-linked), EvidenceCollection, EvidenceSnapshot with manifest_hash",
+        "depends_on": ["hscraper.acquisition.evidence.exceptions"],
+        "coupling": "Standalone capability — pure evidence capture that can operate independently; consumed by orchestrator and enterprise evidence_intelligence"
+      },
+      "acquisition.monitoring": {
+        "purpose": "Live execution observability providing real-time throughput, latency, error rate, driver health, and alerting for acquisition missions.",
+        "key_classes_functions": [
+          "AcquisitionMonitor (ABC): start_monitoring(), record_metric(), get_metrics(), check_driver_health(), generate_report(), raise_alert()",
+          "AcquisitionMonitorImpl",
+          "MetricType, MetricPoint, AcquisitionMetrics, HealthStatus, DriverHealthReport, Alert, MonitoringReport (Pydantic models)"
+        ],
+        "data_produces": "MonitoringReport (aggregate metrics, driver health, alerts, recommendations); individual MetricPoint observations",
+        "depends_on": ["hscraper.acquisition.monitoring.models", "hscraper.acquisition.monitoring.exceptions"],
+        "coupling": "Standalone capability — observes acquisition missions; consumed by platform telemetry but has no required upstream coupling"
+      },
+      "acquisition.recovery": {
+        "purpose": "Autonomous failure recovery with exponential backoff, strategy switching, partial completion, and abort decisions for acquisition missions.",
+        "key_classes_functions": [
+          "RecoveryEngine (ABC): handle_failure(), get_retry_policy(), should_retry(), should_abort(), generate_report()",
+          "RecoveryEngineImpl",
+          "FailureType, RecoveryAction, RetryPolicy, RecoveryPlan, FailureRecord, RecoveryReport (Pydantic models)"
+        ],
+        "data_produces": "RecoveryPlan (action + retry policy), FailureRecord, RecoveryReport (aggregate per-mission analysis)",
+        "depends_on": ["hscraper.acquisition.recovery.models", "hscraper.acquisition.recovery.exceptions"],
+        "coupling": "Standalone capability — consumed by orchestrator during adaptation/recovery phases; no internal H-Scraper model dependencies"
+      },
+      "acquisition.crawler": {
+        "purpose": "Production HTTP crawler with redirect handling, session management, robots.txt compliance, anti-block integration, and automatic browser fallback chain.",
+        "key_classes_functions": [
+          "CrawlerEngine: async HTTP crawler with depth control and rate limiting",
+          "CrawlRequest, CrawlResponse, CrawlConfig, RobotsChecker, SessionManager (Pydantic models)"
+        ],
+        "data_produces": "CrawlResponse (status, body, headers, timing, redirect chain, detected challenges)",
+        "depends_on": ["httpx", "hscraper.acquisition.anti_block (AntiBlockEngine)", "hscraper.providers.browser_provider (BrowserProvider)", "hscraper.shared.models.protection_enums"],
+        "coupling": "Coupled — integrates anti_block and browser_provider for fallback; feeds into intelligence pipeline"
+      },
+      "acquisition.anti_block": {
+        "purpose": "Anti-bot resilience module providing fingerprint rotation (TLS/JA3/JA4), session rotation, User-Agent rotation, rate limit detection, and automatic browser fallback triggering for 13 challenge types.",
+        "key_classes_functions": [
+          "ChallengeType enum (13 types: Cloudflare JS, Turnstile, reCAPTCHA, Akamai, DataDome, etc.)",
+          "RotationPolicy enum",
+          "AntiBlockConfig, AntiBlockEngine, ChallengeDetector"
+        ],
+        "data_produces": "Challenge detection results (ChallengeType), rotation decisions, fallback triggers",
+        "depends_on": ["hscraper.providers.browser_provider", "hscraper.shared.models.protection_enums", "hscraper.intelligence.world_model.protection.models"],
+        "coupling": "Coupled — consumed by crawler and drivers; depends on browser_provider for fallback"
+      },
+      "acquisition.connectors": {
+        "purpose": "Special-purpose acquisition connectors for specific data sources (currently SEC EDGAR for regulatory filings).",
+        "key_classes_functions": [
+          "sec_edgar.py: SEC EDGAR connector for CIK lookup, filing retrieval, XBRL parsing"
+        ],
+        "data_produces": "Regulatory filing data (company facts, submissions, financial statements)",
+        "depends_on": ["httpx", "hscraper.acquisition.drivers"],
+        "coupling": "Standalone capability — domain-specific connector, consumed by acquisition pipeline"
+      }
+    },
+    "intelligence": {
+      "intelligence.decision": {
+        "purpose": "Six-phase decision engine (Context→Evaluate→Compare→Simulate→Rank→Finalize) that is the single authority for selecting acquisition strategies with deterministic, reproducible, auditable multi-criteria analysis.",
+        "key_classes_functions": [
+          "DecisionEngine (ABC): decide(), compare_strategies(), evaluate_criterion(), explain(), record_outcome()",
+          "DecisionEngineImpl",
+          "DecisionContext, DecisionResult, StrategyOption, DecisionCriterion, DecisionHistory, DecisionConstraints, ReasoningStep (Pydantic models)",
+          "Sub-packages: comparison (5 MCDM methods), simulation (Monte Carlo), evaluation, explainability, learning"
+        ],
+        "data_produces": "DecisionResult (recommended strategy, ranked alternatives, reasoning chain, SHA-256 hash, audit trail)",
+        "depends_on": ["hscraper.shared.models.pipeline_models (AcquisitionStrategy, ConfidenceLevel, RiskLevel, Evidence)", "hscraper.intelligence.world_model.target.models", "hscraper.intelligence.world_model.protection.models", "hscraper.intelligence.capabilities.models", "hscraper.intelligence.mission.models"],
+        "coupling": "Highly coupled — consumes World Model, Capability Registry, and Mission Analysis; feeds strategy engine and orchestrator"
+      },
+      "intelligence.decision.comparison": {
+        "purpose": "Multi-criteria strategy comparison using 5 MCDM methods (Weighted Sum, Pareto Frontier, TOPSIS, Pairwise, Ensemble) to rank acquisition strategies.",
+        "key_classes_functions": [
+          "StrategyComparator (ABC), StrategyComparatorImpl",
+          "ComparisonMethod, ComparisonMatrix, EvaluatedStrategy, RankingResult, ParetoFrontierResult, TradeoffAnalysis (Pydantic models)"
+        ],
+        "data_produces": "RankingResult with ranked strategies and scores; TradeoffAnalysis reports",
+        "depends_on": ["hscraper.intelligence.decision.models (StrategyOption)"],
+        "coupling": "Coupled — component of the decision engine's comparison phase"
+      },
+      "intelligence.decision.simulation": {
+        "purpose": "What-if analysis and Monte Carlo simulation for strategy fallback paths with distribution sampling and scenario modeling.",
+        "key_classes_functions": [
+          "SimulationEngine (ABC), SimulationEngineImpl",
+          "SimulationScenario, SimulationParameter, MonteCarloResult, FallbackPath, DistributionType (Pydantic models)"
+        ],
+        "data_produces": "SimulationReport with MonteCarloResult distributions and fallback path analysis",
+        "depends_on": ["hscraper.intelligence.decision.models"],
+        "coupling": "Coupled — component of the decision engine's simulation phase"
+      },
+      "intelligence.decision.evaluation": {
+        "purpose": "Evaluates strategies against weighted decision criteria with score computation, evidence attachment, and confidence assessment.",
+        "key_classes_functions": [
+          "StrategyEvaluationEngine (ABC), StrategyEvaluationEngineImpl"
+        ],
+        "data_produces": "EvaluatedStrategy with per-criterion scores and evidence",
+        "depends_on": ["hscraper.intelligence.decision.models"],
+        "coupling": "Coupled — component of the decision engine's evaluation phase"
+      },
+      "intelligence.decision.learning": {
+        "purpose": "Continuous improvement loop that records decision outcomes and adjusts strategy credibility weights over time.",
+        "key_classes_functions": [
+          "DecisionLearner (ABC), DecisionLearnerImpl"
+        ],
+        "data_produces": "Updated DecisionHistory with credibility adjustments",
+        "depends_on": ["hscraper.intelligence.decision.models"],
+        "coupling": "Coupled — feeds back into DecisionEngine for continuous improvement"
+      },
+      "intelligence.decision.explainability": {
+        "purpose": "Generates human-readable natural-language explanations of why a particular strategy was recommended.",
+        "key_classes_functions": [
+          "DecisionExplainer (ABC), DecisionExplainerImpl"
+        ],
+        "data_produces": "Natural-language explanation strings with evidence citations",
+        "depends_on": ["hscraper.intelligence.decision.models"],
+        "coupling": "Coupled — consumes DecisionResult to produce explanations"
+      },
+      "intelligence.world_model": {
+        "purpose": "Organizational intelligence gathering providing target discovery, organization modeling, and domain intelligence for the Site Intelligence Report pipeline.",
+        "key_classes_functions": [
+          "Sub-packages: target, protection, topology, capability_affinity, opportunities"
+        ],
+        "data_produces": "TargetModel, ProtectionProfile, DigitalTopology, AffinityMatrix, OpportunityReport",
+        "depends_on": ["hscraper.shared.models.protection_enums"],
+        "coupling": "Coupled — feeds into Decision Engine and Mission Analysis"
+      },
+      "intelligence.world_model.target": {
+        "purpose": "Target discovery and modeling: organization identification, domain resolution, technology stack detection, CDN analysis, API endpoint discovery, and auth mechanism detection.",
+        "key_classes_functions": [
+          "TargetModelBuilder (ABC): discover_organization(), discover_tech_stack(), discover_apis(), discover_protection(), build_target_model()",
+          "TargetModelBuilderImpl",
+          "TargetModel, TechStackInfo, CMSInfo, CertificateInfo, DomainInfo, CDNInfo, APIDiscovery, AssetInfo, ProtectionInfo, AuthMechanism (Pydantic models)",
+          "KNOWN_CMS_PATTERNS, KNOWN_CDN_SIGNALS, KNOWN_TECH_SIGNALS registries"
+        ],
+        "data_produces": "Fully populated TargetModel with domain, tech stack, API, CDN, and protection intelligence",
+        "depends_on": ["hscraper.shared.models.protection_enums"],
+        "coupling": "Standalone capability within world_model — feeds into DecisionContext"
+      },
+      "intelligence.world_model.protection": {
+        "purpose": "WAF, CDN, CAPTCHA, bot manager detection from HTTP signals producing a ProtectionProfile with severity assessment and recommended acquisition constraints.",
+        "key_classes_functions": [
+          "ProtectionAnalyzer (ABC): analyze(), detect_waf(), detect_captcha(), detect_bot_protection(), generate_constraints()",
+          "ProtectionAnalyzerImpl",
+          "ProtectionProfile, WAFProvider, CDNProvider, CaptchaType, BotManagerProvider, ProtectionSignal, AntiAutomationTechnique (Pydantic models)"
+        ],
+        "data_produces": "ProtectionProfile with provider classifications, severity, and recommended constraints (concurrency, delay, proxy requirements)",
+        "depends_on": ["hscraper.intelligence.world_model.protection.models"],
+        "coupling": "Standalone capability within world_model — consumed by Decision Engine and strategy engine"
+      },
+      "intelligence.world_model.topology": {
+        "purpose": "Builds a digital topology graph of a target's infrastructure (pages, APIs, assets, redirects, CDN edges) as a directed graph.",
+        "key_classes_functions": [
+          "TopologyBuilder (ABC), TopologyBuilderImpl",
+          "DigitalTopology, TopologyNode, TopologyEdge, TopologyNodeType, EdgeType (Pydantic models)"
+        ],
+        "data_produces": "DigitalTopology (directed graph of infrastructure nodes and edges)",
+        "depends_on": ["hscraper.intelligence.world_model.topology.models"],
+        "coupling": "Standalone capability within world_model"
+      },
+      "intelligence.world_model.capability_affinity": {
+        "purpose": "Scores every acquisition capability against target components on 8 weighted dimensions to produce ranked capability-to-component assignments.",
+        "key_classes_functions": [
+          "CapabilityAffinityEngine (ABC), CapabilityAffinityEngineImpl",
+          "AffinityDimension (8 dimensions), CapabilityScore, CapabilityAffinity, AffinityMatrix"
+        ],
+        "data_produces": "AffinityMatrix (complete capability-to-component scoring for a target)",
+        "depends_on": ["hscraper.intelligence.world_model.target.models"],
+        "coupling": "Coupled — consumes TargetModel to produce capability affinity recommendations"
+      },
+      "intelligence.world_model.opportunities": {
+        "purpose": "Automatic discovery of all potential data acquisition paths on a target domain: APIs, feeds, exports, structured data, mirrors, third-party sources via pattern-based scanning.",
+        "key_classes_functions": [
+          "OpportunityDiscoverer (ABC), OpportunityDiscovererImpl",
+          "AcquisitionOpportunity, OpportunityType (20 types), OpportunityReport, AccessMethod (Pydantic models)"
+        ],
+        "data_produces": "OpportunityReport with ranked AcquisitionOpportunity listings",
+        "depends_on": ["hscraper.intelligence.world_model.target.models"],
+        "coupling": "Coupled — consumes target data to discover acquisition opportunities"
+      },
+      "intelligence.mission": {
+        "purpose": "Mission parsing, objective decomposition, capability requirement detection, success metrics definition, and risk classification from natural-language mission intakes.",
+        "key_classes_functions": [
+          "MissionParser (ABC), MissionParserImpl",
+          "ObjectiveAnalyzer (ABC), ObjectiveAnalyzerImpl",
+          "RiskClassifier (ABC), RiskClassifierImpl",
+          "MissionAnalysisEngine: unified engine combining all three",
+          "MissionIntake, MissionAnalysis, MissionObjective, CapabilityRequirement, RiskAssessment, MissionConstraint, SuccessMetric (Pydantic models)",
+          "KNOWN_CAPABILITIES registry"
+        ],
+        "data_produces": "MissionAnalysis (parsed objectives, capability requirements, risk assessment, constraints, success metrics)",
+        "depends_on": ["hscraper.shared.models.pipeline_models"],
+        "coupling": "Standalone capability — feeds into Decision Engine via DecisionContext"
+      },
+      "intelligence.planning": {
+        "purpose": "Parallel Execution Planner with DAG construction, dependency detection, wave scheduling, critical-path analysis, and cost estimation for work package decomposition.",
+        "key_classes_functions": [
+          "WorkPackagePlannerImpl, DependencyAnalyzerImpl, ParallelSchedulerImpl, CostEstimatorImpl",
+          "WorkPackage, DependencyEdge, ExecutionGraph, ExecutionWave, PlanEstimate (Pydantic models)"
+        ],
+        "data_produces": "ExecutionGraph (DAG of work packages with waves and cost estimates)",
+        "depends_on": ["hscraper.intelligence.mission.models"],
+        "coupling": "Coupled — consumes MissionAnalysis to produce execution plans"
+      },
+      "intelligence.capabilities": {
+        "purpose": "Persistent registry of all system capabilities with CAP-ID assignment, ownership, status, interfaces, dependencies, and lifecycle management.",
+        "key_classes_functions": [
+          "CapabilityRegistrar (ABC), CapabilityRegistryImpl",
+          "CapabilityRecord, CapabilityRegistry, CapabilityStatus, CertificationLevel, RuntimeCategory (Pydantic models)"
+        ],
+        "data_produces": "CapabilityRegistry (persistent store of all capabilities); RegistryLookupResult",
+        "depends_on": ["hscraper.governance.runtime_boundary.models (RBEP-0001 categories)"],
+        "coupling": "Standalone capability — consumed by Decision Engine for capability awareness"
+      },
+      "intelligence.extraction": {
+        "purpose": "L5 Understanding layer providing spaCy-based Named Entity Recognition (10 entity types) with regex fallback and dependency-parsing-based relationship extraction.",
+        "key_classes_functions": [
+          "NEREngine: spaCy-based named entity recognition",
+          "RelationshipExtractor: dependency parsing for entity relationships",
+          "Entity, EntityType, ExtractionResult, Relationship, RelationshipType (Pydantic models)",
+          "ContentClassifier, KeywordClassifier"
+        ],
+        "data_produces": "ExtractionResult (entities with type, position, confidence); RelationshipExtractionResult (entity pairs with relationship type)",
+        "depends_on": ["spaCy"],
+        "coupling": "Standalone capability — feeds into pipeline.py and knowledge_graph"
+      },
+      "intelligence.knowledge_graph": {
+        "purpose": "Fully typed Pydantic knowledge graph with nodes, directed edges, integrity validation, merge/deduplication, and evidence citations for every assertion.",
+        "key_classes_functions": [
+          "KnowledgeGraphEngine: add node/edge, search, merge, serialize, validate, export, integrity check",
+          "KnowledgeNode, KnowledgeEdge, KnowledgeGraph, EntityType, RelationshipType, IntegrityReport, MergeRecord, DanglingReference (Pydantic models)"
+        ],
+        "data_produces": "KnowledgeGraph with typed nodes and edges; IntegrityReport; MergeRecord lineage",
+        "depends_on": ["pydantic"],
+        "coupling": "Standalone capability — central data structure consumed by all RSN-0001 intelligence engines"
+      },
+      "intelligence.gap_analysis": {
+        "purpose": "Queries a KnowledgeGraph to identify intelligence gaps: unknown entities, missing relationships, sparse regions, low-confidence findings, missing financials/executives/subsidiaries.",
+        "key_classes_functions": [
+          "GapAnalyzer (ABC), GapAnalysisEngine",
+          "GapFinding, GapReport, GapType, GapSeverity (Pydantic models)"
+        ],
+        "data_produces": "GapReport with priority-ranked GapFinding entries",
+        "depends_on": ["hscraper.intelligence.knowledge_graph.models"],
+        "coupling": "Coupled — consumes KnowledgeGraph; part of reasoning_pipeline"
+      },
+      "intelligence.strategic": {
+        "purpose": "Executive analysis across 10 strategic dimensions (risks, opportunities, supply chain, competitive threats, market positioning, growth indicators, etc.) with evidence citations.",
+        "key_classes_functions": [
+          "StrategicAnalyzer (ABC), StrategicIntelligenceEngine",
+          "StrategicDimension (10 dimensions), RiskAssessment, Opportunity, StrategicReport (Pydantic models)"
+        ],
+        "data_produces": "StrategicReport with risks, opportunities, and executive summary",
+        "depends_on": ["hscraper.intelligence.knowledge_graph.models"],
+        "coupling": "Coupled — consumes KnowledgeGraph; part of reasoning_pipeline"
+      },
+      "intelligence.temporal": {
+        "purpose": "Temporal intelligence detecting changes over time: new/removed entities, leadership changes, financial trends, relationship evolution, technology adoption, corporate events from KnowledgeGraph snapshots.",
+        "key_classes_functions": [
+          "TemporalAnalyzer (ABC), TemporalIntelligenceEngine",
+          "ChangeType, TemporalEvent, TimelineEntry, TrendReport (Pydantic models)"
+        ],
+        "data_produces": "TrendReport with TimelineEntry sequence; TemporalEvent records",
+        "depends_on": ["hscraper.intelligence.knowledge_graph.models"],
+        "coupling": "Coupled — consumes KnowledgeGraph snapshots; part of reasoning_pipeline"
+      },
+      "intelligence.evidence": {
+        "purpose": "Validates every knowledge graph assertion is backed by traceable evidence, detecting unsupported, weak, conflicting, and duplicate evidence with coverage metrics.",
+        "key_classes_functions": [
+          "EvidenceValidator: validates graph assertions, detects conflicts",
+          "EvidenceQuality, EvidenceAssessment, ValidationReport, ConflictReport, ConflictType (Pydantic models)"
+        ],
+        "data_produces": "ValidationReport (per-assertion quality, conflicts, coverage metrics)",
+        "depends_on": ["hscraper.intelligence.knowledge_graph.models"],
+        "coupling": "Coupled — consumes KnowledgeGraph; part of reasoning_pipeline"
+      },
+      "intelligence.resolution": {
+        "purpose": "Entity resolution bridging NER extraction to KG population by deduplicating aliases into canonical entities using 6 strategies (exact, ticker, fuzzy, prefix, suffix-strip, acronym).",
+        "key_classes_functions": [
+          "EntityResolver: multi-strategy matching with Fortune 100 gazetteer",
+          "CanonicalEntity, AliasMapping, ResolutionResult, ResolutionStats (Pydantic models)"
+        ],
+        "data_produces": "ResolutionResult (canonical entity mappings for aliases)",
+        "depends_on": ["difflib"],
+        "coupling": "Standalone capability — consumes NER output, feeds knowledge graph"
+      },
+      "intelligence.quality": {
+        "purpose": "Continuous quality measurement providing QualityDashboard (precision, recall, graph density, connectivity, latency, throughput, A-F grading) and 10-dimension weighted Intelligence Scoring Framework.",
+        "key_classes_functions": [
+          "QualityDashboard: assess_pipeline_result(), generate_report()",
+          "IntelligenceScorer: score_reasoning_result()",
+          "QualityMetrics, QualityReport, QualityBaseline, IntelligenceScore, ScoringDimension, DimensionScore (Pydantic models)"
+        ],
+        "data_produces": "QualityReport with A-F grade; IntelligenceScore with 10 dimension scores",
+        "depends_on": ["hscraper.intelligence.knowledge_graph.models", "hscraper.intelligence.reasoning_pipeline (ReasoningResult)"],
+        "coupling": "Coupled — consumes PipelineResult and ReasoningResult for scoring"
+      },
+      "intelligence.reliability": {
+        "purpose": "Production reliability certification suite stress-testing the platform under large documents, slow sites, partial failures, concurrency, and memory stability at GOLD/SILVER/BRONZE/NONE levels.",
+        "key_classes_functions": [
+          "ReliabilityTester: run_full_certification()",
+          "CertificateLevel, ReliabilityReport, StressTestConfig, StressTestResult, ResourceMetrics (Pydantic models)"
+        ],
+        "data_produces": "ReliabilityReport with CertificateLevel and per-test StressTestResult",
+        "depends_on": ["hscraper.acquisition.drivers"],
+        "coupling": "Standalone capability — testing tool, not part of production pipeline"
+      },
+      "intelligence.repository": {
+        "purpose": "Codebase introspection scanning the hscraper package tree, building module graphs, detecting dependencies and duplicates, and constructing architecture maps.",
+        "key_classes_functions": [
+          "RepositoryScannerImpl, ModuleIndexerImpl, DependencyDiscovererImpl, DuplicateDetectorImpl",
+          "ModuleGraph, ModuleInfo, DependencyEdge, DuplicateReport, ArchitectureMap, RepositoryScanResult (Pydantic models)"
+        ],
+        "data_produces": "RepositoryScanResult (module graph, dependency edges, duplicates, architecture map)",
+        "depends_on": ["hscraper.intelligence.repository.models"],
+        "coupling": "Standalone capability — development/governance tool"
+      },
+      "intelligence.pipeline": {
+        "purpose": "End-to-end intelligence pipeline wiring CrawlerEngine→Classifier→NEREngine→RelationshipExtractor→KnowledgeGraphEngine into a complete NLP-to-KG flow.",
+        "key_classes_functions": [
+          "IntelligencePipeline: orchestrates full extraction pipeline",
+          "PipelineResult (Pydantic model with timing and entity/relationship counts)"
+        ],
+        "data_produces": "PipelineResult (entities, relationships, knowledge graph, classification, timing)",
+        "depends_on": ["hscraper.acquisition.crawler", "hscraper.intelligence.extraction", "hscraper.intelligence.knowledge_graph"],
+        "coupling": "Highly coupled — orchestrates acquisition + extraction + knowledge graph"
+      },
+      "intelligence.reasoning_pipeline": {
+        "purpose": "RSN-0001 analytical reasoning chain conductor that wires all 10 intelligence engines (Evidence→Contradiction→Confidence→Gap→Strategic→Temporal→Hypothesis→Explainability→Scoring→Planning) over a KnowledgeGraph.",
+        "key_classes_functions": [
+          "ReasoningPipeline: full 10-stage reasoning chain",
+          "ReasoningResult (Pydantic model with all engine outputs)"
+        ],
+        "data_produces": "ReasoningResult (validated evidence, gaps, strategic report, trends, hypotheses, explanations, quality scores, mission recommendations)",
+        "depends_on": ["hscraper.intelligence.evidence", "hscraper.intelligence.gap_analysis", "hscraper.intelligence.strategic", "hscraper.intelligence.temporal", "hscraper.intelligence.quality", "hscraper.intelligence.knowledge_graph"],
+        "coupling": "Highly coupled — orchestrates all RSN-0001 intelligence engines as a single chain"
+      },
+      "intelligence.dossier": {
+        "purpose": "Converts ReasoningResult into a board-level ExecutiveDossier with markdown rendering, evidence citations, risk assessments, and strategic opportunities in McKinsey-style format.",
+        "key_classes_functions": [
+          "ExecutiveDossier, DossierSection, DossierGenerator: generate(), to_markdown(), to_dict()"
+        ],
+        "data_produces": "ExecutiveDossier (full markdown report with sections, citations, risk matrices)",
+        "depends_on": ["hscraper.intelligence.reasoning_pipeline (ReasoningResult)"],
+        "coupling": "Coupled — consumes ReasoningResult to produce executive deliverables"
+      },
+      "intelligence.governance": {
+        "purpose": "Stub package for intelligence governance (placeholder, no implementation).",
+        "key_classes_functions": [],
+        "data_produces": "None",
+        "depends_on": [],
+        "coupling": "Standalone stub — placeholder"
+      },
+      "intelligence.benchmarks": {
+        "purpose": "Benchmark models for measuring intelligence pipeline performance (data models only).",
+        "key_classes_functions": ["BenchmarkRun, BenchmarkSuite, BenchmarkMetric (models)"],
+        "data_produces": "Benchmark configuration and results models",
+        "depends_on": [],
+        "coupling": "Standalone capability — benchmarking tool"
+      }
+    },
+    "platform": {
+      "platform.memory": {
+        "purpose": "Append-only persistent knowledge store with relationship graph supporting tag-based indexing, temporal queries, importance scoring, soft deletion, and point-in-time snapshots for all subsystems.",
+        "key_classes_functions": [
+          "PlatformMemory (ABC): remember(), recall(), forget(), get_history(), relate(), find_related(), snapshot(), persist(), restore()",
+          "PlatformMemoryImpl: JSON persistence to /data/cache/hscraper-platform/memory/",
+          "MemoryType, MemoryRecord, MemoryRelationship, RelationshipGraph, TemporalQuery, MemorySnapshot (Pydantic models)"
+        ],
+        "data_produces": "MemoryRecord (append-only), MemoryRelationship (typed weighted edges), MemorySnapshot (point-in-time state)",
+        "depends_on": ["hscraper.platform.memory.models"],
+        "coupling": "Standalone infrastructure — consumed by all subsystems for audit/logging; no upstream H-Scraper dependencies"
+      },
+      "platform.events": {
+        "purpose": "Enterprise Event Bus — the central nervous system providing typed event publication/subscription, priority-based delivery, correlation ID tracing, dead-letter queue with retry, and event replay for state reconstruction.",
+        "key_classes_functions": [
+          "EventBus (ABC): publish(), subscribe(), unsubscribe(), get_event(), get_events_by_correlation(), get_dead_letter_events(), requeue_dead_letter(), replay()",
+          "EventBusImpl: in-memory event bus",
+          "EventCategory, EventPriority, PlatformEvent, EventEnvelope, EventSubscription, EventStatus (Pydantic models)"
+        ],
+        "data_produces": "EventEnvelope (typed event with correlation ID, priority, timestamp, status); dead-letter queue",
+        "depends_on": ["hscraper.platform.events.models"],
+        "coupling": "Standalone infrastructure — central communication backbone; subsystems publish/subscribe through it"
+      },
+      "platform.messaging": {
+        "purpose": "Communication Fabric providing command-response, query-response, and notification messaging patterns with topic routing (wildcards), delivery guarantees, retry, and async streaming.",
+        "key_classes_functions": [
+          "MessageBus (ABC): send(), send_and_wait(), query(), subscribe(), unsubscribe(), stream(), close()",
+          "MessageBusImpl: in-memory topic router",
+          "Message, MessageEnvelope, MessageType, DeliveryGuarantee, CommandResponse, QueryResult (Pydantic models)"
+        ],
+        "data_produces": "CommandResponse, QueryResult, routed Messages with correlation-based replies",
+        "depends_on": ["hscraper.platform.messaging.models"],
+        "coupling": "Standalone infrastructure — inter-subsystem communication layer; no business domain coupling"
+      },
+      "platform.state": {
+        "purpose": "Platform State Manager providing versioned snapshots, rollback, JSON diff, and SHA-256 checksums for 7 platform state domains (MISSION, CAPABILITY, TARGET, EXECUTION, RESOURCE, RECOVERY, KNOWLEDGE).",
+        "key_classes_functions": [
+          "StateManager (ABC): snapshot(), rollback(), diff(), verify()",
+          "StateManagerImpl",
+          "PlatformState, StateDomain, StateVersion, StateSnapshot, StateSummary, StateChange (Pydantic models)"
+        ],
+        "data_produces": "StateSnapshot (versioned), StateChange records, SHA-256 checksum verification",
+        "depends_on": ["hscraper.platform.state.models"],
+        "coupling": "Standalone infrastructure — persistence and rollback for platform state"
+      },
+      "platform.coordination": {
+        "purpose": "Cross-package synchronization engine providing distributed locks, execution barriers, deadlock detection, and mission phase synchronization.",
+        "key_classes_functions": [
+          "CoordinationEngine (ABC): acquire_lock(), release_lock(), create_barrier(), wait_barrier(), detect_deadlocks(), sync_phase()",
+          "CoordinationEngineImpl",
+          "DistributedLock, ExecutionBarrier, CoordinationContext, LockType, BarrierType, MissionPhase, PhaseStatus (Pydantic models)"
+        ],
+        "data_produces": "DistributedLock grants, Barrier synchronization events, deadlock reports",
+        "depends_on": ["hscraper.platform.coordination.models"],
+        "coupling": "Standalone infrastructure — consumed by orchestrator and parallel planner for distributed coordination"
+      },
+      "platform.telemetry": {
+        "purpose": "Real-time platform observability using Welford's algorithm for mean/variance, reservoir sampling for percentile estimation (p50/p95/p99), linear regression trend detection, circular buffers, and periodic snapshot persistence.",
+        "key_classes_functions": [
+          "TelemetryEngine (ABC): record(), get_aggregate(), detect_trend(), generate_report(), snapshot(), dashboard()",
+          "TelemetryEngineImpl",
+          "MetricDomain, MetricUnit, TelemetryMetric, MetricAggregate, TrendReport, DashboardData, TelemetrySnapshot (Pydantic models)"
+        ],
+        "data_produces": "MetricAggregate (mean, variance, min, max, percentile estimates), TrendReport (IMPROVING/STABLE/DECLINING), DashboardData",
+        "depends_on": ["hscraper.platform.telemetry.models"],
+        "coupling": "Standalone infrastructure — consumes metrics from acquisition monitoring and other subsystems"
+      }
+    },
+    "governance": {
+      "governance.runtime_boundary": {
+        "purpose": "RBEP-0001 Runtime Boundary Enforcement Protocol implementing a 2-gate decision tree that classifies every capability into 9 categories and determines whether it must live as a Hermes Skill or H-Scraper Module.",
+        "key_classes_functions": [
+          "RuntimeBoundaryEngine (ABC): classify(), validate_placement(), detect_violations()",
+          "RBEPEngine: concrete engine with full decision tree",
+          "CapabilityCategory (9 categories), BoundaryDecision, ClassificationResult, RBEPGateResult, ViolationRecord, ViolationSeverity (Pydantic models)"
+        ],
+        "data_produces": "ClassificationResult (boundary decision, gate results, warnings); ViolationRecord list",
+        "depends_on": ["hscraper.shared.models.pipeline_models (Evidence, RiskLevel)"],
+        "coupling": "Standalone governance tool — enforces architecture boundaries between Hermes and H-Scraper"
+      },
+      "governance.dependency_governance": {
+        "purpose": "Stub package for dependency governance (placeholder, no implementation).",
+        "key_classes_functions": [],
+        "data_produces": "None",
+        "depends_on": [],
+        "coupling": "Standalone stub"
+      },
+      "governance.governance_validation": {
+        "purpose": "Stub package for governance validation (placeholder, no implementation).",
+        "key_classes_functions": [],
+        "data_produces": "None",
+        "depends_on": [],
+        "coupling": "Standalone stub"
+      }
+    },
+    "engines": {
+      "engines.scraping_strategy": {
+        "purpose": "Stub package for Scraping Strategy Engine (placeholder).",
+        "key_classes_functions": [],
+        "data_produces": "None",
+        "depends_on": [],
+        "coupling": "Standalone stub"
+      },
+      "engines.execution_engine": {
+        "purpose": "Stub package for Execution Engine (placeholder).",
+        "key_classes_functions": [],
+        "data_produces": "None",
+        "depends_on": [],
+        "coupling": "Standalone stub"
+      },
+      "engines.capability_protocol": {
+        "purpose": "Stub package for Capability Protocol (placeholder).",
+        "key_classes_functions": [],
+        "data_produces": "None",
+        "depends_on": [],
+        "coupling": "Standalone stub"
+      },
+      "engines.resilient_acquisition": {
+        "purpose": "Stub package for Resilient Acquisition Engine (placeholder).",
+        "key_classes_functions": [],
+        "data_produces": "None",
+        "depends_on": [],
+        "coupling": "Standalone stub"
+      },
+      "engines.knowledge_intelligence": {
+        "purpose": "Stub package for Knowledge Intelligence Engine (placeholder).",
+        "key_classes_functions": [],
+        "data_produces": "None",
+        "depends_on": [],
+        "coupling": "Standalone stub"
+      },
+      "engines.site_intelligence": {
+        "purpose": "Stub package for Site Intelligence Engine (placeholder).",
+        "key_classes_functions": [],
+        "data_produces": "None",
+        "depends_on": [],
+        "coupling": "Standalone stub"
+      },
+      "engines.public_resource_discovery": {
+        "purpose": "Stub package for Public Resource Discovery Engine (placeholder).",
+        "key_classes_functions": [],
+        "data_produces": "None",
+        "depends_on": [],
+        "coupling": "Standalone stub"
+      },
+      "engines.data_quality": {
+        "purpose": "Stub package for Data Quality Engine (placeholder).",
+        "key_classes_functions": [],
+        "data_produces": "None",
+        "depends_on": [],
+        "coupling": "Standalone stub"
+      }
+    },
+    "enterprise": {
+      "enterprise.evidence_intelligence": {
+        "purpose": "Unified Evidence Parser (ERS-0001 Team 1) that discovers, parses, and validates evidence artifacts from git history, test reports, coverage data, build logs, source code, runtime metrics, and certification claims into a UnifiedEvidence model.",
+        "key_classes_functions": [
+          "EvidenceParser (ABC): can_parse(), parse()",
+          "EvidenceIntelligenceEngine: discover(), parse_all(), validate(), build_unified_evidence()",
+          "UnifiedEvidence, EvidencePackage, GitEvidence, TestEvidence, CoverageEvidence, BuildEvidence, SourceEvidence, RuntimeEvidence, PerformanceEvidence, CertEvidence, ManifestEvidence (Pydantic models)"
+        ],
+        "data_produces": "UnifiedEvidence (aggregated all evidence types with parse results and validation)",
+        "depends_on": ["hscraper.enterprise.evidence_intelligence.models"],
+        "coupling": "Standalone capability — consumed by business_intelligence and presentations"
+      },
+      "enterprise.business_intelligence": {
+        "purpose": "Business Value Calculator (ERS-0001 Team 2) transforming UnifiedEvidence into BusinessValueReport with development, business, and strategic metrics, before/after comparisons, and ROI analysis.",
+        "key_classes_functions": [
+          "BusinessIntelligenceAnalyzer (ABC): analyze_evidence(), compute_development_metrics(), compute_business_metrics(), compute_strategic_metrics(), generate_before_after(), compute_roi()",
+          "BusinessIntelligenceEngine",
+          "BusinessMetric, BusinessValueReport, BeforeAfter, ROIAnalysis, MetricCategory (Pydantic models)"
+        ],
+        "data_produces": "BusinessValueReport (categorized metrics, before/after comparisons, ROI with payback and 5-year projection)",
+        "depends_on": ["hscraper.enterprise.evidence_intelligence.models (UnifiedEvidence)"],
+        "coupling": "Coupled — consumes UnifiedEvidence from evidence_intelligence"
+      },
+      "enterprise.visual_analytics": {
+        "purpose": "Professional chart generator (ERS-0001 Team 7) producing KPI dashboards, capability radars, before/after charts, heatmaps, timelines, and executive scorecards using matplotlib server-side rendering.",
+        "key_classes_functions": [
+          "VisualAnalyticsEngine",
+          "ChartConfig, ChartType, DashboardConfig (Pydantic models)"
+        ],
+        "data_produces": "Matplotlib chart images (PNG) and DashboardConfig specifications",
+        "depends_on": ["matplotlib"],
+        "coupling": "Standalone capability — consumed by reporting and presentations"
+      },
+      "enterprise.presentations": {
+        "purpose": "Auto-generates professional PowerPoint decks from evidence and business value reports (ERS-0001 Team 6).",
+        "key_classes_functions": [
+          "PresentationGenerator: generate()"
+        ],
+        "data_produces": "PowerPoint (.pptx) presentation files",
+        "depends_on": ["python-pptx"],
+        "coupling": "Standalone capability — consumes enterprise evidence and business intelligence outputs"
+      },
+      "enterprise.reporting": {
+        "purpose": "Enterprise reporting module generating structured reports from evidence and business intelligence data.",
+        "key_classes_functions": [
+          "reporting.py (reporting functions)"
+        ],
+        "data_produces": "Structured report data",
+        "depends_on": ["hscraper.enterprise.business_intelligence", "hscraper.enterprise.evidence_intelligence"],
+        "coupling": "Coupled — aggregates enterprise outputs"
+      }
+    },
+    "shared": {
+      "shared.models": {
+        "purpose": "Certified frozen pipeline data models (8 pipeline stages: SIR→PRDR→SEP→ERP→CPN→RED→DQR→KPO) plus shared enums (AcquisitionStrategy, ConfidenceLevel, RiskLevel, ProviderType, WAFProvider, CDNProvider, etc.).",
+        "key_classes_functions": [
+          "AcquisitionStrategy (S1-S11 enum), ConfidenceLevel, RiskLevel, ProviderType, Evidence, AuditEntry, TaskState (Pydantic models)",
+          "protection_enums: WAFProvider, CDNProvider, CaptchaType, AuthType"
+        ],
+        "data_produces": "Shared type definitions consumed across the entire platform",
+        "depends_on": [],
+        "coupling": "Foundation — consumed by virtually every other package; has zero upstream dependencies"
+      },
+      "shared.security": {
+        "purpose": "Security subsystem providing authentication (auth.py), RBAC (rbac.py), cryptography (crypto.py), audit logging (audit.py, audit_mapper.py), PII detection (pii_detector.py), secret rotation (secret_rotation.py), and smart approval configuration (approval_config.py).",
+        "key_classes_functions": [
+          "pii_detector.py: PII detection engine",
+          "secret_rotation.py: automated secret rotation",
+          "approval_config.py: smart approval configuration",
+          "auth.py: authentication module",
+          "rbac.py: role-based access control",
+          "crypto.py: cryptographic utilities",
+          "audit.py, audit_mapper.py: audit logging"
+        ],
+        "data_produces": "PII detection results, rotated secrets, approval decisions, audit logs",
+        "depends_on": [],
+        "coupling": "Standalone infrastructure — security layer consumed platform-wide"
+      },
+      "shared.events": {
+        "purpose": "Shared event system providing event bus, contracts, idempotency handling, and routing for cross-cutting event-driven communication.",
+        "key_classes_functions": [
+          "bus.py: event bus implementation",
+          "contracts.py: event contracts",
+          "idempotency.py: idempotency handling",
+          "router.py: event routing"
+        ],
+        "data_produces": "Event routing and delivery; idempotency keys",
+        "depends_on": [],
+        "coupling": "Standalone infrastructure — shared event utilities"
+      },
+      "shared.config": {
+        "purpose": "Configuration management providing feature flags, YAML/JSON config loading, secrets management, and validation.",
+        "key_classes_functions": [
+          "loader.py: config loading",
+          "feature_flags.py: feature flag management",
+          "secrets.py: secrets management",
+          "validators.py: config validation"
+        ],
+        "data_produces": "Configuration objects, feature flag states, validated secrets",
+        "depends_on": [],
+        "coupling": "Standalone infrastructure"
+      },
+      "shared.db": {
+        "purpose": "Database layer providing base models, SQLAlchemy engine, session management, and migration support.",
+        "key_classes_functions": [
+          "base.py: SQLAlchemy declarative base",
+          "engine.py: database engine creation",
+          "session.py: session management",
+          "migrations.py: migration support"
+        ],
+        "data_produces": "Database connections, sessions, migration state",
+        "depends_on": ["SQLAlchemy"],
+        "coupling": "Standalone infrastructure"
+      },
+      "shared.logging": {
+        "purpose": "Structured logging framework for the platform.",
+        "key_classes_functions": ["logger.py: structured logger"],
+        "data_produces": "Structured log entries",
+        "depends_on": [],
+        "coupling": "Standalone infrastructure"
+      },
+      "shared.metrics": {
+        "purpose": "Metrics collection framework for platform-wide instrumentation.",
+        "key_classes_functions": ["collector.py: metrics collector"],
+        "data_produces": "Aggregated metric data",
+        "depends_on": [],
+        "coupling": "Standalone infrastructure"
+      },
+      "shared.tracing": {
+        "purpose": "Distributed tracing with health checks and tracer infrastructure.",
+        "key_classes_functions": [
+          "tracer.py: distributed tracing",
+          "health.py: health check endpoint"
+        ],
+        "data_produces": "Trace spans, health check responses",
+        "depends_on": [],
+        "coupling": "Standalone infrastructure"
+      },
+      "shared.cache": {
+        "purpose": "Caching layer for platform-wide data caching.",
+        "key_classes_functions": ["(stub — init only)"],
+        "data_produces": "Cached data",
+        "depends_on": [],
+        "coupling": "Standalone stub"
+      },
+      "shared.queue": {
+        "purpose": "Queue infrastructure for asynchronous task processing.",
+        "key_classes_functions": ["(stub — init only)"],
+        "data_produces": "Queued tasks",
+        "depends_on": [],
+        "coupling": "Standalone stub"
+      },
+      "shared.utils": {
+        "purpose": "Shared utility functions.",
+        "key_classes_functions": ["(stub — init only)"],
+        "data_produces": "Utility functions",
+        "depends_on": [],
+        "coupling": "Standalone stub"
+      }
+    },
+    "providers": {
+      "providers.browser_provider": {
+        "purpose": "Multi-backend acquisition provider with automatic 3-stage fallback chain (Direct HTTP→curl_cffi TLS emulation→Playwright browser) and 6 Chrome/Firefox TLS fingerprint profiles for Cloudflare bypass.",
+        "key_classes_functions": [
+          "BrowserProvider: fetch() with automatic fallback",
+          "BrowserProviderConfig, BrowserResult, FallbackStage, TLSFingerprint",
+          "curl_cffi TLS fingerprint emulation (Chrome 110/116/120/124/131, Firefox 102/110)"
+        ],
+        "data_produces": "BrowserResult (content, status, stage_used, timing, fallback path)",
+        "depends_on": ["httpx", "curl_cffi", "playwright"],
+        "coupling": "Standalone capability — consumed by anti_block and crawler for resilient acquisition"
+      }
+    },
+    "quality": {
+      "quality.qa_engine": {
+        "purpose": "Stub package for QA Engine (placeholder).",
+        "key_classes_functions": [],
+        "data_produces": "None",
+        "depends_on": [],
+        "coupling": "Standalone stub"
+      }
+    }
+  },
+  "architecture_summary": {
+    "fully_implemented_packages": 38,
+    "stub_packages": 10,
+    "stub_packages_list": [
+      "engines.scraping_strategy",
+      "engines.execution_engine",
+      "engines.capability_protocol",
+      "engines.resilient_acquisition",
+      "engines.knowledge_intelligence",
+      "engines.site_intelligence",
+      "engines.public_resource_discovery",
+      "engines.data_quality",
+      "governance.dependency_governance",
+      "governance.governance_validation"
+    ],
+    "layer_distribution": {
+      "L4_Acquisition": ["acquisition.drivers", "acquisition.strategy", "acquisition.orchestrator", "acquisition.evidence", "acquisition.monitoring", "acquisition.recovery", "acquisition.crawler", "acquisition.anti_block", "acquisition.connectors"],
+      "L5_Understanding": ["intelligence.extraction", "intelligence.resolution"],
+      "L6_Intelligence": ["intelligence.decision", "intelligence.world_model", "intelligence.mission", "intelligence.planning", "intelligence.capabilities", "intelligence.knowledge_graph", "intelligence.gap_analysis", "intelligence.strategic", "intelligence.temporal", "intelligence.evidence", "intelligence.quality", "intelligence.reliability", "intelligence.repository", "intelligence.pipeline", "intelligence.reasoning_pipeline", "intelligence.dossier", "intelligence.governance", "intelligence.benchmarks"],
+      "L7_Platform": ["platform.memory", "platform.events", "platform.messaging", "platform.state", "platform.coordination", "platform.telemetry"],
+      "L8_Governance": ["governance.runtime_boundary"],
+      "Enterprise": ["enterprise.evidence_intelligence", "enterprise.business_intelligence", "enterprise.visual_analytics", "enterprise.presentations", "enterprise.reporting"],
+      "Shared_Infra": ["shared.models", "shared.security", "shared.events", "shared.config", "shared.db", "shared.logging", "shared.metrics", "shared.tracing"],
+      "Providers": ["providers.browser_provider"]
+    },
+    "critical_integration_points": [
+      "DecisionEngine → AdaptiveStrategyEngine: DecisionResult feeds strategy selection",
+      "AdaptiveStrategyEngine → AcquisitionDrivers: Strategy selection routes to driver pool",
+      "AcquisitionOrchestrator → (Strategy, Drivers, Recovery, Evidence, Monitoring): Central execution hub",
+      "World Model → DecisionContext: Target intelligence feeds decision-making",
+      "KnowledgeGraph → All RSN-0001 engines: Central data structure for intelligence analysis",
+      "ReasoningPipeline → Dossier: Reasoning results converted to executive deliverables",
+      "Platform Events/Messaging → All subsystems: Decoupled communication backbone",
+      "RBEPEngine → Capability Registry: Governance boundary enforcement"
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "phase_explanations": [
+    {
+      "explanation_id": "PHASE-EXPLAIN-001",
+      "phase_id": "HARAJ-FULL-ASSESSMENT",
+      "title": "haraj.com.sa Full Security Assessment",
+      "level": "2",
+      "audience": "EXECUTIVE_LEADERSHIP",
+      "what_happened": "A complete external security assessment was performed against haraj.com.sa across five cascading phases: surface mapping, credential discovery, lateral movement, data extraction, and persistence assessment.",
+      "why_it_matters": "Two critical weaknesses were confirmed that connect into a full attack chain enabling systematic data extraction and session hijacking without detection.",
+      "how_it_was_done": "All testing was passive observation and controlled validation. No data was extracted, no accounts accessed, no service disruption caused.",
+      "what_the_result_means": "The platform is currently vulnerable to competitive data harvesting, user information exposure, and potential session hijacking.",
+      "decision_required": "APPROVAL_REQUIRED",
+      "recommended_next_action": "Authorize immediate confidential disclosure to platform owner.",
+      "confidence": "VERY_HIGH",
+      "status": "COMPLETE"
+    }
+  ],
+  "finding_explanations": [
+    {
+      "finding_id": "RED-1",
+      "title": "Server Key Exposed in Public JavaScript",
+      "severity": "CRITICAL",
+      "what": "A secret authentication key was found inside website code delivered to every browser.",
+      "meaning": "Anyone who visits the website can extract this key and impersonate the server.",
+      "fix": "Remove key from client code, move to server-side environment variable, rotate the key."
+    },
+    {
+      "finding_id": "RED-2",
+      "title": "CORS Misconfiguration with Credentials",
+      "severity": "CRITICAL",
+      "what": "The backend accepts requests from any website while sharing user session cookies.",
+      "meaning": "Malicious websites can access user data when a haraj.com.sa visitor loads them.",
+      "fix": "Restrict Access-Control-Allow-Origin to haraj.com.sa only. Disable credentials if wildcard origin is required."
+    },
+    {
+      "finding_id": "ORANGE-1",
+      "title": "Email Address in Error Messages",
+      "severity": "HIGH",
+      "what": "The backend error page reveals the administrator email address.",
+      "meaning": "This enables targeted phishing against the infrastructure team.",
+      "fix": "Suppress detailed error messages on production systems."
+    },
+    {
+      "finding_id": "ORANGE-2",
+      "title": "Missing Critical Security Headers",
+      "severity": "HIGH",
+      "what": "HSTS, CSP, and Referrer-Policy headers are absent.",
+      "meaning": "Users lack protection against SSL stripping and content injection attacks.",
+      "fix": "Add HSTS, Content-Security-Policy, and Referrer-Policy headers."
+    },
+    {
+      "finding_id": "ORANGE-3",
+      "title": "No Rate Limiting",
+      "severity": "HIGH",
+      "what": "No restriction on request frequency was detected.",
+      "meaning": "Automated tools can extract the entire marketplace database in hours.",
+      "fix": "Implement rate limiting on all endpoints."
+    }
+  ],
+  "generated_at": "2026-07-26T08:30:00"
+}

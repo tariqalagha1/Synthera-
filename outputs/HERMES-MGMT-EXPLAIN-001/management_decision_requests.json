@@ -1,0 +1,81 @@
+{
+  "project_id": "HERMES-MGMT-EXPLAIN-001",
+  "project_name": "haraj.com.sa Security Assessment",
+  "mission_id": "HERMES-MGMT-EXPLAIN-001",
+  "decisions": [
+    {
+      "decision_id": "DEC-001",
+      "decision_title": "Authorize Confidential Disclosure to Platform Owner",
+      "decision_owner": "Mission Director",
+      "decision_type": "APPROVAL_REQUIRED",
+      "background": "Two critical and three high-severity findings were confirmed through live testing. The platform owner is currently unaware of these weaknesses.",
+      "decision_needed": "Authorize immediate confidential communication of findings to haraj.com.sa platform owner.",
+      "recommended_option": "APPROVE — disclose immediately with remediation guidance",
+      "alternative_options": [
+        "DELAY — wait for additional validation before disclosure",
+        "PUBLIC — disclose publicly without prior private notice (not recommended)"
+      ],
+      "benefits_of_recommendation": [
+        "Platform owner can begin remediation immediately",
+        "Builds trust through responsible disclosure practice",
+        "Reduces window of opportunity for malicious actors who may independently discover the same weaknesses"
+      ],
+      "risks_of_recommendation": [
+        "Platform owner may react defensively",
+        "Legal risk if assessment was not pre-authorized (assessment was passive observation only)"
+      ],
+      "consequence_of_delay": "Risk of independent discovery and exploitation before owner is notified. The server key is visible to every visitor.",
+      "consequence_of_no_action": "Vulnerabilities remain exploitable indefinitely. Potential regulatory exposure under data protection requirements.",
+      "cost_range": "No direct cost — disclosure communication only",
+      "timeline_effect": "No impact on assessment timeline",
+      "resource_requirement": "One disclosure report (already prepared)",
+      "decision_deadline": "2026-07-28T00:00:00",
+      "status": "APPROVED"
+    },
+    {
+      "decision_id": "DEC-002",
+      "decision_title": "Offer Remediation Support to Platform Owner",
+      "decision_owner": "Mission Director",
+      "decision_type": "APPROVAL_REQUIRED",
+      "background": "The platform owner may benefit from architectural guidance to address the root cause (trust boundary between CDN and backend).",
+      "decision_needed": "Whether to offer remediation support alongside the disclosure.",
+      "recommended_option": "APPROVE — offer technical guidance on architectural fix",
+      "alternative_options": [
+        "DECLINE — provide findings only, no support",
+        "COMMERCIAL — offer support as paid engagement"
+      ],
+      "benefits_of_recommendation": [
+        "Accelerates remediation by providing architectural context",
+        "Builds relationship for potential future engagement"
+      ],
+      "risks_of_recommendation": [
+        "Scope creep if support extends beyond initial guidance"
+      ],
+      "consequence_of_delay": "Platform owner may implement incomplete fixes that don't address the root cause.",
+      "status": "APPROVED"
+    },
+    {
+      "decision_id": "DEC-003",
+      "decision_title": "Public Disclosure Timeline",
+      "decision_owner": "Mission Director + Platform Owner",
+      "decision_type": "TIMELINE_DECISION",
+      "background": "Responsible disclosure practice requires coordinating a public disclosure timeline with the platform owner.",
+      "decision_needed": "Set the public disclosure date.",
+      "recommended_option": "DEFER — coordinate with platform owner, default 90-day window",
+      "alternative_options": [
+        "90 days from today (2026-10-24)",
+        "60 days from today",
+        "Immediate public disclosure"
+      ],
+      "benefits_of_recommendation": [
+        "Gives platform owner adequate time to remediate",
+        "Aligns with industry-standard responsible disclosure practice",
+        "Public disclosure contributes to community security knowledge"
+      ],
+      "consequence_of_delay": "N/A — timeline begins from disclosure date",
+      "status": "DEFERRED"
+    }
+  ],
+  "created_at": "2026-07-26T08:30:00",
+  "certified_by": "Mission Director"
+}

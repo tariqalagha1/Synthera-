@@ -101,18 +101,23 @@ class OrchestrationEngine:
         manifest: Any,  # MissionManifest from planning module
         specialist_map: dict[str, str] | None = None,
     ) -> dict[str, Any]:
-        """Execute a complete mission manifest.
+        """DEPRECATED: Use workflow.py as the authoritative orchestrator.
 
-        This is the primary entry point. Takes a manifest from the
-        Planning Engine and executes it across the specialist workforce.
-
-        Args:
-            manifest: MissionManifest from PlanningService
-            specialist_map: Optional domain → version overrides
-
-        Returns:
-            Execution results dict with records, artifacts, and audit trail
+        This method is blocked in production. The canonical execution path is:
+        workflow.py -> DurableCheckpointer -> RuntimeStore.
         """
+        import os, warnings
+        warnings.warn(
+            "OrchestrationEngine.execute_manifest() is DEPRECATED. "
+            "Use workflow.py with DurableCheckpointer + RuntimeStore as the canonical orchestrator.",
+            DeprecationWarning, stacklevel=2,
+        )
+        if not os.environ.get("SYNTHERA_ALLOW_LEGACY_ORCHESTRATOR"):
+            raise RuntimeError(
+                "OrchestrationEngine is RETIRED. Use workflow.py as the single "
+                "authoritative orchestrator with DurableCheckpointer + RuntimeStore."
+            )
+
         mission_id = str(getattr(manifest, 'manifest_id', hashlib.sha256(
             datetime.now(timezone.utc).isoformat().encode()
         ).hexdigest()[:16]))
