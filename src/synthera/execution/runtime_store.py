@@ -588,6 +588,17 @@ class RuntimeStore:
                 "verification_status", "acquired_at", "lineage_ref"]
         return _row_to_dict(row, cols)
 
+    def list_evidence_by_mission(self, mission_id: str) -> list[dict]:
+        """R3: List all evidence records for a mission."""
+        rows = self._execute(
+            "SELECT * FROM evidence_records WHERE mission_id = ? ORDER BY acquired_at",
+            (mission_id,)
+        ).fetchall()
+        cols = ["evidence_id", "tenant_id", "mission_id", "source_uri",
+                "content_hash", "normalized_content", "provenance_json",
+                "verification_status", "acquired_at", "lineage_ref"]
+        return [_row_to_dict(row, cols) for row in rows]
+
     # ── Committee Vote Operations ────────────────────────────────────
 
     def insert_vote(

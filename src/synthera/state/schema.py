@@ -1,6 +1,6 @@
 """Synthera State Schema — Pydantic models per 04_DATA_SCHEMA.md."""
 from __future__ import annotations
-from datetime import datetime
+from datetime import datetime, timezone
 from enum import Enum
 from typing import Any, Optional
 from uuid import UUID, uuid4
@@ -30,6 +30,8 @@ class LifecycleStage(str, Enum):
     KILL = "KILL"
     COMPLETE = "COMPLETE"
     COMPLETED = "COMPLETED"
+    BLOCKED = "BLOCKED"
+    HUMAN_REVIEW_PENDING = "HUMAN_REVIEW_PENDING"
     POST_MARKET_MONITORING = "POST_MARKET_MONITORING"
     # ── Execution ──
     QUEUED = "QUEUED"
@@ -80,6 +82,10 @@ class FailureClass(str, Enum):
 class GateResult(str, Enum):
     PASS = "PASS"
     FAIL = "FAIL"
+    HOLD = "HOLD"
+    HALT = "HALT"
+    NOT_APPLICABLE = "NOT_APPLICABLE"
+    PENDING = "PENDING"
 
 
 # ── Core Entities (04) ──
@@ -123,7 +129,7 @@ class Candidate(BaseModel):
     combination_hypothesis: str = ""
     lifecycle_state: LifecycleStage = LifecycleStage.INTAKE
     owner: str = ""
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     version: int = 1
 
 
@@ -183,7 +189,7 @@ class Decision(BaseModel):
     policy_ids: list[str] = Field(default_factory=list)
     previous_state: str = ""
     new_state: str = ""
-    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 
 # ── Persistent Workflow State (04 §2) ──
@@ -220,6 +226,10 @@ class ControlState(BaseModel):
     hold_reasons: list[str] = Field(default_factory=list)
     escalation_status: str = ""
     route_history: list[str] = Field(default_factory=list)
+    # R2: Evidence persistence tracking
+    evidence_persisted: int = 0
+    evidence_failed: int = 0
+    retrieval_queries: list[str] = Field(default_factory=list)
 
 
 class AuditState(BaseModel):
@@ -276,7 +286,7 @@ class ArtifactEnvelope(BaseModel):
     candidate_id: str = ""
     producer_team: str = ""
     producer_agent: str = ""
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     input_artifact_ids: list[str] = Field(default_factory=list)
     engine_versions: dict[str, str] = Field(default_factory=dict)
     source_references: list[str] = Field(default_factory=list)

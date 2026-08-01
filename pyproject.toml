@@ -3,6 +3,16 @@ name = "synthera"
 version = "1.0.0"
 description = "Synthera Discovery Engine — VS-0001 Core Runtime Validation"
 requires-python = ">=3.11"
+
+# ── CANONICAL PRODUCTION ENTRY POINT ──
+# Synthera has exactly ONE production entry point:
+#   from synthera.workflow import run_mission_durable
+#   result = run_mission_durable(drug_name="...", disease_name="...", db_path="...")
+# All other entry points (tests/, campaign_runner.py, top-level scripts) are
+# development, testing, or diagnostic tools — NOT production paths.
+# This is the authoritative platform contract. Do not create additional
+# production entry points without architecture review.
+
 dependencies = [
     "langgraph>=0.2.0",
     "pydantic>=2.0",
@@ -18,3 +28,15 @@ dev = [
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
+filterwarnings = [
+    "error::DeprecationWarning",
+    "error::PendingDeprecationWarning",
+    "default::ResourceWarning",
+    "ignore::UserWarning:langgraph.*",
+]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "e2e: marks tests as end-to-end tests",
+    "network: marks tests that require network access",
+]
