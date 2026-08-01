@@ -254,14 +254,35 @@ class MissionExecutionService:
             return list(self._artifacts.get(mission_id, []))
 
     def recover(self, mission_id: str, context: ExecutionContext) -> dict:
-        """Recover mission state after restart."""
+        """Recover mission state after restart. Queries DurableStore first."""
         self._validate_context(context)
-        # In production, this would query RuntimeStore for the last checkpoint
+        # Check in-memory first
         with self._lock:
             handle = self._missions.get(mission_id)
-            if handle is None:
-                return {"error": "not_found", "mission_id": mission_id}
-        return self.status(mission_id, context)
+            if handle is not None:
+                return self.status(mission_id, context)
+
+        # Try DurableStore for post-restart recovery
+        if self.db_path:
+            from synthera.interoperability.execution.durable import DurableStore
+            try:
+                store = DurableStore(self.db_path)
+                state = store.load_state(mission_id)
+                if state is not None:
+                    # Reconstitute mission in memory
+                    handle = MissionHandle(
+                        mission_id=state.mission_id,
+                        status=MissionStatus(state.status.value),
+                        submitted_at=state.submitted_at,
+                    )
+                    with self._lock:
+                        self._missions[mission_id] = handle
+                        self._artifacts[mission_id] = []
+                    return self.status(mission_id, context)
+            except Exception:
+                pass
+
+        return {"error": "not_found", "mission_id": mission_id}
 
     def stream_events(self, mission_id: str, context: ExecutionContext,
                       callback: Callable[[str, dict], None]) -> bool:
