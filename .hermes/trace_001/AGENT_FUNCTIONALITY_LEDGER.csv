@@ -1,0 +1,14 @@
+agent_num,agent_name,agent_id,domain,status,function_called,retrieval_provider,artifact_type,evidence_count,confidence,content_hash,input_artifacts
+1,Alexei — Literature Analysis,l3.scientific.literature.literature.alexei.v1,literature_analysis,PARTIAL,LiteratureAnalysisAgent.execute(),Synthera LiveDataService,literature_analysis,0,0.0,1a2a66b472763578,0
+2,Klaus — Mechanism Analysis,l3.scientific.mechanism.mechanism.klaus.v1,mechanism_analysis,PARTIAL,MechanismAnalysisAgent.execute(),Synthera LiveDataService,mechanism_analysis,0,0.0,748c4ca1a4e5e597,1
+3,Lucia — Target Identification,l3.scientific.target.target.lucia.v1,target_identification,PARTIAL,TargetIdentificationAgent.execute(),Synthera LiveDataService,target_identification,0,0.75,e3115d6f570693d4,2
+4,Ming — Pathway Mapping,l3.scientific.pathway.pathway.ming.v1,pathway_mapping,PARTIAL,PathwayMappingAgent.execute(),Synthera LiveDataService,pathway_mapping,0,0.4,d745b4d69474bf07,2
+5,Vikram — Safety Analysis,l3.scientific.safety.safety.vikram.v1,safety_analysis,PARTIAL,SafetyAnalysisAgent.execute(),Synthera LiveDataService,safety_analysis,0,0.75,811ac161979739dd,0
+6,Fatou — Ethnomedicine Mining,l3.scientific.ethnomedicine.ethno.fatou.v1,ethnomedicine_analysis,PARTIAL,EthnomedicineMiningAgent.execute(),Synthera LiveDataService,ethnomedicine_analysis,0,0.6,f9d7ae64fb80ae04,0
+7,Cheng — RWE Analysis,l3.scientific.rwe.rwe.cheng.v1,rwe_analysis,PARTIAL,RWEAnalysisAgent.execute(),Synthera LiveDataService,rwe_analysis,0,0.65,c7ab5779a8b7ca8e,0
+8,Rahim — Serendipity Discovery,l3.scientific.serendipity.serendipity.rahim.v1,serendipity_discovery,PARTIAL,SerendipityDiscoveryAgent.execute(),Synthera LiveDataService,serendipity_discovery,0,0.6,7b9984f5cee84b47,0
+9,Yuki — Omics Analysis,l3.scientific.omics.omics.yuki.v1,omics_analysis,PARTIAL,OmicsAnalysisAgent.execute(),Synthera LiveDataService,omics_analysis,0,0.6,ee7dc4737a0983af,0
+10,Priya — Biomarker Discovery,l3.scientific.biomarker.biomarker.priya.v1,biomarker_discovery,INSUFFICIENT_EVIDENCE,BiomarkerDiscoveryAgent.execute(),Synthera LiveDataService,insufficient_evidence,0,0.0,9b7c9471eabbedca,5
+11,Hakim — Clinical Evidence Grading,l3.scientific.clinical.clinical.hakim.v1,clinical_evidence_grading,PARTIAL,ClinicalEvidenceGradingAgent.execute(),Synthera LiveDataService,clinical_evidence_grading,0,0.85,c05abdc9c31c4cd5,9
+12,Nadia — Translational Assessment,l3.scientific.translational.translational.nadia.v1,translational_assessment,PARTIAL,TranslationalAssessmentAgent.execute(),Synthera LiveDataService,translational_assessment,0,0.15,8d42acbdd33b2b6a,7
+13,Charlotte — Candidate Ranking,l3.scientific.ranking.ranking.charlotte.v1,candidate_ranking,PARTIAL,CandidateRankingAgent.execute(),Synthera LiveDataService,candidate_ranking,0,0.52,cb585a49cbb50c02,12
