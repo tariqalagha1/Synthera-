@@ -28,9 +28,10 @@ class BiomarkerDiscoveryAgent:
             omics_result = LiveDataService.acquire_omics(drug_name, disease_name)
             omics_records = omics_result.records if hasattr(omics_result, 'records') else []
 
-            # Biomarker-specific literature
+            # Biomarker-specific literature via EuropePMC
             biomarker_query = f'("{drug_name}" AND "{disease_name}" AND (biomarker OR "prognostic marker" OR "diagnostic marker" OR "therapeutic monitoring"))'
-            encoded = __import__('urllib.parse').quote(biomarker_query)
+            import urllib.parse
+            encoded = urllib.parse.quote(biomarker_query)
             import urllib.request, json as _json
             url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/search?query={encoded}&resultType=core&pageSize=10&format=json"
             data = _json.loads(urllib.request.urlopen(urllib.request.Request(url), timeout=15).read())
