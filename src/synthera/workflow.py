@@ -299,6 +299,15 @@ def _run_a2a_scientific_chain(
             MechanismAnalysisAgent,
             TargetIdentificationAgent,
             PathwayMappingAgent,
+            SafetyAnalysisAgent,
+            EthnomedicineMiningAgent,
+            RWEAnalysisAgent,
+            SerendipityDiscoveryAgent,
+            OmicsAnalysisAgent,
+            BiomarkerDiscoveryAgent,
+            ClinicalEvidenceGradingAgent,
+            TranslationalAssessmentAgent,
+            CandidateRankingAgent,
         )
     except ImportError:
         return {"error": "A2A internal agents not available", "chain_complete": False}
@@ -315,20 +324,36 @@ def _run_a2a_scientific_chain(
     klaus = MechanismAnalysisAgent()
     lucia = TargetIdentificationAgent()
     ming = PathwayMappingAgent()
+    vikram = SafetyAnalysisAgent()
+    fatou = EthnomedicineMiningAgent()
+    cheng = RWEAnalysisAgent()
+    rahim = SerendipityDiscoveryAgent()
+    yuki = OmicsAnalysisAgent()
+    priya = BiomarkerDiscoveryAgent()
+    hakim = ClinicalEvidenceGradingAgent()
+    nadia = TranslationalAssessmentAgent()
+    charlotte = CandidateRankingAgent()
 
     # Pass RuntimeStore to agents for evidence persistence
     store = _runtime_store  # Module-level store set by run_mission()
     if store is not None:
-        alexei.set_runtime_store(store)
-        klaus.set_runtime_store(store)
-        lucia.set_runtime_store(store)
-        ming.set_runtime_store(store)
+        for agent in [alexei, klaus, lucia, ming, vikram, fatou, cheng, rahim, yuki, priya, hakim, nadia, charlotte]:
+            agent.set_runtime_store(store)
 
-    # Register all 4 specialists with Ruth
+    # Register all 13 specialists with Ruth
     ruth.register_specialist("literature_analysis", alexei)
     ruth.register_specialist("mechanism_analysis", klaus)
     ruth.register_specialist("target_identification", lucia)
     ruth.register_specialist("pathway_mapping", ming)
+    ruth.register_specialist("safety_analysis", vikram)
+    ruth.register_specialist("ethnomedicine_analysis", fatou)
+    ruth.register_specialist("rwe_analysis", cheng)
+    ruth.register_specialist("serendipity_discovery", rahim)
+    ruth.register_specialist("omics_analysis", yuki)
+    ruth.register_specialist("biomarker_discovery", priya)
+    ruth.register_specialist("clinical_evidence_grading", hakim)
+    ruth.register_specialist("translational_assessment", nadia)
+    ruth.register_specialist("candidate_ranking", charlotte)
 
     # Create plan
     plan = soren.create_scientific_plan(

@@ -47,20 +47,65 @@ class L2ScientificManager:
     agent_name = "Soren — Scientific Coordination Manager"
     domain = "scientific.management"
 
-    # Wave 002: full 4-domain chain
+    # Wave 003-004: 13-domain chain with dependency gates
+    # Evidence layer (parallel, no mutual dependencies)
     SCIENTIFIC_DOMAINS = [
-        "literature_analysis",
-        "mechanism_analysis",
-        "target_identification",
-        "pathway_mapping",
+        "literature_analysis",       # Alexei — no upstream
+        "mechanism_analysis",        # Klaus — needs literature
+        "target_identification",     # Lucia — needs literature + mechanism
+        "pathway_mapping",           # Ming — needs mechanism + target
+        "safety_analysis",           # Vikram — parallel evidence, no upstream
+        "ethnomedicine_analysis",    # Fatou — parallel evidence, no upstream
+        "rwe_analysis",              # Cheng — parallel evidence, no upstream
+        "serendipity_discovery",     # Rahim — parallel evidence, no upstream
+        "omics_analysis",            # Yuki — parallel evidence, no upstream
+        # GATE A — all evidence validated
+        "biomarker_discovery",       # Priya — needs omics + mechanism + target + pathway + literature
+        # GATE B — biomarker validated
+        "clinical_evidence_grading", # Hakim — needs all evidence
+        # GATE C — clinical grading validated
+        "translational_assessment",  # Nadia — needs clinical + safety + mechanism + target + pathway + biomarker + rwe
+        # GATE D — translational validated
+        "candidate_ranking",         # Charlotte — needs all domains
     ]
 
-    # Artifact dependency chain: each domain consumes the previous domain's artifact
+    # Artifact dependency chain with gate enforcement
     DOMAIN_INPUTS = {
-        "literature_analysis": [],                    # No upstream dependency
-        "mechanism_analysis": ["literature_analysis"],  # Klaus needs Alexei
-        "target_identification": ["literature_analysis", "mechanism_analysis"],  # Lucia needs both
-        "pathway_mapping": ["mechanism_analysis", "target_identification"],      # Ming needs Klaus + Lucia
+        # Core chain
+        "literature_analysis": [],
+        "mechanism_analysis": ["literature_analysis"],
+        "target_identification": ["literature_analysis", "mechanism_analysis"],
+        "pathway_mapping": ["mechanism_analysis", "target_identification"],
+        # Evidence layer (independent)
+        "safety_analysis": [],
+        "ethnomedicine_analysis": [],
+        "rwe_analysis": [],
+        "serendipity_discovery": [],
+        "omics_analysis": [],
+        # GATE A: Decision agents after all evidence
+        "biomarker_discovery": [
+            "omics_analysis", "mechanism_analysis", "target_identification",
+            "pathway_mapping", "literature_analysis",
+        ],
+        # GATE B
+        "clinical_evidence_grading": [
+            "literature_analysis", "mechanism_analysis", "target_identification",
+            "pathway_mapping", "safety_analysis", "rwe_analysis",
+            "ethnomedicine_analysis", "omics_analysis", "serendipity_discovery",
+        ],
+        # GATE C
+        "translational_assessment": [
+            "clinical_evidence_grading", "safety_analysis", "mechanism_analysis",
+            "target_identification", "pathway_mapping", "biomarker_discovery",
+            "rwe_analysis",
+        ],
+        # GATE D
+        "candidate_ranking": [
+            "literature_analysis", "mechanism_analysis", "target_identification",
+            "pathway_mapping", "safety_analysis", "rwe_analysis",
+            "ethnomedicine_analysis", "omics_analysis", "serendipity_discovery",
+            "biomarker_discovery", "clinical_evidence_grading", "translational_assessment",
+        ],
     }
 
     def __init__(self):

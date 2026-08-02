@@ -1008,3 +1008,78 @@ class LiveDataService:
             domain="Pathway", records=records,
             source_uri="https://www.ebi.ac.uk/europepmc/webservices/rest",
         )
+
+    @staticmethod
+    def acquire_safety(drug_name: str, disease_name: str) -> LiveAcquisitionResult:
+        """Acquire safety data from PubMed + ChEMBL + PubChem."""
+        records = []
+        # 1. PubMed safety-specific literature
+        try:
+            safety_query = (
+                f'("{drug_name}" AND '
+                f'(adverse OR toxicity OR "side effect" OR safety OR contraindication OR '
+                f'"drug interaction" OR hepatotoxicity OR cardiotoxicity OR nephrotoxicity))'
+            )
+            encoded = urllib.parse.quote(safety_query)
+            url = f"{EPMC_BASE}/search?query={encoded}&resultType=core&pageSize=15&format=json"
+            data = _http_get_json(url, timeout=15)
+            results_raw = (
+                data.get("resultList", {}).get("result", [])
+                if isinstance(data, dict) else []
+            )
+            for r in results_raw:
+                records.append({
+                    "pmid": r.get("pmid", ""),
+                    "title": r.get("title", ""),
+                    "abstract": _strip_html(r.get("abstractText", "")),
+                    "source_type": "PubMed_Safety",
+                    "query_drug": drug_name,
+                    "_provenance": _make_provenance(url, r),
+                })
+        except Exception:
+            pass
+
+        # 2. ChEMBL safety-relevant properties
+        try:
+            chembl = ChEMBLClient.resolve_molecule(drug_name)
+            if chembl:
+                records.append({
+                    "chembl_id": chembl["chembl_id"],
+                    "max_phase": chembl.get("max_phase"),
+                    "first_approval": chembl.get("first_approval"),
+                    "oral": chembl.get("oral"),
+                    "ro5_violations": chembl.get("ro5_violations"),
+                    "source": "ChEMBL",
+                    "source_type": "drug_properties",
+                })
+        except Exception:
+            pass
+
+        # 3. PubChem toxicity
+        try:
+            cid = PubChemClient.resolve_cid(drug_name)
+            if cid:
+                props = PubChemClient.get_properties(cid)
+                if props:
+                    records.append({
+                        "pubchem_cid": cid,
+                        "molecular_weight": props.get("MolecularWeight"),
+                        "xlogp": props.get("XLogP"),
+                        "hbd": props.get("HydrogenBondDonorCount"),
+                        "hba": props.get("HydrogenBondAcceptorCount"),
+                        "source": "PubChem",
+                        "source_type": "physicochemical_safety",
+                    })
+        except Exception:
+            pass
+
+        if not records:
+            return LiveAcquisitionResult(
+                domain="Safety", records=[],
+                source_uri="https://www.ebi.ac.uk/europepmc/webservices/rest",
+                error=f"EMPTY_RESULT: No safety data for {drug_name}",
+            )
+        return LiveAcquisitionResult(
+            domain="Safety", records=records,
+            source_uri="https://www.ebi.ac.uk/europepmc/webservices/rest",
+        )
