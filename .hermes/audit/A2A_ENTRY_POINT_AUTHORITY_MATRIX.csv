@@ -1,0 +1,15 @@
+entry_point,can_accept_scientific,creates_mission_id,calls_run_mission_durable,calls_workflow_py,persists_evidence,bypasses_governance,classification
+run_mission_durable(),YES,YES,YES,YES,YES,NO,CANONICAL_PRODUCTION
+A2ATaskBridge.submit(),YES,YES,YES (via MES),YES (via MES),YES,NO,CANONICAL_TRANSPORT_ADAPTER
+dispatch_to_agent(),YES,NO,NO,NO,NO,YES (no governance),PARALLEL_EXECUTION_PATH
+MissionExecutionService.submit(),YES,YES,YES,YES,YES,NO,CANONICAL_TRANSPORT_ADAPTER
+A2A Agent Card (via well-known),YES (advertising),NO,NO,NO,NO,YES,METADATA_ONLY
+A2A Client delegate,NO,N/A (outbound),NO,N/A,N/A,N/A,EXTERNAL_DELEGATION_PATH
+MCP tools (pubchem,literature,database,protein),YES,YES (via MES),YES (via MES),YES (via MES),YES,NO,CANONICAL_TRANSPORT_ADAPTER
+Hermes delegate_task,NO,N/A,N/A,N/A,N/A,YES (Hermes tools),UNSAFE_BYPASS (WHEN USED FOR SCIENCE)
+Hermes terminal+curl,NO,N/A,N/A,N/A,N/A,YES (Hermes tools),UNSAFE_BYPASS
+Direct workflow import (python -c),YES,NO,DEPENDS,OPTIONAL,NO,DEPENDS,DEVELOPMENT_ONLY
+test_scientific_agents.py,NO,N/A,N/A,N/A,N/A,N/A,TEST_ONLY
+test_interoperability_plane.py,NO,N/A,N/A,N/A,N/A,N/A,TEST_ONLY
+Campaign runner (synthera run),YES,YES,YES,YES,YES,NO,CANONICAL_PRODUCTION
+synthera/enterprise/scientific_agents/implementations.py Agent classes,YES (responds),NO,NO,NO,NO,YES,REGISTERED_BUT_UNUSED

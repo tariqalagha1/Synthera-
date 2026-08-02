@@ -1,0 +1,17 @@
+skill_id,advertised_name,handler_function,routes_to,agent_class,workflow_node_called,data_plane_engine_called,live_retrieval,production_persistence,classification
+therapeutic_repurposing,Therapeutic Repurposing Assessment,A2ATaskBridge.submit(),MES→run_mission_durable,N/A (full pipeline),ALL nodes,YES,YES,YES,ROUTES_TO_CANONICAL_WORKFLOW
+evidence_synthesis,Evidence Synthesis,dispatch_to_agent(),SCIENTIFIC_AGENTS→agent.analyze(),ClinicalEvidenceGradingAgent,NONE,NO,NO,NO,ROUTES_TO_HARDCODED_STUB
+candidate_prioritization,Candidate Prioritization,dispatch_to_agent(),SCIENTIFIC_AGENTS→agent.analyze(),CandidateRankingAgent,NONE,NO,NO,NO,ROUTES_TO_HARDCODED_STUB
+dossier_generation,Dossier Generation,None (full pipeline),MES→run_mission_durable,N/A,NODE_PUBLICATION,YES,YES,YES,ROUTES_TO_CANONICAL_WORKFLOW
+literature_analysis,Literature Analysis,dispatch_to_agent(),SCIENTIFIC_AGENTS→agent.analyze(),LiteratureAnalysisAgent,NONE,NO,NO,NO,ROUTES_TO_HARDCODED_STUB
+mechanism_analysis,Mechanism Analysis,dispatch_to_agent(),SCIENTIFIC_AGENTS→agent.analyze(),MechanismAnalysisAgent,NONE,NO,NO,NO,ROUTES_TO_HARDCODED_STUB
+target_identification,Target Identification,dispatch_to_agent(),SCIENTIFIC_AGENTS→agent.analyze(),TargetIdentificationAgent,NONE,NO,NO,NO,ROUTES_TO_HARDCODED_STUB
+pathway_mapping,Pathway Mapping,dispatch_to_agent(),SCIENTIFIC_AGENTS→agent.analyze(),PathwayMappingAgent,NONE,NO,NO,NO,ROUTES_TO_HARDCODED_STUB
+safety_analysis,Safety Analysis,dispatch_to_agent(),SCIENTIFIC_AGENTS→agent.analyze(),SafetyAnalysisAgent,NONE,NO,NO,NO,ROUTES_TO_HARDCODED_STUB
+ethnomedicine_mining,Ethnomedicine Mining,dispatch_to_agent(),SCIENTIFIC_AGENTS→agent.analyze(),EthnomedicineAgent,NONE,NO,NO,NO,ROUTES_TO_HARDCODED_STUB
+rwe_analysis,RWE Analysis,dispatch_to_agent(),SCIENTIFIC_AGENTS→agent.analyze(),RealWorldEvidenceAgent,NONE,NO,NO,NO,ROUTES_TO_HARDCODED_STUB
+serendipity_discovery,Serendipity Discovery,dispatch_to_agent(),SCIENTIFIC_AGENTS→agent.analyze(),SerendipityAgent,NONE,NO,NO,NO,ROUTES_TO_HARDCODED_STUB
+omics_analysis,Omics Analysis,dispatch_to_agent(),SCIENTIFIC_AGENTS→agent.analyze(),OmicsAnalysisAgent,NONE,NO,NO,NO,ROUTES_TO_HARDCODED_STUB
+biomarker_discovery,Biomarker Discovery,dispatch_to_agent(),SCIENTIFIC_AGENTS→agent.analyze(),BiomarkerDiscoveryAgent,NONE,NO,NO,NO,ROUTES_TO_HARDCODED_STUB
+clinical_evidence_grading,Clinical Evidence Grading,dispatch_to_agent(),SCIENTIFIC_AGENTS→agent.analyze(),ClinicalEvidenceGradingAgent,NONE,NO,NO,NO,ROUTES_TO_HARDCODED_STUB
+translational_assessment,Translational Assessment,dispatch_to_agent(),SCIENTIFIC_AGENTS→agent.analyze(),TranslationalAssessmentAgent,NONE,NO,NO,NO,ROUTES_TO_HARDCODED_STUB
