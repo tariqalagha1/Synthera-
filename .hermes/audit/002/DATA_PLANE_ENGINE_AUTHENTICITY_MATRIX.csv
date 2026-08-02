@@ -1,0 +1,12 @@
+module,has_class,has_network_calls,has_db,has_hardcoded_test_data,functions,production_used_by_workflow,used_by_agents,agent_compatible,classification
+literature,True,True,False,False,"['from_dict','ingest','_validate_publication','extract']",YES (node_discovery_literature),NO (agent comment says should use it),YES (has ingest() method),LIVE_AND_PRODUCTION_USED
+live_adapters,True,True,False,True,"['__init__','_http_get_json','_http_post_json','_make_provenance','resolve_cid']",YES (via literature pipeline),NO,MAYBE (HTTP methods but no mission context),LIVE_BUT_DISCONNECTED
+mechanism,True,False,False,False,"['_tier_name','map','analyze','_classify_drug','_get_pathways']",YES (node_discovery_mechanism),NO,PARTIAL (needs mission_id),PRODUCTION_USED_PROCESSING_ONLY
+nodes,True,False,False,False,"['execute','input_hash','output_hash','intake_node','normalization_node']",YES,NO,N/A (infrastructure),FRAMEWORK
+omics,True,False,False,False,"['from_dict','analyze','analyze','analyze','analyze']",YES (node_discovery_omics),NO,PARTIAL (needs mission_id),PRODUCTION_USED_PROCESSING_ONLY
+portfolio,True,False,False,False,"['_clamp','score','assess','profile','estimate']",YES (node_portfolio),NO,PARTIAL,PRODUCTION_USED_PROCESSING_ONLY
+post_market,True,False,False,False,"['to_dict','compute_hash','process','_safe_items']",YES (node_post_market),NO,PARTIAL,PRODUCTION_USED_PROCESSING_ONLY
+rwe,True,False,False,False,"['from_dict','ingest','_validate','stratify','_classify_direction']",YES (node_discovery_rwe),NO,PARTIAL (needs mission_id),PRODUCTION_USED_PROCESSING_ONLY
+serendipity,True,False,False,False,"['from_dict','mine','mine','detect','discover']",YES (node_discovery_serendipity),NO,PARTIAL,PRODUCTION_USED_PROCESSING_ONLY
+translational,True,False,False,False,"['_readiness_tier','assess','_collect_confidences','assess','assess']",YES (node_discovery_translational),NO,PARTIAL,PRODUCTION_USED_PROCESSING_ONLY
+ethnomedicine,True,False,False,False,"['from_dict','_default','ingest','_validate','extract']",YES (node_discovery_ethnomedicine),NO,PARTIAL,PRODUCTION_USED_PROCESSING_ONLY

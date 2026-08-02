@@ -1,0 +1,14 @@
+domain,agent_name,workflow_node,_acquire_function,data_plane_engine,workflow_performs_equivalent,agent_adds_value,classification
+literature,Alexei (LiteratureAnalysisAgent),node_discovery_literature,_acquire_literature,data_plane.literature,YES,NO (would be duplicate wrapper),DUPLICATE_WRAPPER
+mechanism,Klaus (MechanismAnalysisAgent),node_discovery_mechanism,NONE,data_plane.mechanism,YES (via node),NO (workflow node calls engine directly),DUPLICATE_WRAPPER
+target,Lucia (TargetIdentificationAgent),NONE,NONE,NONE,NO,NO (but stub in current state),AGENT_ONLY_BUT_STUB
+pathway,Ming (PathwayMappingAgent),NONE,NONE,NONE,NO,NO (but stub in current state),AGENT_ONLY_BUT_STUB
+safety,Vikram (SafetyAnalysisAgent),NONE,NONE,NONE,NO,NO (but stub in current state),AGENT_ONLY_BUT_STUB
+ethnomedicine,Fatou (EthnomedicineAgent),node_discovery_ethnomedicine,_acquire_ethnomedicine,data_plane.ethnomedicine,YES,NO (would be duplicate wrapper),DUPLICATE_WRAPPER
+rwe,Cheng (RealWorldEvidenceAgent),node_discovery_rwe,_acquire_rwe,data_plane.rwe,YES,NO (would be duplicate wrapper),DUPLICATE_WRAPPER
+serendipity,Rahim (SerendipityAgent),node_discovery_serendipity,_acquire_serendipity,data_plane.serendipity,YES,NO (would be duplicate wrapper),DUPLICATE_WRAPPER
+omics,Yuki (OmicsAnalysisAgent),node_discovery_omics,_acquire_omics,data_plane.omics,YES,NO (would be duplicate wrapper),DUPLICATE_WRAPPER
+biomarker,Priya (BiomarkerDiscoveryAgent),NONE,NONE,NONE,NO,NO (but stub in current state),AGENT_ONLY_BUT_STUB
+clinical,Hakim (ClinicalEvidenceGradingAgent),NONE,NONE,NONE,NO (synthesis node exists but different),NO (but stub in current state),AGENT_ONLY_BUT_STUB
+translational,Nadia (TranslationalAssessmentAgent),node_discovery_translational,NONE,data_plane.translational,YES (via node),NO (workflow node calls engine),DUPLICATE_WRAPPER
+ranking,Charlotte (CandidateRankingAgent),node_ranking,NONE,NONE,YES (via synthesis/ranking nodes),NO (workflow already ranks),DUPLICATE_WRAPPER

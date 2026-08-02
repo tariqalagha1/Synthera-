@@ -1,0 +1,16 @@
+claim,source,status_before_audit,status_after_audit,correction_needed
+"13 scientific domain agents",commit 5d135a4,CERTIFIED,BLOCKED_BY_AGENT_DISCONNECTION,Change to "13 scientific agent interfaces (under development)"
+"drug repurposing cascade under Ruth",commit 5d135a4 / runtime_identity_bootstrap,OVERSTATED,FALSE (Ruth never calls agents),Remove cascade claim until wired
+"each agent wraps a data_plane engine",implementations.py docstring,OVERSTATED,FALSE (agents never call engines),Docstring describes intent not reality
+"Agent card reflects 13-agent scientific cascade",commit 2f70c85,OVERSTATED,MATERIALLY_OVERSTATED,Reduce to coarse skills only
+"17 A2A skills",Agent Card,FALSE,4 accurate + 13 overstatements,Remove 13 fine-grained skills
+"83 agents total",runtime_identity_bootstrap,OVERSTATED,STILL_VALID (registered) but MISLEADING,Annotate with execution status
+"Real-world evidence analysis — 156K patients",Cheng agent,OVERSTATED,FALSE (fabricated data),Remove specific numbers
+"Ethnomedicine mining with modern validation",Fatou agent,OVERSTATED,FALSE (Metformin-specific data for all drugs),Remove capability claim
+"L0-L6 clinical evidence grading",Hakim agent,OVERSTATED,STILL_VALID (THROUGH WORKFLOW, not agent),Clarify workflow owns this
+"Candidate prioritization — composite scoring",Investor deck,OVERSTATED,STILL_VALID (THROUGH WORKFLOW node_ranking),Clarify workflow owns this
+"Independent domain analysis via A2A",A2A Agent Card,OVERSTATED,FALSE (all stubs),Remove
+"Parallel agent execution",Investor deck,OVERSTATED,FALSE (no agent execution at all),Remove
+"Full provenance with audit chain",Investor deck,OVERSTATED,STILL_VALID (workflow, not agents),Clarify
+"Ready for external agent integration",Investor deck,OVERSTATED,TRANSPORT_READY_BUT_SKILLS_NOT_WIRED,Clarify scope
+"27-slide investor deck",commit 82ae0cb,N/A,MUST_BE_CORRECTED before next presentation,Update agent claims

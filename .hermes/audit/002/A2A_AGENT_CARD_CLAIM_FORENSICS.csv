@@ -1,0 +1,27 @@
+# A2A Agent Card Claim Forensics — AUDIT-002 Phase 10
+
+| skill_id | advertised_description | handler | agent_class | maturity | claim_accuracy |
+|---|---|---|---|---|---|
+| therapeutic_repurposing | Full-pipeline discovery across all 13 agents | A2ATaskBridge→MES→run_mission_durable | N/A | WORKING | ACCURATELY_ADVERTISED |
+| evidence_synthesis | Cross-domain L0-L6 grading | A2A_SKILL_TO_AGENT→Hakim | ClinicalEvidenceGradingAgent | STUB | MATERIALLY_OVERSTATED |
+| candidate_prioritization | Multi-dimensional ranking | A2A_SKILL_TO_AGENT→Charlotte | CandidateRankingAgent | STUB+BROKEN (rank(), not analyze()) | MATERIALLY_OVERSTATED |
+| dossier_generation | 6 stakeholder packages | None→MES→run_mission_durable | N/A | WORKING | ACCURATELY_ADVERTISED |
+| literature_analysis | PubMed/PMIDs/effect sizes | A2A_SKILL_TO_AGENT→Alexei | LiteratureAnalysisAgent | STATIC_DEMO | MATERIALLY_OVERSTATED |
+| mechanism_analysis | Molecular mechanisms/targets | A2A_SKILL_TO_AGENT→Klaus | MechanismAnalysisAgent | STATIC_DEMO | MATERIALLY_OVERSTATED |
+| target_identification | Druggable targets/binding | A2A_SKILL_TO_AGENT→Lucia | TargetIdentificationAgent | STATIC_DEMO | MATERIALLY_OVERSTATED |
+| pathway_mapping | Pathways/intervention points | A2A_SKILL_TO_AGENT→Ming | PathwayMappingAgent | STATIC_DEMO | MATERIALLY_OVERSTATED |
+| safety_analysis | Safety/toxicity/AEs | A2A_SKILL_TO_AGENT→Vikram | SafetyAnalysisAgent | STATIC_DEMO | MATERIALLY_OVERSTATED |
+| ethnomedicine_mining | Traditional medicine validation | A2A_SKILL_TO_AGENT→Fatou | EthnomedicineAgent | STATIC_DEMO | MATERIALLY_OVERSTATED |
+| rwe_analysis | Observational/claims/off-label | A2A_SKILL_TO_AGENT→Cheng | RealWorldEvidenceAgent | STATIC_DEMO | MATERIALLY_OVERSTATED |
+| serendipity_discovery | Failed trials/off-target | A2A_SKILL_TO_AGENT→Rahim | SerendipityAgent | INPUT_DEPENDENT_STUB | MATERIALLY_OVERSTATED |
+| omics_analysis | Multi-omics integration | A2A_SKILL_TO_AGENT→Yuki | OmicsAnalysisAgent | STATIC_DEMO | MATERIALLY_OVERSTATED |
+| biomarker_discovery | Biomarkers/stratification | A2A_SKILL_TO_AGENT→Priya | BiomarkerDiscoveryAgent | INPUT_DEPENDENT_STUB | MATERIALLY_OVERSTATED |
+| clinical_evidence_grading | L0-L6 ladder/contradictions | A2A_SKILL_TO_AGENT→Hakim | ClinicalEvidenceGradingAgent | INPUT_DEPENDENT_STUB | MATERIALLY_OVERSTATED |
+| translational_assessment | Readiness/dosing/regulatory | A2A_SKILL_TO_AGENT→Nadia | TranslationalAssessmentAgent | STATIC_DEMO | MATERIALLY_OVERSTATED |
+
+## Verdict
+
+**4/17 skills are accurate** (coarse skills route to canonical runtime).
+**13/17 skills are MATERIALLY_OVERSTATED** — they claim to perform live scientific analysis but route to hardcoded stubs that fabricate Metformin-specific data for any drug input.
+
+The Agent Card SHOULD have advertised ONE canonical mission capability (therapeutic_repurposing) rather than 13 production scientific capabilities that don't exist.

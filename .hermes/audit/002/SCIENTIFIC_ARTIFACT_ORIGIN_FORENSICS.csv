@@ -1,0 +1,50 @@
+# Scientific Artifact Origin Forensics — AUDIT-002 Phase 15
+
+| artifact_source | mission_id | workflow_id | agent_id | producing_component | has_content_hash | has_audit_event | origin_classification |
+|---|---|---|---|---|---|---|---|
+| run_mission_durable() output | YES (WF-*) | YES (from DurableCheckpointer) | NO | workflow.py nodes | YES (_persist_evidence) | YES (AuditService) | CANONICAL_SYNTHERA |
+| agent.analyze() output | NO | NO | YES (agent_id field only) | agent.analyze() | NO | NO | AGENT_STUB |
+| dispatch_to_agent() output | NO | NO | YES (in payload) | dispatch_to_agent() → agent.analyze() | NO | NO | AGENT_STUB |
+| Fibrate campaign files (14c7a3a) | NO (fake SYN-*) | NO | NO | Hermes write_file | NO | NO | HERMES_GENERATED |
+| A2A test output | YES (test fixtures) | NO | NO | Test framework | NO | NO | STATIC_FIXTURE |
+| Agent Card (/.well-known/agent.json) | N/A | N/A | NO (describes agents) | AGENT_CARD_DICT | NO | NO | METADATA_ONLY |
+
+## Provenance differentiation
+
+**CANONICAL artifact:**
+```
+{
+  "mission_id": "WF-ASPIRI-ALZHEI-a1b2c3",
+  "workflow_id": "wf_...",
+  "evidence_id": "EVID-WF-ASPIRI-LITE-0001",
+  "content_hash": "sha256:abc123...",
+  "producing_node": "node_discovery_literature",
+  "audit_event": "evidence_persisted",
+  "timestamp": "2026-08-02T..."
+}
+```
+
+**AGENT_STUB artifact:**
+```
+{
+  "agent_id": "l3.scientific.literature.literature.alexei.v1",
+  "drug_name": "Fenofibrate",
+  "finding_summary": "Observational literature analysis identified 47 studies...",
+  "payload": {"publication_pmids": ["38001234", ...]}
+  // NO mission_id, NO workflow_id, NO content_hash, NO audit
+}
+```
+
+**HERMES_GENERATED artifact:**
+```
+{
+  // File contents written by Hermes write_file tool
+  // No structured provenance fields
+  // No RuntimeStore record
+  // No mission lifecycle
+}
+```
+
+## Verdict
+
+CANONICAL_SYNTHERA artifacts are distinguishable from AGENT_STUB and HERMES_GENERATED artifacts by the presence of mission_id + workflow_id + content_hash + audit events. However, the 12 fibrate campaign files lack these identifiers — making them ORIGIN_UNVERIFIED. They could be mistaken for Synthera output if the reader doesn't check provenance fields.
