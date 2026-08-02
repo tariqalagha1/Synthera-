@@ -860,12 +860,26 @@ class TestAgentCard:
         from synthera.interoperability import card_dict
 
         card = card_dict()
-        assert len(card["skills"]) >= 6
+        assert len(card["skills"]) >= 16, \
+            f"Expected 16+ skills (4 coarse + 13 fine-grained), got {len(card['skills'])}"
         skill_ids = {s["id"] for s in card["skills"]}
-        required = {"therapeutic_repurposing", "evidence_synthesis",
-                    "dossier_generation", "safety_review",
-                    "candidate_prioritization", "mechanism_analysis"}
-        assert required.issubset(skill_ids)
+
+        # Coarse skills
+        coarse = {"therapeutic_repurposing", "evidence_synthesis",
+                  "dossier_generation", "candidate_prioritization"}
+        assert coarse.issubset(skill_ids), f"Missing coarse skills: {coarse - skill_ids}"
+
+        # Fine-grained scientific agent skills
+        fine_grained = {
+            "literature_analysis", "mechanism_analysis",
+            "target_identification", "pathway_mapping",
+            "safety_analysis", "ethnomedicine_mining",
+            "rwe_analysis", "serendipity_discovery",
+            "omics_analysis", "biomarker_discovery",
+            "clinical_evidence_grading", "translational_assessment",
+        }
+        assert fine_grained.issubset(skill_ids), \
+            f"Missing fine-grained skills: {fine_grained - skill_ids}"
 
 
 # ═══════════════════════════════════════════════════════════

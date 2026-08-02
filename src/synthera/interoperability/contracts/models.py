@@ -12,14 +12,31 @@ from typing import Any
 
 
 class CapabilityDomain(str, Enum):
-    """Granular capability domains for routing."""
+    """Granular capability domains for routing — one per scientific agent."""
+    # Coarse domains (existing)
     DRUG_REPURPOSING = "drug_repurposing"
     EVIDENCE_SYNTHESIS = "evidence_synthesis"
-    MECHANISM_ANALYSIS = "mechanism_analysis"
-    SAFETY_REVIEW = "safety_review"
-    TRANSLATIONAL_READINESS = "translational_readiness"
     CANDIDATE_PRIORITIZATION = "candidate_prioritization"
     DOSSIER_GENERATION = "dossier_generation"
+
+    # Fine-grained scientific domains (new — one per agent)
+    LITERATURE_ANALYSIS = "literature_analysis"
+    MECHANISM_ANALYSIS = "mechanism_analysis"
+    TARGET_IDENTIFICATION = "target_identification"
+    PATHWAY_MAPPING = "pathway_mapping"
+    SAFETY_ANALYSIS = "safety_analysis"
+    ETHNOMEDICINE_MINING = "ethnomedicine_mining"
+    RWE_ANALYSIS = "rwe_analysis"
+    SERENDIPITY_DISCOVERY = "serendipity_discovery"
+    OMICS_ANALYSIS = "omics_analysis"
+    BIOMARKER_DISCOVERY = "biomarker_discovery"
+    CLINICAL_EVIDENCE_GRADING = "clinical_evidence_grading"
+    TRANSLATIONAL_ASSESSMENT = "translational_assessment"
+    RANKING = "candidate_ranking"
+
+    # Legacy — kept for backward compat
+    SAFETY_REVIEW = "safety_review"
+    TRANSLATIONAL_READINESS = "translational_readiness"
     LITERATURE_SEARCH = "literature_search"
     CHEMICAL_PROPERTY = "chemical_property"
     PROTEIN_STRUCTURE = "protein_structure"
@@ -105,6 +122,7 @@ class RoutingContract:
 # ═══════════════════════════════════════════════════════════
 
 SYNTHERA_INTERNAL_CAPABILITIES = [
+    # Coarse entry points
     CapabilityContract(
         domain=CapabilityDomain.DRUG_REPURPOSING,
         provider_id="synthera-2",
@@ -136,5 +154,123 @@ SYNTHERA_INTERNAL_CAPABILITIES = [
         provider_type="local",
         trust_tier=TrustTier.INTERNAL_AUTHORITATIVE,
         max_input_sensitivity=DataSensitivity.REGULATED,
+    ),
+    # Fine-grained scientific domains — one per agent
+    CapabilityContract(
+        domain=CapabilityDomain.LITERATURE_ANALYSIS,
+        provider_id="synthera-2",
+        provider_type="local",
+        trust_tier=TrustTier.INTERNAL_AUTHORITATIVE,
+        max_input_sensitivity=DataSensitivity.REGULATED,
+        estimated_cost_per_call=0.0,
+        estimated_latency_ms=5000,
+    ),
+    CapabilityContract(
+        domain=CapabilityDomain.MECHANISM_ANALYSIS,
+        provider_id="synthera-2",
+        provider_type="local",
+        trust_tier=TrustTier.INTERNAL_AUTHORITATIVE,
+        max_input_sensitivity=DataSensitivity.REGULATED,
+        estimated_cost_per_call=0.0,
+        estimated_latency_ms=8000,
+    ),
+    CapabilityContract(
+        domain=CapabilityDomain.TARGET_IDENTIFICATION,
+        provider_id="synthera-2",
+        provider_type="local",
+        trust_tier=TrustTier.INTERNAL_AUTHORITATIVE,
+        max_input_sensitivity=DataSensitivity.REGULATED,
+        estimated_cost_per_call=0.0,
+        estimated_latency_ms=5000,
+    ),
+    CapabilityContract(
+        domain=CapabilityDomain.PATHWAY_MAPPING,
+        provider_id="synthera-2",
+        provider_type="local",
+        trust_tier=TrustTier.INTERNAL_AUTHORITATIVE,
+        max_input_sensitivity=DataSensitivity.REGULATED,
+        estimated_cost_per_call=0.0,
+        estimated_latency_ms=10000,
+    ),
+    CapabilityContract(
+        domain=CapabilityDomain.SAFETY_ANALYSIS,
+        provider_id="synthera-2",
+        provider_type="local",
+        trust_tier=TrustTier.INTERNAL_AUTHORITATIVE,
+        max_input_sensitivity=DataSensitivity.REGULATED,
+        estimated_cost_per_call=0.0,
+        estimated_latency_ms=5000,
+    ),
+    CapabilityContract(
+        domain=CapabilityDomain.ETHNOMEDICINE_MINING,
+        provider_id="synthera-2",
+        provider_type="local",
+        trust_tier=TrustTier.INTERNAL_AUTHORITATIVE,
+        max_input_sensitivity=DataSensitivity.REGULATED,
+        estimated_cost_per_call=0.0,
+        estimated_latency_ms=8000,
+    ),
+    CapabilityContract(
+        domain=CapabilityDomain.RWE_ANALYSIS,
+        provider_id="synthera-2",
+        provider_type="local",
+        trust_tier=TrustTier.INTERNAL_AUTHORITATIVE,
+        max_input_sensitivity=DataSensitivity.REGULATED,
+        estimated_cost_per_call=0.0,
+        estimated_latency_ms=10000,
+    ),
+    CapabilityContract(
+        domain=CapabilityDomain.SERENDIPITY_DISCOVERY,
+        provider_id="synthera-2",
+        provider_type="local",
+        trust_tier=TrustTier.INTERNAL_AUTHORITATIVE,
+        max_input_sensitivity=DataSensitivity.REGULATED,
+        estimated_cost_per_call=0.0,
+        estimated_latency_ms=12000,
+    ),
+    CapabilityContract(
+        domain=CapabilityDomain.OMICS_ANALYSIS,
+        provider_id="synthera-2",
+        provider_type="local",
+        trust_tier=TrustTier.INTERNAL_AUTHORITATIVE,
+        max_input_sensitivity=DataSensitivity.REGULATED,
+        estimated_cost_per_call=0.0,
+        estimated_latency_ms=15000,
+    ),
+    CapabilityContract(
+        domain=CapabilityDomain.BIOMARKER_DISCOVERY,
+        provider_id="synthera-2",
+        provider_type="local",
+        trust_tier=TrustTier.INTERNAL_AUTHORITATIVE,
+        max_input_sensitivity=DataSensitivity.REGULATED,
+        estimated_cost_per_call=0.0,
+        estimated_latency_ms=10000,
+    ),
+    CapabilityContract(
+        domain=CapabilityDomain.CLINICAL_EVIDENCE_GRADING,
+        provider_id="synthera-2",
+        provider_type="local",
+        trust_tier=TrustTier.INTERNAL_AUTHORITATIVE,
+        max_input_sensitivity=DataSensitivity.REGULATED,
+        estimated_cost_per_call=0.0,
+        estimated_latency_ms=8000,
+    ),
+    CapabilityContract(
+        domain=CapabilityDomain.TRANSLATIONAL_ASSESSMENT,
+        provider_id="synthera-2",
+        provider_type="local",
+        trust_tier=TrustTier.INTERNAL_AUTHORITATIVE,
+        max_input_sensitivity=DataSensitivity.REGULATED,
+        estimated_cost_per_call=0.0,
+        estimated_latency_ms=10000,
+    ),
+    CapabilityContract(
+        domain=CapabilityDomain.RANKING,
+        provider_id="synthera-2",
+        provider_type="local",
+        trust_tier=TrustTier.INTERNAL_AUTHORITATIVE,
+        max_input_sensitivity=DataSensitivity.REGULATED,
+        estimated_cost_per_call=0.0,
+        estimated_latency_ms=5000,
     ),
 ]
