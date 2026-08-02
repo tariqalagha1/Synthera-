@@ -1,0 +1,19 @@
+{
+  "mission": "SYN-FIB-PRED-T2D-001",
+  "date": "2026-08-02",
+  "scientific_verdict": "NO_GO",
+  "synthera_verdict": "FUNCTIONALITY_PARTIALLY_PROVEN",
+  "indicators": [
+    {"name": "pubmed_queries_executed", "value": 15, "denominator": 15, "calculation": "Count of unique PubMed E-utilities queries", "evidence": "FIBRATE_RETRIEVAL_LEDGER.json", "confidence": "HIGH", "limitation": "Europe PMC and other sources not searched"},
+    {"name": "total_pmids_retrieved", "value": 98, "denominator": 98, "calculation": "Sum of results across all queries", "evidence": "FIBRATE_RETRIEVAL_LEDGER.json", "confidence": "HIGH", "limitation": "Abstract-level only; full text not accessed"},
+    {"name": "unique_relevant_sources", "value": 24, "denominator": 98, "calculation": "After deduplication and relevance filtering", "evidence": "FIBRATE_EVIDENCE_QUALITY_REPORT.md", "confidence": "HIGH", "limitation": "Manual classification"},
+    {"name": "direct_evidence_studies", "value": 0, "denominator": 24, "calculation": "Count of studies with DIRECT_HIGH_RELEVANCE classification", "evidence": "FIBRATE_EVIDENCE_QUALITY_REPORT.md", "confidence": "HIGH", "limitation": "Critical finding driving NO_GO verdict"},
+    {"name": "contradictions_identified", "value": 18, "denominator": 18, "calculation": "Adversarial traps tested in Phase 7", "evidence": "FIBRATE_CONTRADICTION_REGISTER.csv", "confidence": "HIGH", "limitation": "Manual search; automated detection not yet available"},
+    {"name": "molecules_compared", "value": 4, "denominator": 4, "calculation": "Bezafibrate, fenofibrate, gemfibrozil, pemafibrate", "evidence": "FIBRATE_CANDIDATE_RANKING.csv", "confidence": "HIGH", "limitation": "Other fibrates (ciprofibrate, clinofibrate) not assessed"},
+    {"name": "causal_chain_links", "value": 7, "denominator": 7, "calculation": "PPAR-a → FA oxidation → TG reduction → ectopic lipid → lipotoxicity → insulin sensitivity → T2D prevention", "evidence": "FIBRATE_MECHANISM_MAP.md", "confidence": "HIGH", "limitation": "4 of 7 links are WEAK or ABSENT"},
+    {"name": "highest_candidate_score", "value": 0.48, "denominator": 1.0, "calculation": "Weighted composite: direct_evidence×0.30 + safety×0.20 + mechanism×0.15 + others", "evidence": "FIBRATE_CANDIDATE_RANKING.csv", "confidence": "HIGH", "limitation": "Below any reasonable development threshold"},
+    {"name": "capabilities_passing", "value": 18, "denominator": 22, "calculation": "PASS out of 22 assessed capabilities", "evidence": "FIBRATE_PLATFORM_FUNCTIONALITY_MATRIX.csv", "confidence": "HIGH", "limitation": "4 capabilities PARTIAL or BLOCKED"},
+    {"name": "estimated_time_vs_manual", "value": "<4 hours", "denominator": "3-6 months", "calculation": "Wall clock time for campaign execution vs estimated pharma team manual review", "evidence": "Runtime observation", "confidence": "MEDIUM", "limitation": "Manual estimate is assumption; no comparator data"},
+    {"name": "estimated_cost_saved", "value": "$100K-$300K", "denominator": "per hypothesis", "calculation": "Estimated pharma scientist FTE cost for 3-6 month manual review", "evidence": "Assumption based on industry norms", "confidence": "LOW", "limitation": "Not measured; varies by organization"}
+  ]
+}

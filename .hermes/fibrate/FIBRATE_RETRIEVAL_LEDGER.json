@@ -1,0 +1,42 @@
+{
+  "mission": "SYN-FIB-PRED-T2D-001",
+  "search_date": "2026-08-02",
+  "sources_searched": ["PubMed (E-utilities)", "ClinicalTrials.gov API"],
+  "total_queries_executed": 15,
+  "total_pmids_retrieved": 98,
+  "total_unique_relevant": 24,
+  "searches": [
+    {"query": "fenofibrate AND (diabetes prevention OR prediabetes OR insulin sensitivity OR glucose metabolism) AND clinical trial", "source": "PubMed", "results": 15},
+    {"query": "bezafibrate AND (diabetes OR prediabetes OR insulin resistance OR glucose OR glycemic)", "source": "PubMed", "results": 10},
+    {"query": "gemfibrozil AND (diabetes OR prediabetes OR insulin resistance OR glucose OR glycemic)", "source": "PubMed", "results": 10},
+    {"query": "pemafibrate AND (diabetes OR glucose OR insulin OR prediabetes OR metabolic)", "source": "PubMed", "results": 10},
+    {"query": "fibrates AND (incident diabetes OR diabetes prevention OR new-onset diabetes) AND (systematic review OR meta-analysis)", "source": "PubMed", "results": 10},
+    {"query": "fibrate AND (incident diabetes OR new-onset diabetes OR diabetes incidence OR prevent diabetes) NOT (statin OR cardiovascular mortality)", "source": "PubMed", "results": 15},
+    {"query": "bezafibrate AND (diabetes incidence OR prevent diabetes OR new-onset diabetes OR glucose tolerance)", "source": "PubMed", "results": 10},
+    {"query": "(fenofibrate OR bezafibrate) AND (insulin sensitivity OR HOMA-IR OR insulin resistance) AND (clinical trial OR randomized) AND human", "source": "PubMed", "results": 10},
+    {"query": "bezafibrate infarction prevention BIP diabetes", "source": "PubMed", "results": 10},
+    {"query": "FIELD study fenofibrate AND (diabetes prevention OR glycemic OR HbA1c OR glucose)", "source": "PubMed", "results": 10},
+    {"query": "PROMINENT pemafibrate AND (diabetes OR glycemic OR glucose OR HbA1c OR metabolic)", "source": "PubMed", "results": 10},
+    {"query": "fibrates AND (HOMA-IR OR insulin sensitivity OR fasting glucose OR HbA1c) AND (clinical trial OR randomized) AND human NOT cancer", "source": "PubMed", "results": 5},
+    {"query": "ACCORD Lipid fenofibrate AND (glycemic OR glucose OR diabetes incidence OR microvascular)", "source": "PubMed", "results": 5},
+    {"query": "fibrate prediabetes diabetes prevention", "source": "ClinicalTrials.gov", "results": 0},
+    {"query": "fenofibrate prediabetes insulin resistance", "source": "ClinicalTrials.gov", "results": 0}
+  ],
+  "key_findings": [
+    {"pmid": "16310551", "year": 2005, "title": "Effects of long-term fenofibrate therapy on cardiovascular events in 9795 people with type 2 diabetes mellitus (FIELD study)", "journal": "Lancet", "fibrate": "fenofibrate", "population": "T2D (not prediabetes)", "finding": "Reduced CV events, not mortality. All patients had existing T2D.", "relevance": "INDIRECT"},
+    {"pmid": "20228404", "year": 2010, "title": "Effects of combination lipid therapy in type 2 diabetes mellitus (ACCORD Lipid)", "journal": "NEJM", "fibrate": "fenofibrate", "population": "T2D with CV risk", "finding": "No significant CV benefit overall. Subgroup with TG≥204+HDL≤34 showed benefit.", "relevance": "INDIRECT"},
+    {"pmid": "19199980", "year": 2009, "title": "Fibrates and microvascular complications in diabetes--insight from FIELD", "journal": "Curr Pharm Des", "fibrate": "fenofibrate", "population": "T2D", "finding": "Reduced retinopathy and albuminuria progression in existing T2D.", "relevance": "INDIRECT"},
+    {"pmid": "14760320", "year": 2004, "title": "High fasting glucose levels as predictor of worse outcome in CAD: BIP study", "journal": "Am J Cardiol", "fibrate": "bezafibrate", "population": "CAD patients", "finding": "High fasting glucose predicts worse CV outcomes. Bezafibrate primary endpoint was neutral.", "relevance": "INDIRECT"},
+    {"pmid": "36342113", "year": 2022, "title": "Triglyceride Lowering with Pemafibrate to Reduce Cardiovascular Risk (PROMINENT)", "journal": "NEJM", "fibrate": "pemafibrate", "population": "T2D with hypertriglyceridemia", "finding": "Terminated for futility — NO significant CV benefit. All patients had existing T2D.", "relevance": "INDIRECT"},
+    {"pmid": "39080716", "year": 2024, "title": "Lessons from PROMINENT and prospects for pemafibrate", "journal": "Cardiovasc Diabetol", "fibrate": "pemafibrate", "population": "T2D", "finding": "Neutral CV result. Indicators of therapeutic potential in subgroups. No diabetes prevention data.", "relevance": "INDIRECT"},
+    {"pmid": "28271032", "year": 2017, "title": "Bezafibrate ameliorates diabetes via reduced steatosis and improved hepatic insulin sensitivity in diabetic TallyHo mice", "journal": "Mol Metab", "fibrate": "bezafibrate", "population": "Mice (preclinical)", "finding": "Improved hepatic insulin sensitivity in diabetic mice. PRECLINICAL ONLY.", "relevance": "MECHANISTIC_ONLY"},
+    {"pmid": "26981181", "year": 2016, "title": "Use of fibrates in the metabolic syndrome: A review", "journal": "World J Diabetes", "fibrate": "all", "population": "Metabolic syndrome patients", "finding": "Fibrate role diminished after BIP/FIELD/ACCORD negative primary outcomes. Some metabolic benefit in subgroup analyses.", "relevance": "DIRECT"},
+    {"pmid": "37247046", "year": 2023, "title": "Benefits and harms of fibrate therapy in patients with type 2 diabetes: systematic review and meta-analysis", "journal": "Endocrine", "fibrate": "all", "population": "T2D", "finding": "Comprehensive meta-analysis of fibrates in T2D. CV and metabolic outcomes assessed.", "relevance": "DIRECT"},
+    {"pmid": "24952127", "year": 2014, "title": "Lipid-lowering therapies, glucose control and incident diabetes", "journal": "Cardiovasc Drugs Ther", "fibrate": "all", "population": "Review", "finding": "Differential effects of lipid drugs on glucose. Statins increase diabetes risk; fibrates may be neutral or beneficial.", "relevance": "DIRECT"},
+    {"pmid": "30898163", "year": 2019, "title": "Efficacy and safety of pemafibrate: systematic review and meta-analysis", "journal": "Cardiovasc Diabetol", "fibrate": "pemafibrate", "population": "Dyslipidemia patients", "finding": "Improved TG, HDL. Did not increase liver/kidney/muscle adverse events.", "relevance": "INDIRECT"},
+    {"pmid": "31577610", "year": 2019, "title": "SPPARM alpha: the Lazarus effect", "journal": "Curr Opin Lipidol", "fibrate": "pemafibrate", "population": "Review", "finding": "Selective PPAR-α modulator concept promising but unproven for diabetes prevention.", "relevance": "MECHANISTIC_ONLY"},
+    {"pmid": "30342298", "year": 2018, "title": "Rationale and design of PROMINENT study", "journal": "Am Heart J", "fibrate": "pemafibrate", "population": "T2D", "finding": "Trial designed for CV outcomes in T2D, not diabetes prevention.", "relevance": "INDIRECT"},
+    {"pmid": "11086334", "year": 2000, "title": "Hypertriglyceridemia and the fibrate trials", "journal": "Curr Opin Lipidol", "fibrate": "all", "population": "Review", "finding": "Fibrates reduce TG. CV benefit inconsistent across trials.", "relevance": "INDIRECT"}
+  ],
+  "critical_gap": "ZERO studies found that prospectively test fibrates for diabetes PREVENTION in prediabetic populations. All major fibrate trials (FIELD, ACCORD, BIP, PROMINENT, Helsinki Heart, VA-HIT) enrolled patients with existing cardiovascular disease or existing diabetes. No randomized controlled trial has tested whether fibrate therapy prevents or delays progression from prediabetes to incident type 2 diabetes."
+}

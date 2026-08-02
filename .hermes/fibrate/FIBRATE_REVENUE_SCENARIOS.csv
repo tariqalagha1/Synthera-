@@ -1,0 +1,10 @@
+scenario,year,platform_pocs,converted_customers,avg_contract_value_usd,poc_revenue_usd,license_revenue_usd,total_revenue_usd,gross_margin_pct,key_assumptions,drug_asset_revenue
+CONSERVATIVE,1,1,0,50000,50000,0,50000,50,"Single POC delivered; no conversion Year 1",0
+CONSERVATIVE,2,3,1,65000,195000,65000,260000,60,"Slow conversion; pharma cautious",0
+CONSERVATIVE,3,5,3,80000,400000,240000,640000,65,"Growing pipeline; repeat customers",0
+BASE,1,2,1,55000,110000,27500,137500,55,"Two POCs; one partial conversion",0
+BASE,2,4,3,70000,280000,210000,490000,65,"Strong conversion; growing deal sizes",0
+BASE,3,6,5,100000,600000,500000,1100000,70,"Enterprise contracts emerging",0
+ACCELERATED,1,4,3,65000,260000,97500,357500,60,"Fast adoption; pharma interest strong",0
+ACCELERATED,2,8,6,90000,720000,540000,1260000,70,"Brand recognition; enterprise pipeline",0
+ACCELERATED,3,10,10,130000,1300000,1300000,2600000,75,"Market leader; strategic partnerships",0
