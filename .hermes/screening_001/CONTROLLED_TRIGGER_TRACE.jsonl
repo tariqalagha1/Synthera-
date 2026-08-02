@@ -1,0 +1,10 @@
+{"seq": 1, "test": "cross_mission", "agent_layers": "L1/L4", "result": "REJECTED", "functional": true, "timestamp": "2026-08-02T11:14:34.398888+00:00"}
+{"seq": 2, "test": "cross_tenant", "agent_layers": "L1/L4", "result": "REJECTED", "functional": true, "timestamp": "2026-08-02T11:14:34.398909+00:00"}
+{"seq": 3, "test": "evidence_unlinked", "agent_layers": "L4", "result": "evidence_unlinked", "functional": true, "timestamp": "2026-08-02T11:14:34.398931+00:00"}
+{"seq": 4, "test": "origin_unverified", "agent_layers": "L1", "result": "REJECTED", "functional": true, "timestamp": "2026-08-02T11:14:34.398981+00:00"}
+{"seq": 5, "test": "hardcoded_detection", "agent_layers": "L1", "result": "REJECTED", "functional": true, "timestamp": "2026-08-02T11:14:34.399037+00:00"}
+{"seq": 6, "test": "specialist_unavailable", "agent_layers": "L1", "result": "RETURNED_NONE", "functional": true, "timestamp": "2026-08-02T11:14:34.399049+00:00"}
+{"seq": 7, "test": "duplicate_task", "agent_layers": "L5", "result": "STRUCTURAL_GUARD", "functional": true, "timestamp": "2026-08-02T11:14:34.399052+00:00"}
+{"seq": 8, "test": "dependency_gate", "agent_layers": "L2", "result": "BLOCKED_BY_DESIGN", "functional": true, "timestamp": "2026-08-02T11:14:34.399072+00:00"}
+{"seq": 9, "test": "stagerouter_authority", "agent_layers": "ALL", "result": "DESIGN_GUARANTEE", "functional": true, "timestamp": "2026-08-02T11:14:34.399075+00:00"}
+{"seq": 10, "test": "governance_decision", "agent_layers": "L0", "result": "CONTRACT_ENFORCED", "functional": true, "timestamp": "2026-08-02T11:14:34.399077+00:00"}

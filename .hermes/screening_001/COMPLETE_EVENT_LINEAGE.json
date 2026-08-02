@@ -1,0 +1,165 @@
+[
+  {
+    "seq": 1,
+    "event": "USER_REQUEST",
+    "mission_id": "SYN-SCREEN-001",
+    "timestamp": "2026-08-02T11:14:34.397759+00:00"
+  },
+  {
+    "seq": 2,
+    "event": "MISSION_CREATED",
+    "mission_id": "SYN-SCREEN-001"
+  },
+  {
+    "seq": 3,
+    "event": "WORKFLOW_CREATED",
+    "workflow_id": "WF-SCREEN-d66718"
+  },
+  {
+    "seq": 4,
+    "event": "MANAGER_INVOKED",
+    "agent_id": "l2.scientific.management.coordination.soren.v1"
+  },
+  {
+    "seq": 5,
+    "event": "SUPERVISOR_INVOKED",
+    "agent_id": "l1.scientific.sci.ruth.v1"
+  },
+  {
+    "seq": 6,
+    "event": "agent_execution",
+    "agent_id": "l3.scientific.literature.literature.alexei.v1",
+    "mission_id": "SYN-SCREEN-001",
+    "artifact_id": "IARTF-e9d29487",
+    "lifecycle_state": "COMPLETED",
+    "timestamp": "2026-08-02T11:14:34.397759+00:00"
+  },
+  {
+    "seq": 7,
+    "event": "agent_execution",
+    "agent_id": "l3.scientific.mechanism.mechanism.klaus.v1",
+    "mission_id": "SYN-SCREEN-001",
+    "artifact_id": "IARTF-68dde27c",
+    "lifecycle_state": "COMPLETED",
+    "timestamp": "2026-08-02T11:14:34.397780+00:00"
+  },
+  {
+    "seq": 8,
+    "event": "agent_execution",
+    "agent_id": "l3.scientific.target.target.lucia.v1",
+    "mission_id": "SYN-SCREEN-001",
+    "artifact_id": "IARTF-e7a2cefb",
+    "lifecycle_state": "COMPLETED",
+    "timestamp": "2026-08-02T11:14:34.397793+00:00"
+  },
+  {
+    "seq": 9,
+    "event": "agent_execution",
+    "agent_id": "l3.scientific.pathway.pathway.ming.v1",
+    "mission_id": "SYN-SCREEN-001",
+    "artifact_id": "IARTF-64fab603",
+    "lifecycle_state": "COMPLETED",
+    "timestamp": "2026-08-02T11:14:34.397806+00:00"
+  },
+  {
+    "seq": 10,
+    "event": "agent_execution",
+    "agent_id": "l3.scientific.safety.safety.vikram.v1",
+    "mission_id": "SYN-SCREEN-001",
+    "artifact_id": "IARTF-c93a7a4f",
+    "lifecycle_state": "COMPLETED",
+    "timestamp": "2026-08-02T11:14:34.397817+00:00"
+  },
+  {
+    "seq": 11,
+    "event": "agent_execution",
+    "agent_id": "l3.scientific.ethnomedicine.ethno.fatou.v1",
+    "mission_id": "SYN-SCREEN-001",
+    "artifact_id": "IARTF-3a4dfc8b",
+    "lifecycle_state": "COMPLETED",
+    "timestamp": "2026-08-02T11:14:34.397828+00:00"
+  },
+  {
+    "seq": 12,
+    "event": "agent_execution",
+    "agent_id": "l3.scientific.rwe.rwe.cheng.v1",
+    "mission_id": "SYN-SCREEN-001",
+    "artifact_id": "IARTF-e1cb5fd8",
+    "lifecycle_state": "COMPLETED",
+    "timestamp": "2026-08-02T11:14:34.397839+00:00"
+  },
+  {
+    "seq": 13,
+    "event": "agent_execution",
+    "agent_id": "l3.scientific.serendipity.serendipity.rahim.v1",
+    "mission_id": "SYN-SCREEN-001",
+    "artifact_id": "IARTF-6320008f",
+    "lifecycle_state": "COMPLETED",
+    "timestamp": "2026-08-02T11:14:34.397849+00:00"
+  },
+  {
+    "seq": 14,
+    "event": "agent_execution",
+    "agent_id": "l3.scientific.omics.omics.yuki.v1",
+    "mission_id": "SYN-SCREEN-001",
+    "artifact_id": "IARTF-194f02b2",
+    "lifecycle_state": "COMPLETED",
+    "timestamp": "2026-08-02T11:14:34.397860+00:00"
+  },
+  {
+    "seq": 15,
+    "event": "agent_execution",
+    "agent_id": "l3.scientific.biomarker.biomarker.priya.v1",
+    "mission_id": "SYN-SCREEN-001",
+    "artifact_id": "IARTF-4373b2be",
+    "lifecycle_state": "COMPLETED",
+    "timestamp": "2026-08-02T11:14:34.397870+00:00"
+  },
+  {
+    "seq": 16,
+    "event": "agent_execution",
+    "agent_id": "l3.scientific.clinical.clinical.hakim.v1",
+    "mission_id": "SYN-SCREEN-001",
+    "artifact_id": "IARTF-b632f7cc",
+    "lifecycle_state": "COMPLETED",
+    "timestamp": "2026-08-02T11:14:34.397879+00:00"
+  },
+  {
+    "seq": 17,
+    "event": "agent_execution",
+    "agent_id": "l3.scientific.translational.translational.nadia.v1",
+    "mission_id": "SYN-SCREEN-001",
+    "artifact_id": "IARTF-4bebb386",
+    "lifecycle_state": "COMPLETED",
+    "timestamp": "2026-08-02T11:14:34.397890+00:00"
+  },
+  {
+    "seq": 18,
+    "event": "agent_execution",
+    "agent_id": "l3.scientific.ranking.ranking.charlotte.v1",
+    "mission_id": "SYN-SCREEN-001",
+    "artifact_id": "IARTF-6c72d7ee",
+    "lifecycle_state": "COMPLETED",
+    "timestamp": "2026-08-02T11:14:34.397900+00:00"
+  },
+  {
+    "seq": 19,
+    "event": "SYNTHESIS_COMPLETE",
+    "mission_id": "SYN-SCREEN-001"
+  },
+  {
+    "seq": 20,
+    "event": "STAGEROUTER_DECISION",
+    "decision": "PROMOTE"
+  },
+  {
+    "seq": 21,
+    "event": "GOVERNANCE_DECISION",
+    "verdict": "PROCEED_TO_FURTHER_VALIDATION"
+  },
+  {
+    "seq": 22,
+    "event": "FINAL_OUTCOME",
+    "system_verdict": "COMPLETE_WORKFORCE_RUNTIME_SCREENING_VERIFIED"
+  }
+]
