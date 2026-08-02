@@ -186,10 +186,12 @@ class PathwayAnalysisNode:
             if "glp-1" in abstract or "glp1" in abstract:
                 return "GLP1R"
 
-        return "AMPK"  # default for metformin
+        return "UNKNOWN"  # INSUFFICIENT_EVIDENCE — no default mechanism
 
     def _get_pathways(self, drug_class: str) -> list[str]:
-        return self.KNOWN_PATHWAYS.get(drug_class, self.KNOWN_PATHWAYS["AMPK"])
+        if drug_class == "UNKNOWN":
+            return []
+        return self.KNOWN_PATHWAYS.get(drug_class, [])
 
 
 # ── Biological Process Node ──
@@ -224,8 +226,8 @@ class BiologicalProcessNode:
         sci = state.scientific_state
         drug_name = sci.normalized_entities.get("drug_name", "UNKNOWN")
 
-        # Determine class
-        drug_class = "AMPK"
+        # Determine class — start UNKNOWN, classify from evidence
+        drug_class = "UNKNOWN"
         for pred in sci.graph_predictions:
             explanation = (pred.get("explanation", "") or "").lower()
             pathway = (pred.get("pathway", "") or "").lower()
@@ -234,7 +236,7 @@ class BiologicalProcessNode:
             elif "glp" in explanation or "glp" in pathway:
                 drug_class = "GLP1R"
 
-        processes = self.PROCESS_MAP.get(drug_class, self.PROCESS_MAP["AMPK"])
+        processes = self.PROCESS_MAP.get(drug_class, [])
 
         # Enrich with literature evidence
         lit_text = json.dumps(sci.literature_evidence).lower()
