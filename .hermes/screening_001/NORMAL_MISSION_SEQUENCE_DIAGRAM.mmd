@@ -1,0 +1,57 @@
+sequenceDiagram
+    participant User
+    participant Soren as Soren (L2 Manager)
+    participant Ruth as Ruth (L1 Supervisor)
+    participant Alexei as Alexei (Literature)
+    participant Klaus as Klaus (Mechanism)
+    participant Lucia as Lucia (Target)
+    participant Ming as Ming (Pathway)
+    participant Evidence as 5 Evidence Agents
+    participant Decision as 4 Decision Agents
+    participant Workflow as Canonical Workflow
+    participant StageRouter
+    participant GovDec as GovernanceDecision
+
+    User->>Soren: ScientificWorkPlan (13 domains)
+    Soren->>Ruth: TASK_DISPATCH (delegate plan)
+
+    Ruth->>Alexei: LiteratureTask
+    Alexei-->>Ruth: LiteratureArtifact
+    Ruth->>Klaus: MechanismTask (+lit input)
+    Klaus-->>Ruth: MechanismArtifact
+    Ruth->>Lucia: TargetTask (+lit+mech)
+    Lucia-->>Ruth: TargetArtifact
+    Ruth->>Ming: PathwayTask (+mech+target)
+    Ming-->>Ruth: PathwayArtifact
+
+    par Parallel Evidence
+        Ruth->>Evidence: SafetyTask
+        Evidence-->>Ruth: SafetyArtifact
+        Ruth->>Evidence: EthnomedicineTask
+        Evidence-->>Ruth: EthnomedicineArtifact
+        Ruth->>Evidence: RWETask
+        Evidence-->>Ruth: RWEArtifact
+        Ruth->>Evidence: SerendipityTask
+        Evidence-->>Ruth: SerendipityArtifact
+        Ruth->>Evidence: OmicsTask
+        Evidence-->>Ruth: OmicsArtifact
+    end
+
+    Note over Ruth: GATE A: Evidence validated
+    Ruth->>Decision: BiomarkerTask
+    Decision-->>Ruth: BiomarkerArtifact
+    Note over Ruth: GATE B: Biomarker validated
+    Ruth->>Decision: ClinicalGradingTask
+    Decision-->>Ruth: ClinicalEvidenceArtifact
+    Note over Ruth: GATE C: Clinical validated
+    Ruth->>Decision: TranslationalTask
+    Decision-->>Ruth: TranslationalArtifact
+    Note over Ruth: GATE D: Translational validated
+    Ruth->>Decision: RankingTask
+    Decision-->>Ruth: RankingArtifact
+
+    Ruth->>Soren: 13 validated artifacts
+    Soren->>Workflow: ScientificChainSummary
+    Workflow->>StageRouter: MissionState
+    StageRouter->>GovDec: PROMOTE
+    GovDec->>User: PROCEED_TO_FURTHER_VALIDATION

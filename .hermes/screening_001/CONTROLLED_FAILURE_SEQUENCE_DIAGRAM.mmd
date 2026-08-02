@@ -1,0 +1,55 @@
+sequenceDiagram
+    participant User
+    participant Soren as Soren (L2 Manager)
+    participant Ruth as Ruth (L1 Supervisor)
+    participant Specialist as Specialist Agent
+    participant Hana as Hana Escalation
+    participant StageRouter
+    participant Greta as Greta Persistence
+
+    Note over User,StageRouter: CONTROLLED FAILURE SCENARIOS
+
+    rect rgb(255, 230, 230)
+        Note over Ruth,Specialist: SPECIALIST UNAVAILABLE
+        Soren->>Ruth: TASK_DISPATCH
+        Ruth->>Ruth: Specialist not in registry
+        Ruth->>Soren: ESCALATION (SpecialistUnavailable)
+        Soren->>Soren: Record BLOCK decision
+        Soren-->>User: PARTIAL result (blocked domain)
+    end
+
+    rect rgb(255, 230, 230)
+        Note over Ruth,Specialist: CROSS-MISSION ARTIFACT
+        Specialist-->>Ruth: Artifact (wrong mission_id)
+        Ruth->>Ruth: validate_mission_scope() → False
+        Ruth->>Ruth: Set CROSS_MISSION_REJECTED
+        Ruth->>Soren: FAILURE_NOTIFICATION
+        Soren->>Soren: Block dependent agents
+        Soren-->>User: Domain marked REJECTED
+    end
+
+    rect rgb(255, 245, 230)
+        Note over Ruth,Greta: PERSISTENCE INTERRUPTION
+        Specialist-->>Ruth: Artifact
+        Ruth->>Greta: PERSISTENCE_EVENT
+        Greta-->>Ruth: Event persisted (audit_journal)
+        Note over Greta: Durable for recovery
+    end
+
+    rect rgb(230, 245, 255)
+        Note over StageRouter,Hana: ESCALATION PATH
+        Ruth->>Hana: Escalation trigger
+        Hana->>StageRouter: Alert (condition detected)
+        StageRouter->>StageRouter: HOLD decision
+        StageRouter-->>User: MISSION_HOLD
+    end
+
+    rect rgb(230, 255, 230)
+        Note over Soren,StageRouter: RECOVERY PATH
+        StageRouter->>Soren: RETRY authorized
+        Soren->>Ruth: Re-dispatch task
+        Ruth->>Specialist: New governed task
+        Specialist-->>Ruth: Valid artifact
+        Ruth->>Soren: Validated result
+        Soren->>StageRouter: Domain completed
+    end

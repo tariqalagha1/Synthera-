@@ -1,0 +1,33 @@
+flowchart TD
+    User[User Request] -->|WorkPlan| Soren
+    Soren[Soren L2 Manager] -->|Delegate| Ruth
+    Ruth[Ruth L1 Supervisor] -->|Task| Alexei[Alexei Literature]
+    Ruth -->|Task| Klaus[Klaus Mechanism]
+    Ruth -->|Task| Lucia[Lucia Target]
+    Ruth -->|Task| Ming[Ming Pathway]
+    Ruth -->|Parallel| Vikram[Vikram Safety]
+    Ruth -->|Parallel| Fatou[Fatou Ethnomedicine]
+    Ruth -->|Parallel| Cheng[Cheng RWE]
+    Ruth -->|Parallel| Rahim[Rahim Serendipity]
+    Ruth -->|Parallel| Yuki[Yuki Omics]
+    Ruth -->|GATE A| Priya[Priya Biomarker]
+    Ruth -->|GATE B| Hakim[Hakim Clinical]
+    Ruth -->|GATE C| Nadia[Nadia Translational]
+    Ruth -->|GATE D| Charlotte[Charlotte Ranking]
+    Alexei -->|Artifact| Ruth
+    Klaus -->|Artifact| Ruth
+    Lucia -->|Artifact| Ruth
+    Ming -->|Artifact| Ruth
+    Vikram -->|Artifact| Ruth
+    Fatou -->|Artifact| Ruth
+    Cheng -->|Artifact| Ruth
+    Rahim -->|Artifact| Ruth
+    Yuki -->|Artifact| Ruth
+    Priya -->|Artifact| Ruth
+    Hakim -->|Artifact| Ruth
+    Nadia -->|Artifact| Ruth
+    Charlotte -->|Artifact| Ruth
+    Soren -->|Package| Workflow[Canonical Workflow]
+    Workflow -->|State| StageRouter
+    StageRouter -->|PROMOTE| GovDec[GovernanceDecision]
+    GovDec -->|Outcome| User

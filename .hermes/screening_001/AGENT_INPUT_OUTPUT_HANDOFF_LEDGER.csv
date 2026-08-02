@@ -1,0 +1,14 @@
+agent,agent_id,received_from,received_object,produced_object,sent_to,next_process,consumed_status
+Alexei — Literature Analysis,l3.scientific.literature.literature.alexei.v1,Ruth,InternalA2ATask(literature_analysis),literature_analysis,Ruth (supervisor validation),mechanism_analysis,CONSUMED_DOWNSTREAM
+Klaus — Mechanism Analysis,l3.scientific.mechanism.mechanism.klaus.v1,Ruth (with 1 upstream artifacts),InternalA2ATask(mechanism_analysis),mechanism_analysis,Ruth (supervisor validation),target_identification,CONSUMED_DOWNSTREAM
+Lucia — Target Identification,l3.scientific.target.target.lucia.v1,Ruth (with 2 upstream artifacts),InternalA2ATask(target_identification),target_identification,Ruth (supervisor validation),pathway_mapping,CONSUMED_DOWNSTREAM
+Ming — Pathway Mapping,l3.scientific.pathway.pathway.ming.v1,Ruth (with 2 upstream artifacts),InternalA2ATask(pathway_mapping),pathway_mapping,Ruth (supervisor validation),biomarker_discovery,CONSUMED_DOWNSTREAM
+Vikram — Safety Analysis,l3.scientific.safety.safety.vikram.v1,Ruth,InternalA2ATask(safety_analysis),safety_analysis,Ruth (supervisor validation),clinical_evidence_grading,CONSUMED_DOWNSTREAM
+Fatou — Ethnomedicine Mining,l3.scientific.ethnomedicine.ethno.fatou.v1,Ruth,InternalA2ATask(ethnomedicine_analysis),ethnomedicine_analysis,Ruth (supervisor validation),clinical_evidence_grading,CONSUMED_DOWNSTREAM
+Cheng — RWE Analysis,l3.scientific.rwe.rwe.cheng.v1,Ruth,InternalA2ATask(rwe_analysis),rwe_analysis,Ruth (supervisor validation),clinical_evidence_grading,CONSUMED_DOWNSTREAM
+Rahim — Serendipity Discovery,l3.scientific.serendipity.serendipity.rahim.v1,Ruth,InternalA2ATask(serendipity_discovery),serendipity_discovery,Ruth (supervisor validation),clinical_evidence_grading,CONSUMED_DOWNSTREAM
+Yuki — Omics Analysis,l3.scientific.omics.omics.yuki.v1,Ruth,InternalA2ATask(omics_analysis),omics_analysis,Ruth (supervisor validation),biomarker_discovery,CONSUMED_DOWNSTREAM
+Priya — Biomarker Discovery,l3.scientific.biomarker.biomarker.priya.v1,Ruth (with 5 upstream artifacts),InternalA2ATask(biomarker_discovery),biomarker_discovery,Ruth (supervisor validation),translational_assessment,CONSUMED_DOWNSTREAM
+Hakim — Clinical Evidence Grading,l3.scientific.clinical.clinical.hakim.v1,Ruth (with 9 upstream artifacts),InternalA2ATask(clinical_evidence_grading),clinical_evidence_grading,Ruth (supervisor validation),translational_assessment,CONSUMED_DOWNSTREAM
+Nadia — Translational Assessment,l3.scientific.translational.translational.nadia.v1,Ruth (with 7 upstream artifacts),InternalA2ATask(translational_assessment),translational_assessment,Ruth (supervisor validation),candidate_ranking,CONSUMED_DOWNSTREAM
+Charlotte — Candidate Ranking,l3.scientific.ranking.ranking.charlotte.v1,Ruth (with 12 upstream artifacts),InternalA2ATask(candidate_ranking),candidate_ranking,Ruth (supervisor validation),canonical workflow,CONSUMED_DOWNSTREAM
