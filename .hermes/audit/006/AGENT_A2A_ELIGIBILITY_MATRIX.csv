@@ -1,0 +1,16 @@
+component,has_runtime_identity,has_real_implementation,input_dependent,has_persistence,has_governance,production_reachable,A2A_eligibility,classification
+Omar (BoundedCascadeEngine),YES,YES,YES,YES,YES (admission control),YES,A2A_REQUIRED,A2A_RUNTIME_MANAGER
+Patricia (SpecialistSupervisor),YES,YES,YES,YES,YES,YES,A2A_REQUIRED,A2A_RUNTIME_SUPERVISOR
+Raymond (DomainSupervisor),YES,YES,YES,YES,YES,YES,A2A_REQUIRED,A2A_RUNTIME_SUPERVISOR
+Grace (MissionSupervisor),YES,YES,YES,YES,YES,YES,A2A_REQUIRED,A2A_RUNTIME_SUPERVISOR
+9 Mining Agents (John-Tessa),YES,YES,YES,YES (via pipeline),YES,YES,A2A_REQUIRED,A2A_RUNTIME_SPECIALIST
+3 Adapter Engines (Daniel/Miriam/Anton),YES,YES,YES,YES,YES,YES,SHOULD_REMAIN_SERVICE,INTERNAL_SERVICE_NOT_AGENT
+13 Scientific Agents (Alexei-Charlotte),YES,NO (stubs),NO,NO,NO,NO,NOT_IMPLEMENTED,NOT_AN_AGENT
+54 Identity-only registrations,YES,NO,NO,NO,NO,NO,NOT_IMPLEMENTED,METADATA_ONLY
+run_mission_durable(),N/A,YES,N/A,YES,YES,YES,SHOULD_REMAIN_SERVICE,N/A — orchestrator
+LangGraph workflow,N/A,YES,N/A,YES,YES,YES,SHOULD_REMAIN_WORKFLOW_NODE,N/A — execution graph
+StageRouter,N/A,YES,N/A,N/A,YES,YES,SHOULD_REMAIN_SERVICE,N/A — lifecycle authority
+data_plane pipelines,N/A,YES,YES,YES,N/A,YES,SHOULD_REMAIN_SERVICE,N/A — processing services
+A2ATaskBridge,N/A,YES,N/A,N/A,N/A,YES,N/A — transport adapter,N/A — transport
+MES,N/A,YES,N/A,N/A,N/A,YES,N/A — entry boundary,N/A — boundary
+dispatch_to_agent(),N/A,YES (hardcoded),NO,NO,NO,NO,SHOULD_BE_RETIRED,DEAD_CODE

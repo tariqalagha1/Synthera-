@@ -1,0 +1,77 @@
+agent_id,name,display_name,layer,kind,parent,implementation,runtime_instance,production_reachable,current_function,A2A_capable,classification
+l0.governance.mission_control.mission.david.v1,david,David — Mission Control,0,CONTROLLER,,NONE,NO,NO,Identity only — no runtime,NO,METADATA_ONLY
+l0.governance.constitution.constitutional.celeste.v1,celeste,Celeste — Constitutional Authority,0,VALIDATOR,david,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l0.executive.portfolio.portfolio.marcus.v1,marcus,Marcus — Portfolio Authority,0,CONTROLLER,david,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l0.executive.strategy.strategy.helena.v1,helena,Helena — Strategic Direction,0,CONTROLLER,david,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l1.cascade.orchestration.supervision.omar.v1,omar,Omar — Cascade Supervision,1,CONTROLLER,,BoundedCascadeEngine,YES,YES,Admission control/depth/budget in specialist pipeline,YES (internal),A2A_RUNTIME_MANAGER
+l1.specialist.orchestration.supervision.patricia.v1,patricia,Patricia — Specialist Supervision,1,SUPERVISOR,omar,SpecialistSupervisor,YES,YES,Specialist pipeline supervisor,YES (internal),A2A_RUNTIME_SUPERVISOR
+l1.domain.orchestration.supervision.raymond.v1,raymond,Raymond — Domain Supervision,1,SUPERVISOR,omar,DomainSupervisor,YES,YES,Domain coordination,YES (internal),A2A_RUNTIME_SUPERVISOR
+l1.mission.orchestration.supervision.grace.v1,grace,Grace — Mission Supervision,1,SUPERVISOR,omar,MissionSupervisor,YES,YES,Mission-level oversight,YES (internal),A2A_RUNTIME_SUPERVISOR
+l1.governance.orchestration.supervision.victor.v1,victor,Victor — Governance Supervision,1,SUPERVISOR,omar,GovernanceSupervisor,YES,YES,Governance enforcement,YES (internal),A2A_RUNTIME_SUPERVISOR
+l1.architecture.engineering.supervision.nadia.v1,nadia,Nadia — Architecture Supervision,1,SUPERVISOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l1.engineering.engineering.supervision.felix.v1,felix,Felix — Engineering Supervision,1,SUPERVISOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l1.durable.execution.supervision.iris.v1,iris,Iris — Durable Execution Supervision,1,SUPERVISOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l1.quality.evidence.supervision.theo.v1,theo,Theo — Quality Evidence Supervision,1,SUPERVISOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l1.infrastructure.platform.supervision.lena.v1,lena,Lena — Infrastructure Supervision,1,SUPERVISOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l1.commercial.product.supervision.ivan.v1,ivan,Ivan — Product Commercial Supervision,1,SUPERVISOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l1.scientific.sci.ruth.v1,ruth,Ruth — Scientific Supervision,1,SUPERVISOR,,NONE,NO,NO,Identity only — supposed to supervise 13 agents but never called,NO,METADATA_ONLY
+l1.security.director.malcolm.v1,malcolm,Malcolm — Security Director,1,SUPERVISOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l1.appsec.security.supervision.yuki.v1,yuki-sec,Yuki — AppSec Supervision,1,SUPERVISOR,malcolm,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l1.infrasec.security.supervision.hugo.v1,hugo,Hugo — InfraSec Supervision,1,SUPERVISOR,malcolm,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l1.iam.security.supervision.clara.v1,clara,Clara — IAM Supervision,1,SUPERVISOR,malcolm,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l1.privacy.security.supervision.eva.v1,eva,Eva — Privacy Supervision,1,SUPERVISOR,malcolm,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l1.supplychain.security.supervision.otto.v1,otto,Otto — Supply Chain Security,1,SUPERVISOR,malcolm,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l1.aiagent.security.supervision.nora.v1,nora,Nora — AI Agent Security,1,SUPERVISOR,malcolm,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l1.offensive.security.supervision.kai.v1,kai,Kai — Offensive Validation,1,SUPERVISOR,malcolm,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l2.planning.mission.diana.v1,diana,Diana — Mission Planning,2,CONTROLLER,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l2.orchestration.execution.piotr.v1,piotr,Piotr — Execution Orchestration,2,CONTROLLER,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l2.coordination.finding_chain.isabel.v1,isabel,Isabel — Finding Chain Coordination,2,CONTROLLER,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l2.control.scientific_chain.tomas.v1,tomas,Tomas — Scientific Chain Control,2,CONTROLLER,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l2.routing.scientific.sofia.v1,sofia,Sofia — Scientific Routing,2,ENGINE,,scientific_router.ScientificRouter,YES,YES,Scientific routing decisions,YES (internal),WORKFLOW_NODE_NOT_AGENT
+l2.scheduling.wave.walter.v1,walter,Walter — Wave Scheduling,2,ENGINE,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l2.selection.specialist.nina.v1,nina,Nina — Specialist Selection,2,ENGINE,,SpecialistSelector,YES,YES,Specialist selection in cascade,YES (internal),A2A_RUNTIME_SPECIALIST
+l3.mining.source_discovery.john.v1,john,John — Source Discovery,3,AGENT,patricia,SourceDiscoveryAgent,YES,YES,Source discovery in specialist pipeline,YES (internal),A2A_RUNTIME_SPECIALIST
+l3.mining.structured_ingestion.sarah.v1,sarah,Sarah — Structured Ingestion,3,AGENT,patricia,IngestionAgent,YES,YES,Structured ingestion,YES (internal),A2A_RUNTIME_SPECIALIST
+l3.mining.data_quality.michael.v1,michael,Michael — Data Quality,3,AGENT,patricia,DataQualityAgent,YES,YES,Data quality checks,YES (internal),A2A_RUNTIME_SPECIALIST
+l3.mining.fact_extraction.emma.v1,emma,Emma — Fact Extraction,3,AGENT,patricia,ExtractionAgent,YES,YES,Fact extraction,YES (internal),A2A_RUNTIME_SPECIALIST
+l3.mining.entity_resolution.amir.v1,amir,Amir — Entity Resolution,3,AGENT,patricia,EntityResolutionAgent,YES,YES,Entity resolution,YES (internal),A2A_RUNTIME_SPECIALIST
+l3.mining.pattern_mining.lina.v1,lina,Lina — Pattern Mining,3,AGENT,patricia,PatternMiningAgent,YES,YES,Pattern mining,YES (internal),A2A_RUNTIME_SPECIALIST
+l3.mining.evidence_correlation.amina.v1,amina,Amina — Evidence Correlation,3,AGENT,patricia,EvidenceAgent,YES,YES,Evidence correlation,YES (internal),A2A_RUNTIME_SPECIALIST
+l3.mining.evidence_enrichment.rosa.v1,rosa,Rosa — Evidence Enrichment,3,AGENT,patricia,EnrichmentAgent,YES,YES,Evidence enrichment,YES (internal),A2A_RUNTIME_SPECIALIST
+l3.mining.finding_verification.tessa.v1,tessa,Tessa — Finding Verification,3,AGENT,patricia,VerificationAgent,YES,YES,Finding verification,YES (internal),A2A_RUNTIME_SPECIALIST
+l3.adapters.evidence.daniel.v1,daniel,Daniel — Evidence Engine,3,ADAPTER,raymond,EvidenceAdapter,YES,YES,Evidence adapter engine,YES (internal),INTERNAL_SERVICE_NOT_AGENT
+l3.adapters.mechanism.miriam.v1,miriam,Miriam — Mechanism Engine,3,ADAPTER,raymond,MechanismAdapter,YES,YES,Mechanism adapter engine,YES (internal),INTERNAL_SERVICE_NOT_AGENT
+l3.adapters.asset.anton.v1,anton,Anton — Asset Engine,3,ADAPTER,raymond,AssetAdapter,YES,YES,Asset adapter engine,YES (internal),INTERNAL_SERVICE_NOT_AGENT
+l3.scientific.literature.alexei.v1,alexei,Alexei — Literature Analysis,3,AGENT,ruth,LiteratureAnalysisAgent,YES,NO (stub),Hardcoded Metformin stub,NO,HARD_CODED_STUB
+l3.scientific.mechanism.klaus.v1,klaus,Klaus — Mechanism Analysis,3,AGENT,ruth,MechanismAnalysisAgent,YES,NO (stub),Hardcoded Metformin stub,NO,HARD_CODED_STUB
+l3.scientific.target.lucia.v1,lucia,Lucia — Target Identification,3,AGENT,ruth,TargetIdentificationAgent,YES,NO (stub),Hardcoded Metformin stub,NO,HARD_CODED_STUB
+l3.scientific.pathway.ming.v1,ming,Ming — Pathway Mapping,3,AGENT,ruth,PathwayMappingAgent,YES,NO (stub),Hardcoded Metformin stub,NO,HARD_CODED_STUB
+l3.scientific.safety.vikram.v1,vikram,Vikram — Safety Analysis,3,AGENT,ruth,SafetyAnalysisAgent,YES,NO (stub),Hardcoded Metformin stub,NO,HARD_CODED_STUB
+l3.scientific.ethnomedicine.fatou.v1,fatou,Fatou — Ethnomedicine Mining,3,AGENT,ruth,EthnomedicineAgent,YES,NO (stub),Hardcoded Metformin stub,NO,HARD_CODED_STUB
+l3.scientific.rwe.cheng.v1,cheng,Cheng — RWE Analysis,3,AGENT,ruth,RealWorldEvidenceAgent,YES,NO (stub),Hardcoded Metformin stub,NO,HARD_CODED_STUB
+l3.scientific.serendipity.rahim.v1,rahim,Rahim — Serendipity Discovery,3,AGENT,ruth,SerendipityAgent,YES,NO (stub),Hardcoded Metformin stub,NO,HARD_CODED_STUB
+l3.scientific.omics.yuki.v1,yuki-sci,Yuki — Omics Analysis,3,AGENT,ruth,OmicsAnalysisAgent,YES,NO (stub),Hardcoded Metformin stub,NO,HARD_CODED_STUB
+l3.scientific.biomarker.priya.v1,priya,Priya — Biomarker Discovery,3,AGENT,ruth,BiomarkerDiscoveryAgent,YES,NO (stub),Hardcoded Metformin stub,NO,HARD_CODED_STUB
+l3.scientific.clinical.hakim.v1,hakim,Hakim — Clinical Evidence Grading,3,AGENT,ruth,ClinicalEvidenceGradingAgent,YES,NO (stub),Hardcoded Metformin stub,NO,HARD_CODED_STUB
+l3.scientific.translational.nadia.v1,nadia-sci,Nadia — Translational Assessment,3,AGENT,ruth,TranslationalAssessmentAgent,YES,NO (stub),Hardcoded Metformin stub,NO,HARD_CODED_STUB
+l3.scientific.ranking.charlotte.v1,charlotte,Charlotte — Candidate Ranking,3,AGENT,ruth,CandidateRankingAgent,YES,NO (stub),Hardcoded Metformin stub (rank() not analyze()),NO,HARD_CODED_STUB
+l4.quality.pre_execution.maria.v1,maria,Maria — Pre-Execution Authorization,4,VALIDATOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l4.quality.claim_classification.julia.v1,julia,Julia — Claim Classification,4,VALIDATOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l4.quality.asset_validation.leon.v1,leon,Leon — Asset Validation,4,VALIDATOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l4.quality.independent_verification.alice.v1,alice,Alice — Independent Verification,4,VALIDATOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l4.quality.termination.xavier.v1,xavier,Xavier — Termination Evaluation,4,VALIDATOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l4.quality.reality_check.simone.v1,simone,Simone — Reality Checking,4,VALIDATOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l5.recovery.job_recovery.alex.v1,alex,Alex — Job Recovery,5,VALIDATOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l5.recovery.retry_management.karim.v1,karim,Karim — Retry Management,5,VALIDATOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l5.recovery.checkpoint.yara.v1,yara,Yara — Checkpoint Management,5,VALIDATOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l5.recovery.failure_isolation.petra.v1,petra,Petra — Failure Isolation,5,VALIDATOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l5.recovery.idempotency.ida.v1,ida,Ida — Idempotency Guard,5,VALIDATOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l5.recovery.state_machine.lars.v1,lars,Lars — Operational State Machine,5,SERVICE,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l6.monitoring.circuit_breaker.soren.v1,soren,Soren — Circuit Breaking,6,MONITOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l6.monitoring.duplicate_detection.erik.v1,erik,Erik — Duplicate Detection,6,MONITOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l6.monitoring.event_persistence.greta.v1,greta,Greta — Event Persistence,6,MONITOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l6.monitoring.platform_watchdog.olga.v1,olga,Olga — Platform Watchdog,6,MONITOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l6.monitoring.anomaly_detection.noor.v1,noor,Noor — Anomaly Detection,6,MONITOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l6.monitoring.dependency.bjorn.v1,bjorn,Bjorn — Dependency Monitoring,6,MONITOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l6.monitoring.tenant_health.freya.v1,freya,Freya — Tenant Health Monitoring,6,MONITOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY
+l6.monitoring.execution_state.ravi.v1,ravi,Ravi — Execution State Tracking,6,MONITOR,,NONE,NO,NO,Identity only,NO,METADATA_ONLY

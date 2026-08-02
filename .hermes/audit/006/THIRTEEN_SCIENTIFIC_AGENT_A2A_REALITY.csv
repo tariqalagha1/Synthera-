@@ -1,0 +1,14 @@
+agent_name,implementation_exists,workflow_equivalent,data_plane_equivalent,current_A2A_interface,live_retrieval,typed_output,persistence,downstream_consumer,production_reachable,classification
+Alexei (Literature),YES (stub),YES (node_discovery_literature),YES (LiteraturePipeline),dispatch_to_agent(),NO,YES (structurally),NO,NO (stub never called),NO,ROUTES_TO_STUB
+Klaus (Mechanism),YES (stub),YES (node_discovery_mechanism),YES (MechanismPipeline),dispatch_to_agent(),NO,YES,NO,NO,NO,ROUTES_TO_STUB
+Lucia (Target),YES (stub),NO,NO,dispatch_to_agent(),NO,YES,NO,NO,NO,REGISTERED_BUT_UNUSED
+Ming (Pathway),YES (stub),NO,NO,dispatch_to_agent(),NO,YES,NO,NO,NO,REGISTERED_BUT_UNUSED
+Vikram (Safety),YES (stub),NO,NO,dispatch_to_agent(),NO,YES,NO,NO,NO,REGISTERED_BUT_UNUSED
+Fatou (Ethnomedicine),YES (stub),YES (node_discovery_ethnomedicine),YES (EthnomedicinePipeline),dispatch_to_agent(),NO,YES,NO,NO,NO,ROUTES_TO_STUB
+Cheng (RWE),YES (stub),YES (node_discovery_rwe),YES (RWEPipeline),dispatch_to_agent(),NO,YES,NO,NO,NO,ROUTES_TO_STUB
+Rahim (Serendipity),YES (stub),YES (node_discovery_serendipity),YES (SerendipityPipeline),dispatch_to_agent(),NO,YES,NO,NO,NO,ROUTES_TO_STUB
+Yuki (Omics),YES (stub),YES (node_discovery_omics),YES (OmicsPipeline),dispatch_to_agent(),NO,YES,NO,NO,NO,ROUTES_TO_STUB
+Priya (Biomarker),YES (stub),NO,NO,dispatch_to_agent(),NO,YES,NO,NO,NO,REGISTERED_BUT_UNUSED
+Hakim (Clinical),YES (stub),NO,NO,dispatch_to_agent(),NO,YES,NO,NO,NO,REGISTERED_BUT_UNUSED
+Nadia (Translational),YES (stub),YES (node_discovery_translational),YES (TranslationalPipeline),dispatch_to_agent(),NO,YES,NO,NO,NO,ROUTES_TO_STUB
+Charlotte (Ranking),YES (stub),YES (node_ranking),YES (PortfolioPipeline),dispatch_to_agent(),NO (rank() not analyze()),YES (rank()),NO,NO,NO,REGISTERED_BUT_UNUSED

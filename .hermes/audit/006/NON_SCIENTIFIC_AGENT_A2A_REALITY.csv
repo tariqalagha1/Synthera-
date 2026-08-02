@@ -1,0 +1,18 @@
+# Non-Scientific Agent A2A Reality — AUDIT-006 Part 12
+
+| agent,type,receives_tasks,should_use_A2A,should_remain_service,can_block,produces_artifacts,classification
+| Omar,Cascade Manager,YES (via BoundedCascadeEngine),YES (internal),NO,YES (admission),YES (rejection decisions),REAL_ACTOR_A2A_READY
+| Patricia,Specialist Supervisor,YES (via SpecialistSupervisor),YES (internal),NO,YES,YES,REAL_ACTOR_A2A_READY
+| Raymond,Domain Supervisor,YES (via DomainSupervisor),YES (internal),NO,YES,YES,REAL_ACTOR_A2A_READY
+| Grace,Mission Supervisor,YES (via MissionSupervisor),YES (internal),NO,YES,YES,REAL_ACTOR_A2A_READY
+| Victor,Governance Supervisor,YES (via GovernanceSupervisor),YES (internal),NO,YES,YES,REAL_ACTOR_A2A_READY
+| Nina,Specialist Selector,YES (via SpecialistSelector),YES (internal),SHOULD_REMAIN_SERVICE,NO,YES,REAL_ACTOR_A2A_READY
+| 9 Mining Agents,Specialists,YES (specialist pipeline),YES (internal),NO,NO,YES,REAL_ACTOR_A2A_READY
+| 3 Adapter Engines,Engines,YES (data_plane),NO,SHOULD_REMAIN_SERVICE,NO,YES,INTERNAL_SERVICE
+| Ruth (Scientific),Supervisor,NO (METADATA ONLY),YES (when implemented),NO,YES (when real),YES (when real),NEEDS_IMPLEMENTATION
+| Malcolm (Security),Supervisor,NO,NO (metadata),NO,NO,NO,IDENTITY_ONLY
+| Security sub-supervisors,Supervisors,NO,NO,NO,NO,NO,IDENTITY_ONLY
+| L2 Controllers (Diana etc.),Controllers,NO,NO,NO,NO,NO,IDENTITY_ONLY
+| L4 Quality Validators,Validators,NO,NO (when implemented),NO,YES (when real),YES (when real),NEEDS_IMPLEMENTATION
+| L5 Recovery,Validators,NO,NO (should be services),NO,YES (when real),YES (when real),SHOULD_REMAIN_SERVICE
+| L6 Monitoring,Monitors,NO,NO (should be services),NO,NO,YES,SHOULD_REMAIN_SERVICE
