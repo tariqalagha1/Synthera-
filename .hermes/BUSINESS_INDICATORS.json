@@ -1,0 +1,127 @@
+{
+  "mission": "SYNTHERA-NATIVE-A2A-MCP-PLANE-001",
+  "date": "2026-08-02",
+  "indicators": [
+    {
+      "name": "scientific_domains_covered",
+      "value": 13,
+      "baseline": 3,
+      "unit": "agents",
+      "calculation": "Agent count in runtime_identity_bootstrap.py L3_IDENTITIES under Ruth",
+      "evidence": "34/34 scientific agent tests pass",
+      "confidence": "HIGH",
+      "limitation": "Simulated data, not live engines"
+    },
+    {
+      "name": "total_agents_registered",
+      "value": 83,
+      "baseline": 70,
+      "unit": "agents",
+      "calculation": "bootstrap_agent_registry() count",
+      "evidence": "All 83 resolve successfully",
+      "confidence": "HIGH",
+      "limitation": "Some agents have no runtime instance"
+    },
+    {
+      "name": "external_agent_skills_exposed",
+      "value": 17,
+      "baseline": 6,
+      "unit": "skills",
+      "calculation": "AGENT_CARD_DICT skills count",
+      "evidence": "Agent Card conformance test",
+      "confidence": "HIGH",
+      "limitation": "Not tested against real A2A clients"
+    },
+    {
+      "name": "interoperability_tests_passing",
+      "value": 49,
+      "baseline": 0,
+      "unit": "tests",
+      "calculation": "pytest test_interoperability_plane.py count",
+      "evidence": "49/49 pass",
+      "confidence": "HIGH",
+      "limitation": "Single-machine testing only"
+    },
+    {
+      "name": "scientific_agent_tests_passing",
+      "value": 34,
+      "baseline": 0,
+      "unit": "tests",
+      "calculation": "pytest test_scientific_agents.py count",
+      "evidence": "34/34 pass",
+      "confidence": "HIGH",
+      "limitation": "Simulated data"
+    },
+    {
+      "name": "mission_execution_time_seconds",
+      "value": 5,
+      "baseline": 5,
+      "unit": "seconds",
+      "calculation": "Wall clock from submit to status=completed for simple missions",
+      "evidence": "Runtime execution in test suite",
+      "confidence": "MEDIUM",
+      "limitation": "Single drug-disease pair, no concurrent load"
+    },
+    {
+      "name": "artifacts_per_mission",
+      "value": 3,
+      "baseline": 0,
+      "unit": "artifacts",
+      "calculation": "MissionExecutionService._extract_artifacts() count",
+      "evidence": "Artifact retrieval tests",
+      "confidence": "HIGH",
+      "limitation": "Artifact types are fixed (executive_summary, stakeholder_packages, scientific_claims)"
+    },
+    {
+      "name": "injection_detection_patterns",
+      "value": 12,
+      "baseline": 0,
+      "unit": "patterns",
+      "calculation": "Pattern list in InjectionGuard._INJECTION_PATTERNS",
+      "evidence": "4/4 injection guard tests pass",
+      "confidence": "HIGH",
+      "limitation": "Static pattern list, not ML-based detection"
+    },
+    {
+      "name": "tenant_isolation_layers",
+      "value": 3,
+      "baseline": 0,
+      "unit": "layers",
+      "calculation": "MissionExecutionService + MCPIntegrationService + EnterpriseEnforcer",
+      "evidence": "4/4 tenant isolation tests pass",
+      "confidence": "HIGH",
+      "limitation": "Single-tenant testing only"
+    },
+    {
+      "name": "delegation_policy_gates",
+      "value": 5,
+      "baseline": 0,
+      "unit": "gates",
+      "calculation": "A2AClient.delegate() checks: approval, tenant, skill, depth, budget",
+      "evidence": "5/5 delegation tests pass",
+      "confidence": "HIGH",
+      "limitation": "No real external agents registered"
+    },
+    {
+      "name": "estimated_ai_cost_per_mission_usd",
+      "value": 0.25,
+      "baseline": null,
+      "unit": "USD",
+      "calculation": "Estimate based on 5-10K tokens at $0.015-0.075/1K tokens (GPT-4/Claude tier)",
+      "evidence": "Not measured — model inference cost estimate",
+      "confidence": "LOW",
+      "limitation": "Not measured with real models or data"
+    },
+    {
+      "name": "estimated_poc_price_usd",
+      "value": 45000,
+      "baseline": null,
+      "unit": "USD",
+      "calculation": "Market-informed assumption: 6-8 weeks scientist time equivalent",
+      "evidence": "Not validated — no customer has paid",
+      "confidence": "LOW",
+      "limitation": "Pricing hypothesis only"
+    }
+  ],
+  "notes": "All cost and pricing indicators are estimates or assumptions. No customer data exists. Benchmarks are based on internal baselines only."
+}

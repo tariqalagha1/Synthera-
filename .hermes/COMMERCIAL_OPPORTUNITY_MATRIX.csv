@@ -1,0 +1,11 @@
+opportunity,target_customer,required_capability,time_to_readiness,revenue_model,strategic_value,main_risk,priority
+Drug repurposing platform,Biotech with shelved assets,Live data engine wiring,3-6 months,POC → Annual license,Core product — direct path to revenue,Scientific accuracy unvalidated,NOW
+University research platform,Academic medical centers,Minimal UI + documentation,6-12 months,Grant-funded POC → Subscription,Validation partners + publications,Low revenue per customer,NOW
+Evidence intelligence SaaS,Pharma/biotech research teams,Web UI + cloud deployment + SSO,12 months,Monthly subscription ($2-5K),Scalable recurring revenue,Long sales cycle for enterprise,NEXT
+Clinical development decision support,CROs and pharma clinical teams,Regulatory consultation + GxP compliance,18 months,Per-engagement ($25-100K),High-value decisions — clear ROI,Regulatory complexity + long validation,NEXT
+Portfolio prioritization platform,Pharma portfolio management,Custom workflow + enterprise deployment,12-18 months,Annual license ($200-500K),Strategic and sticky — integrated into decision process,Enterprise sales complexity,NEXT
+API licensing,AI platform companies,API gateway + rate limiting + documentation,12-18 months,Per-call pricing ($0.10-1.00),Scalable — low-touch revenue,Commoditization risk — thin margins,LATER
+Scientific due diligence platform,Investment firms and VCs,Financial overlay + market analysis,18-24 months,Per-report ($5-25K),Niche high-value — clear buyer,Small market — limited scale,LATER
+Regulatory evidence packages,Pharma regulatory affairs,GxP validation + 21 CFR Part 11 + eCTD export,24+ months,Per-submission ($50-200K),Very high barrier — very high value,Extremely long validation cycle,LATER
+Nutraceutical discovery platform,Supplement and functional food companies,Limited — lower regulatory bar,12-18 months,Subscription ($1-3K/month),Lower barrier than pharma — faster revenue,Smaller market — lower contract values,LATER
+White-label licensing,Healthcare AI platforms,API + branding + documentation,18-24 months,Revenue share (15-30%),Channel leverage — partner sells, Loss of brand — partner dependency,DO NOT PURSUE YET
