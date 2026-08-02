@@ -1,0 +1,11 @@
+location,line,content,classification,note
+_classify_drug return,189,"return 'UNKNOWN'",FIXED,No longer defaults to AMPK
+_get_pathways fallback,192-194,"if UNKNOWN: return []; else .get(drug_class, [])",FIXED,No longer falls back to KNOWN_PATHWAYS['AMPK']
+BiologicalProcessNode default,228,"drug_class = 'UNKNOWN'",FIXED,No longer starts with AMPK
+BiologicalProcessNode fallback,237,"PROCESS_MAP.get(drug_class, [])",FIXED,No longer falls back to PROCESS_MAP['AMPK']
+_classify_drug AMPK match,175,"return 'AMPK' (conditional)",SAFE,"Only returns AMPK when 'ampk' found in graph predictions — evidence-driven"
+_classify_drug AMPK lit match,183,"return 'AMPK' (conditional)",SAFE,"Only returns AMPK when 'ampk' found in literature abstracts — evidence-driven"
+BiologicalProcessNode AMPK match,233,"drug_class = 'AMPK' (conditional)",SAFE,"Only sets AMPK when 'ampk' found in predictions — evidence-driven"
+Metformin conditional branch,425-445,"if 'metformin' in drug_name: [...]",SCOPED_CORRECTLY,"Only activates for Metformin — competing mechanisms are literature-informed"
+"KNOWN_PATHWAYS['AMPK']",117,"['AMPK signaling', 'mTOR pathway'...]",REFERENCE_DATA,Still present as reference data — only accessed when drug IS classified as AMPK
+"PROCESS_MAP['AMPK']",201-207,"[Cellular energy homeostasis...]",REFERENCE_DATA,Still present as reference data — only accessed when drug IS classified as AMPK
