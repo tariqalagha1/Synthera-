@@ -1,0 +1,15 @@
+agent_name,class_level_vars,mutable_class_vars,instance_vars,mutable_instance_vars,has_cache,has_last_result,retains_state_between_calls,classification
+Alexei,"['agent_id','agent_name','domain']",NONE,[],NONE,NO,NO,NO,STATELESS
+Klaus,"['agent_id','agent_name','domain']",NONE,[],NONE,NO,NO,NO,STATELESS
+Lucia,"['agent_id','agent_name','domain']",NONE,[],NONE,NO,NO,NO,STATELESS
+Ming,"['agent_id','agent_name','domain']",NONE,[],NONE,NO,NO,NO,STATELESS
+Vikram,"['agent_id','agent_name','domain']",NONE,[],NONE,NO,NO,NO,STATELESS
+Fatou,"['agent_id','agent_name','domain']",NONE,[],NONE,NO,NO,NO,STATELESS
+Cheng,"['agent_id','agent_name','domain']",NONE,[],NONE,NO,NO,NO,STATELESS
+Rahim,"['agent_id','agent_name','domain']",NONE,[],NONE,NO,NO,NO,STATELESS
+Yuki,"['agent_id','agent_name','domain']",NONE,[],NONE,NO,NO,NO,STATELESS
+Priya,"['agent_id','agent_name','domain']",NONE,[],NONE,NO,NO,NO,STATELESS
+Hakim,"['agent_id','agent_name','domain']",NONE,[],NONE,NO,NO,NO,STATELESS
+Nadia,"['agent_id','agent_name','domain']",NONE,[],NONE,NO,NO,NO,STATELESS
+Charlotte,"['agent_id','agent_name','domain']",NONE,[],NONE,NO,NO,NO,STATELESS
+SCIENTIFIC_AGENTS dict,N/A,module-level dict (mutable singleton),N/A,N/A,N/A,N/A,N/A,SHARED_MUTABLE_STATE (holds agent instances, not per-mission data)

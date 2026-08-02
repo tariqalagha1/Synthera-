@@ -1,0 +1,8 @@
+store_name,store_type,data_types,has_mission_id,has_tenant_id,has_workflow_id,has_user_id,has_agent_id,record_count_estimate,isolation_enforced,retention_policy,reuse_policy,deletion_policy,read_path,write_path,classification
+/tmp/syn_*.db,SQLite,missions+checkpoints+evidence+audit,YES,YES,YES (in checkpoint),NO,NO,~100 total,mission_id in WHERE clause,TEMP (in /tmp),NO CROSS-MISSION REUSE,rm /tmp file,RuntimeStore (runtime_store.py),RuntimeStore,WELL-ISOLATED
+/tmp/syn_audit_test.db,SQLite,missions+checkpoints+evidence+audit,YES,YES,YES,NO,NO,60 evidence+30 checkpoints,mission_id in WHERE clause,TEMP,NO,Auto-cleanup on mission complete,RuntimeStore,RuntimeStore,WELL-ISOLATED
+/tmp/pytest-of-u4s/*.db,SQLite,pytest test databases,YES,YES,YES,NO,NO,varies,per-test isolation,TEMP,N/A,deleted after test,pytest fixtures,pytest,WELL-ISOLATED
+.hermes/fibrate/,filesystem,MD+CSV+JSON reports,NO (fake),NO,NO,NO,NO,5,NO — flat files,PERMANENT,NONE (manual),manual,write_file,Hermes-only,ORIGIN_UNVERIFIED
+.hermes/audit/,filesystem,audit reports,NO,NO,NO,NO,NO,34,N/A,PERMANENT,NONE,manual,N/A,audit tool,READ_ONLY_REFERENCE
+src/synthera/enterprise/scientific_agents/,Python,agent classes+instances,N/A,N/A,N/A,N/A,YES (agent_id),13 agents,N/A (source code),N/A,N/A,N/A,import,import,N/A
+workflow.py global _runtime_store,Python,module-level RuntimeStore ref,N/A,N/A,N/A,N/A,NO,1 global,N/A,PER_PROCESS,reset per import,SET to None per run,_set_runtime_store,_runtime_store,POTENTIAL_CONTAMINATION (global, but reset per mission)

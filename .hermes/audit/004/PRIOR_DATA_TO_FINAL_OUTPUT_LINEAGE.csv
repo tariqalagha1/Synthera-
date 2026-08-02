@@ -1,0 +1,21 @@
+value,origin_type,origin_file,origin_function,appears_in_agents,appears_in_workflow,appears_in_reports,appears_in_output,contamination_pathway
+"HR 0.72 (95% CI 0.58–0.89)",HARDCODED_LITERAL,implementations.py,LiteratureAnalysisAgent.analyze,YES,NO,NO,ONLY_IF_AGENT_CALLED,Agent→caller
+"47 studies",HARDCODED_LITERAL,implementations.py,LiteratureAnalysisAgent.analyze,YES,NO,NO,ONLY_IF_AGENT_CALLED,Agent→caller
+"28450 patients",HARDCODED_LITERAL,implementations.py,LiteratureAnalysisAgent.analyze,YES,NO,NO,ONLY_IF_AGENT_CALLED,Agent→caller
+"AMPK activator / mitochondrial complex I inhibitor",HARDCODED_LITERAL,implementations.py,MechanismAnalysisAgent.analyze,YES,NO,NO,ONLY_IF_AGENT_CALLED,Agent→caller
+"AMPK (PRKAA1/PRKAA2)",HARDCODED_LITERAL,implementations.py,MechanismAnalysisAgent.analyze,YES,NO,NO,ONLY_IF_AGENT_CALLED,Agent→caller
+"P54646",HARDCODED_LITERAL,implementations.py,TargetIdentificationAgent.analyze,YES,NO,NO,ONLY_IF_AGENT_CALLED,Agent→caller
+"druggability_score=0.91",HARDCODED_LITERAL,implementations.py,TargetIdentificationAgent.analyze,YES,NO,NO,ONLY_IF_AGENT_CALLED,Agent→caller
+"Metformin as known_ligands entry",HARDCODED_LITERAL,implementations.py,TargetIdentificationAgent.analyze,YES,NO,NO,ONLY_IF_AGENT_CALLED,Agent→caller
+"AMPK signaling pathway (hsa04150)",HARDCODED_LITERAL,implementations.py,PathwayMappingAgent.analyze,YES,NO,NO,ONLY_IF_AGENT_CALLED,Agent→caller
+"GI intolerance / lactic acidosis / B12 deficiency",HARDCODED_LITERAL,implementations.py,SafetyAnalysisAgent.analyze,YES,NO,NO,ONLY_IF_AGENT_CALLED,Agent→caller
+"Galega officinalis / galegine",HARDCODED_LITERAL,implementations.py,EthnomedicineAgent.analyze,YES,NO,NO,ONLY_IF_AGENT_CALLED,Agent→caller
+"HR 0.68 / 156200 patients",HARDCODED_LITERAL,implementations.py,RealWorldEvidenceAgent.analyze,YES,NO,NO,ONLY_IF_AGENT_CALLED,Agent→caller
+"AMPK upregulation 2.3-fold",HARDCODED_LITERAL,implementations.py,OmicsAnalysisAgent.analyze,YES,NO,NO,ONLY_IF_AGENT_CALLED,Agent→caller
+"p-AMPK(Thr172) / AUC 0.87 / sens 0.84 / spec 0.79",HARDCODED_LITERAL,implementations.py,BiomarkerDiscoveryAgent.analyze,YES,NO,NO,ONLY_IF_AGENT_CALLED,Agent→caller
+"STRONG recommendation / 6 evidence domains",HARDCODED_LITERAL,implementations.py,ClinicalEvidenceGradingAgent.analyze,YES,NO,NO,ONLY_IF_AGENT_CALLED,Agent→caller
+"500-2000 mg/day / 505(b)(2) / ADVANCED readiness",HARDCODED_LITERAL,implementations.py,TranslationalAssessmentAgent.analyze,YES,NO,NO,ONLY_IF_AGENT_CALLED,Agent→caller
+"composite_score=0.76 / patent_expired",HARDCODED_LITERAL,implementations.py,CandidateRankingAgent.rank,YES,NO,NO,ONLY_IF_AGENT_CALLED,Agent→caller
+"AMPK # default for metformin",DEFAULT_RETURN,mechanism.py,_get_target_class,NO,YES,NO,YES (if mechanism node runs),workflow node→state→synthesis→output
+"target_molecule='Metformin'",DEFAULT_PARAMETER,commercial_types.py,CommercialOpportunity,NO,NO,NO,YES (if commercial analysis runs without explicit molecule),commercial analysis→business report
+"if 'metformin' in drug_name: [...]",CONDITIONAL_BRANCH,mechanism.py,analyze,NO,YES,NO,YES (if metformin is drug),workflow→mechanism node→output
