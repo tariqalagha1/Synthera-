@@ -230,6 +230,8 @@ class ControlState(BaseModel):
     evidence_persisted: int = 0
     evidence_failed: int = 0
     retrieval_queries: list[str] = Field(default_factory=list)
+    # Wave 002: Governed A2A Scientific Chain result
+    a2a_cascade_result: dict = Field(default_factory=dict)
 
 
 class AuditState(BaseModel):

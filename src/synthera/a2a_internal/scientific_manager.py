@@ -2,8 +2,7 @@
 
 The L2 Scientific Manager decomposes scientific missions into domain tasks,
 dispatches them through the supervisor hierarchy, and aggregates results.
-
-This is the bridge between the LangGraph workflow and the internal A2A agent fabric.
+Supports sequential inter-agent artifact chain: Literature → Mechanism → Target → Pathway.
 """
 
 from __future__ import annotations
@@ -35,15 +34,34 @@ class ManagementDecision:
 class L2ScientificManager:
     """L2 Scientific Manager — decomposes missions and coordinates domain work.
 
-    Identity: l2.scientific.management.coordination.{name}.v1
+    Identity: l2.scientific.management.coordination.{name}.v1  (Soren)
 
     Sits between the LangGraph workflow and Ruth (L1 Scientific Supervisor).
     Does not perform scientific analysis directly.
+
+    Wave 002: supports 4-domain sequential chain:
+      literature_analysis → mechanism_analysis → target_identification → pathway_mapping
     """
 
     agent_id = "l2.scientific.management.coordination.soren.v1"
     agent_name = "Soren — Scientific Coordination Manager"
     domain = "scientific.management"
+
+    # Wave 002: full 4-domain chain
+    SCIENTIFIC_DOMAINS = [
+        "literature_analysis",
+        "mechanism_analysis",
+        "target_identification",
+        "pathway_mapping",
+    ]
+
+    # Artifact dependency chain: each domain consumes the previous domain's artifact
+    DOMAIN_INPUTS = {
+        "literature_analysis": [],                    # No upstream dependency
+        "mechanism_analysis": ["literature_analysis"],  # Klaus needs Alexei
+        "target_identification": ["literature_analysis", "mechanism_analysis"],  # Lucia needs both
+        "pathway_mapping": ["mechanism_analysis", "target_identification"],      # Ming needs Klaus + Lucia
+    }
 
     def __init__(self):
         self._decisions: list[ManagementDecision] = []
@@ -61,13 +79,10 @@ class L2ScientificManager:
     ) -> dict[str, Any]:
         """Create a scientific work plan for a mission.
 
-        Current wave: only literature domain.
-        Future waves: multiple domains dispatched in parallel.
+        Wave 002: supports up to 4 domains in sequential chain.
         """
         if domains is None:
-            domains = ["literature_analysis"]
-
-        parent_task_id = f"PTASK-{uuid4().hex[:6]}"
+            domains = list(self.SCIENTIFIC_DOMAINS)
 
         return {
             "plan_id": f"SPLAN-{uuid4().hex[:6]}",
@@ -76,7 +91,7 @@ class L2ScientificManager:
             "tenant_id": tenant_id,
             "drug_name": drug_name,
             "disease_name": disease_name,
-            "parent_task_id": parent_task_id,
+            "parent_task_id": f"PTASK-{uuid4().hex[:6]}",
             "domains": domains,
             "manager_id": self.agent_id,
             "supervisor_id": "l1.scientific.sci.ruth.v1",
@@ -84,14 +99,67 @@ class L2ScientificManager:
             "created_at": datetime.now(timezone.utc).isoformat(),
         }
 
+    def execute_scientific_chain(
+        self,
+        plan: dict,
+        supervisor_instance: Any,  # Ruth
+        drug_name: str,
+        disease_name: str,
+    ) -> dict[str, Any]:
+        """Execute all 4 domains sequentially with inter-agent artifact flow.
+
+        Each domain consumes previous domain's validated artifact through
+        the task.input_artifact_ids chain.
+        """
+        chain_results: dict[str, InternalA2AArtifact | None] = {}
+
+        for domain in self.SCIENTIFIC_DOMAINS:
+            if domain not in plan.get("domains", []):
+                self._record_decision("block", "", f"Domain {domain} not in plan")
+                chain_results[domain] = None
+                continue
+
+            # Build input artifact IDs from upstream domains
+            input_artifact_ids = []
+            for upstream_domain in self.DOMAIN_INPUTS.get(domain, []):
+                upstream_artifact = chain_results.get(upstream_domain)
+                if upstream_artifact and upstream_artifact.validation_status in (
+                    ArtifactValidationStatus.VALID, ArtifactValidationStatus.PARTIAL,
+                ):
+                    input_artifact_ids.append(upstream_artifact.artifact_id)
+
+            # If a required upstream artifact is missing, block dependent execution
+            required_upstream = self.DOMAIN_INPUTS.get(domain, [])
+            for upstream in required_upstream:
+                if chain_results.get(upstream) is None:
+                    self._record_decision(
+                        "block", "",
+                        f"Upstream domain {upstream} failed — cannot execute {domain}"
+                    )
+                    chain_results[domain] = None
+                    continue
+
+            # Delegate to supervisor
+            artifact = self.delegate_to_supervisor(
+                plan, domain, supervisor_instance,
+                drug_name, disease_name, input_artifact_ids,
+            )
+
+            chain_results[domain] = artifact
+
+        return self._build_chain_summary(chain_results, plan)
+
     def delegate_to_supervisor(
         self,
         plan: dict,
         domain: str,
         supervisor_instance: Any,  # Ruth
+        drug_name: str = "",
+        disease_name: str = "",
+        input_artifact_ids: list[str] | None = None,
     ) -> InternalA2AArtifact | None:
         """Delegate one domain to Ruth and return validated result."""
-        if domain != "literature_analysis":
+        if domain not in self.SCIENTIFIC_DOMAINS:
             self._record_decision("escalate", "", f"Domain {domain} not implemented")
             return None
 
@@ -99,15 +167,20 @@ class L2ScientificManager:
             mission_id=plan["mission_id"],
             workflow_id=plan["workflow_id"],
             tenant_id=plan["tenant_id"],
-            drug_name=plan["drug_name"],
-            disease_name=plan["disease_name"],
+            drug_name=drug_name or plan.get("drug_name", ""),
+            disease_name=disease_name or plan.get("disease_name", ""),
             parent_task_id=plan["parent_task_id"],
             manager_id=self.agent_id,
             capability_id=domain,
+            input_artifact_ids=input_artifact_ids or [],
         )
 
         if task is None or artifact is None:
-            self._record_decision("block", task.task_id if task else "", f"Supervisor could not complete domain {domain}")
+            self._record_decision(
+                "block",
+                task.task_id if task else "",
+                f"Supervisor could not complete domain {domain}"
+            )
             return None
 
         self._active_tasks[task.task_id] = task
@@ -120,6 +193,53 @@ class L2ScientificManager:
         self._results[domain] = artifact
         self._record_decision("complete", task.task_id, f"Domain {domain} completed")
         return artifact
+
+    def _build_chain_summary(
+        self,
+        chain_results: dict[str, InternalA2AArtifact | None],
+        plan: dict,
+    ) -> dict[str, Any]:
+        """Build aggregate summary of the scientific chain."""
+        completed = []
+        failed = []
+        total_evidence = 0
+
+        for domain, artifact in chain_results.items():
+            if artifact is not None:
+                completed.append(domain)
+                total_evidence += len(artifact.evidence_ids)
+            else:
+                failed.append(domain)
+
+        return {
+            "manager_id": self.agent_id,
+            "mission_id": plan["mission_id"],
+            "domains_requested": plan.get("domains", []),
+            "domains_completed": completed,
+            "domains_failed": failed,
+            "total_evidence_ids": total_evidence,
+            "artifacts": {
+                k: v.to_dict() for k, v in chain_results.items() if v is not None
+            },
+            "literature_artifact": (
+                chain_results.get("literature_analysis").to_dict()
+                if chain_results.get("literature_analysis") else None
+            ),
+            "mechanism_artifact": (
+                chain_results.get("mechanism_analysis").to_dict()
+                if chain_results.get("mechanism_analysis") else None
+            ),
+            "target_artifact": (
+                chain_results.get("target_identification").to_dict()
+                if chain_results.get("target_identification") else None
+            ),
+            "pathway_artifact": (
+                chain_results.get("pathway_mapping").to_dict()
+                if chain_results.get("pathway_mapping") else None
+            ),
+            "chain_complete": len(failed) == 0,
+            "partial_failure": len(failed) > 0,
+        }
 
     def aggregate_results(self) -> dict[str, Any]:
         """Aggregate all domain results for return to workflow."""

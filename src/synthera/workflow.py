@@ -278,6 +278,92 @@ def _resolve_mission(state: WorkflowState) -> MissionTemplate:
     return get_mission_template(mission_type)
 
 
+# ── Wave 002: Governed A2A Scientific Chain ──
+
+def _run_a2a_scientific_chain(
+    state: WorkflowState,
+    drug_name: str,
+    disease_name: str,
+) -> dict:
+    """Run the 4-agent A2A scientific chain: Literature → Mechanism → Target → Pathway.
+
+    Each agent communicates through internal A2A task and artifact contracts.
+    Agents request live data through native Synthera services (not Hermes).
+    Returns the chain summary for downstream consumption.
+    """
+    try:
+        from synthera.a2a_internal import (
+            L2ScientificManager,
+            RuthScientificSupervisor,
+            LiteratureAnalysisAgent,
+            MechanismAnalysisAgent,
+            TargetIdentificationAgent,
+            PathwayMappingAgent,
+        )
+    except ImportError:
+        return {"error": "A2A internal agents not available", "chain_complete": False}
+
+    if not drug_name or not disease_name:
+        return {"error": "No drug/disease specified", "chain_complete": False}
+
+    # Initialize hierarchy
+    soren = L2ScientificManager()
+    ruth = RuthScientificSupervisor()
+
+    # Create specialists
+    alexei = LiteratureAnalysisAgent()
+    klaus = MechanismAnalysisAgent()
+    lucia = TargetIdentificationAgent()
+    ming = PathwayMappingAgent()
+
+    # Pass RuntimeStore to agents for evidence persistence
+    store = _runtime_store  # Module-level store set by run_mission()
+    if store is not None:
+        alexei.set_runtime_store(store)
+        klaus.set_runtime_store(store)
+        lucia.set_runtime_store(store)
+        ming.set_runtime_store(store)
+
+    # Register all 4 specialists with Ruth
+    ruth.register_specialist("literature_analysis", alexei)
+    ruth.register_specialist("mechanism_analysis", klaus)
+    ruth.register_specialist("target_identification", lucia)
+    ruth.register_specialist("pathway_mapping", ming)
+
+    # Create plan
+    plan = soren.create_scientific_plan(
+        mission_id=state.control_state.workflow_id,
+        workflow_id=state.control_state.workflow_id,
+        tenant_id="default",
+        drug_name=drug_name,
+        disease_name=disease_name,
+    )
+
+    # Execute 4-agent chain
+    result = soren.execute_scientific_chain(
+        plan=plan,
+        supervisor_instance=ruth,
+        drug_name=drug_name,
+        disease_name=disease_name,
+    )
+
+    # Add audit events
+    audit_service.record(AuditEvent(
+        event_type="a2a.scientific_chain.complete",
+        workflow_id=state.control_state.workflow_id,
+        reason=f"4-agent A2A chain: {result['domains_completed']} completed, "
+               f"{result['total_evidence_ids']} evidence records",
+        metadata={
+            "domains_completed": result["domains_completed"],
+            "domains_failed": result["domains_failed"],
+            "total_evidence_ids": result["total_evidence_ids"],
+            "chain_complete": result["chain_complete"],
+        },
+    ))
+
+    return result
+
+
 # ── Domain Skip Check ──
 
 def _should_skip_domain(state: WorkflowState, domain: str) -> bool:
@@ -671,6 +757,14 @@ def node_discovery_literature(state: WorkflowState) -> WorkflowState:
             "pipeline_hash": result.pipeline_hash,
         },
     ))
+
+    # ── Wave 002: Governed A2A Scientific Chain ──
+    # Invoke 4-agent cascade (Literature → Mechanism → Target → Pathway)
+    drug_name = state.scientific_state.normalized_entities.get("drug_name", "")
+    disease_name = state.scientific_state.normalized_entities.get("disease_name", "")
+    state.control_state.a2a_cascade_result = _run_a2a_scientific_chain(
+        state, drug_name, disease_name,
+    )
 
     observer.domain_complete(state.control_state.workflow_id, domain,
                              pub_count, qc.overall_confidence)

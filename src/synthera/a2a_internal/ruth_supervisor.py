@@ -3,6 +3,8 @@
 Ruth is the L1 Scientific Supervisor. Converts from metadata-only identity
 to real runtime supervisor. Receives parent tasks from L2 Manager, dispatches
 to scientific specialists, validates artifacts, and returns governed results.
+
+Wave 002: supports 4 domains (literature, mechanism, target, pathway).
 """
 
 from __future__ import annotations
@@ -38,6 +40,14 @@ class RuthScientificSupervisor:
         self._audit: list[dict] = []
 
     def register_specialist(self, capability_id: str, specialist: Any):
+        """Register a domain specialist by capability_id.
+
+        capability_id must match Soren's SCIENTIFIC_DOMAINS:
+          - "literature_analysis" → Alexei
+          - "mechanism_analysis"   → Klaus
+          - "target_identification" → Lucia
+          - "pathway_mapping"      → Ming
+        """
         self._specialist_registry[capability_id] = specialist
 
     def dispatch_to_specialist(
@@ -50,8 +60,11 @@ class RuthScientificSupervisor:
         parent_task_id: str,
         manager_id: str,
         capability_id: str,
+        input_artifact_ids: list[str] | None = None,
     ) -> tuple[InternalA2ATask | None, InternalA2AArtifact | None]:
         """Create governed A2A task and execute specialist.
+
+        Wave 002: passes input_artifact_ids for inter-agent artifact chaining.
 
         Returns (task, artifact) tuple. (None, None) if capability unavailable.
         (task, None) if specialist execution failed.
@@ -71,6 +84,7 @@ class RuthScientificSupervisor:
             manager_id=manager_id,
             supervisor_id=self.agent_id,
             capability_id=capability_id,
+            input_artifact_ids=input_artifact_ids or [],
             security_context=SecurityContext(
                 mission_scoped=True,
                 tenant_id=tenant_id,
@@ -130,7 +144,7 @@ class RuthScientificSupervisor:
                             artifact_id=artifact.artifact_id)
             return None
 
-        # Reject hardcoded Metformin data
+        # Reject hardcoded Metformin data (covers AMPK defaults, Galega, etc.)
         if self._detect_hardcoded_contamination(artifact.payload):
             artifact.validation_status = ArtifactValidationStatus.INVALID
             self._audit_event("artifact_rejected_hardcoded",
@@ -144,7 +158,7 @@ class RuthScientificSupervisor:
                                 artifact_id=artifact.artifact_id)
                 return None
 
-        # Accept VALID and PARTIAL
+        # Run full validation
         artifact.validate()
         if artifact.validation_status not in (
             ArtifactValidationStatus.VALID, ArtifactValidationStatus.PARTIAL
@@ -154,11 +168,16 @@ class RuthScientificSupervisor:
         return artifact
 
     def _detect_hardcoded_contamination(self, payload: dict) -> bool:
+        """Detect hardcoded Metformin/AMPK contamination markers."""
         contamination_markers = [
             "38001234", "38001567", "38001890", "38002000", "38002001",
             "Galega officinalis", "galegine",
+            # Wave 002 additions — universal templates
+            "AMPK-mTOR-SIRT1",  # Ming's old universal pathway template
+            "AMPK α2",           # Lucia's old fixed target
         ]
-        return any(marker in str(payload) for marker in contamination_markers)
+        payload_str = str(payload)
+        return any(marker in payload_str for marker in contamination_markers)
 
     def _audit_event(self, event_type: str, **kwargs):
         self._audit.append({
